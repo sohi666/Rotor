@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "platforms": "android",
+  "platforms": "all",
   "android_track": "internal",
   "android_status": "completed",
   "note": "Push this branch to godot-release to build: git push -f origin HEAD:godot-release"
