@@ -1,3 +1,6 @@
 {
-  "catalog": ["textures:metal", "textures:wood", "textures:floor", "textures:wall", "textures:fabric", "textures:rock", "hdris:indoor", "hdris:studio"]
+  "textures": ["marble_01", "dark_wood", "rosewood_veneer1", "fine_grained_wood", "metal_plate", "metal_plate_02", "velour_velvet", "herringbone_parquet", "leather_red_02"],
+  "hdris": ["ballroom", "reading_room", "brown_photostudio_02"],
+  "res": "1k",
+  "hdri_res": "1k"
 }

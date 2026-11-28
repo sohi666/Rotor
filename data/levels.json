@@ -1,0 +1,1242 @@
+{
+ "version": 1,
+ "generated": "tools/gen_levels.ts",
+ "wings": [
+  {
+   "id": "montreal",
+   "levels": [
+    {
+     "id": "montreal-001",
+     "n": 1,
+     "spokes": 6,
+     "rings": [
+      "....ba",
+      "..ba.."
+     ],
+     "par": 1,
+     "solution": [
+      [
+       0,
+       4
+      ]
+     ],
+     "difficulty": 2.6,
+     "budget": 0
+    },
+    {
+     "id": "montreal-002",
+     "n": 2,
+     "spokes": 6,
+     "rings": [
+      "..aa.b",
+      ".ab..a"
+     ],
+     "par": 2,
+     "solution": [
+      [
+       0,
+       3
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "difficulty": 3.2,
+     "budget": 0
+    },
+    {
+     "id": "montreal-003",
+     "n": 3,
+     "spokes": 6,
+     "rings": [
+      "a.b...",
+      ".ab...",
+      "...b.a"
+     ],
+     "par": 3,
+     "solution": [
+      [
+       2,
+       5
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       3
+      ]
+     ],
+     "difficulty": 5.37,
+     "budget": 0
+    },
+    {
+     "id": "montreal-004",
+     "n": 4,
+     "spokes": 6,
+     "rings": [
+      "...bac",
+      ".c.ab.",
+      "...bac"
+     ],
+     "par": 3,
+     "solution": [
+      [
+       1,
+       1
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "difficulty": 5.1,
+     "budget": 0
+    },
+    {
+     "id": "montreal-005",
+     "n": 5,
+     "spokes": 6,
+     "rings": [
+      ".b.a.c",
+      ".ba.c.",
+      "c.ba.."
+     ],
+     "par": 3,
+     "solution": [
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "difficulty": 5.23,
+     "budget": 0
+    },
+    {
+     "id": "montreal-006",
+     "n": 6,
+     "spokes": 6,
+     "rings": [
+      ".bc.a.",
+      "c..a.b",
+      "a.b..c"
+     ],
+     "par": 4,
+     "solution": [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       2,
+       4
+      ]
+     ],
+     "difficulty": 5.83,
+     "budget": 0
+    },
+    {
+     "id": "montreal-007",
+     "n": 7,
+     "spokes": 6,
+     "rings": [
+      "b.a..c",
+      "..b.ac",
+      ".cba.."
+     ],
+     "par": 3,
+     "solution": [
+      [
+       2,
+       4
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       1
+      ]
+     ],
+     "difficulty": 6.17,
+     "budget": 0
+    },
+    {
+     "id": "montreal-008",
+     "n": 8,
+     "spokes": 6,
+     "rings": [
+      "abc...",
+      "a.c..b",
+      "c..ab."
+     ],
+     "par": 3,
+     "solution": [
+      [
+       2,
+       2
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       1,
+       2
+      ]
+     ],
+     "difficulty": 6.17,
+     "budget": 0
+    },
+    {
+     "id": "montreal-009",
+     "n": 9,
+     "spokes": 6,
+     "rings": [
+      ".ca.b.",
+      "..c.ab",
+      "bca..."
+     ],
+     "par": 3,
+     "solution": [
+      [
+       1,
+       4
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       4
+      ]
+     ],
+     "difficulty": 6.17,
+     "budget": 0
+    },
+    {
+     "id": "montreal-010",
+     "n": 10,
+     "spokes": 6,
+     "rings": [
+      "b..ca.",
+      ".c.b.a",
+      "a..bc."
+     ],
+     "par": 5,
+     "solution": [
+      [
+       0,
+       3
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       4
+      ]
+     ],
+     "difficulty": 7.37,
+     "budget": 0,
+     "master": true
+    },
+    {
+     "id": "montreal-011",
+     "n": 11,
+     "spokes": 8,
+     "rings": [
+      "c..a..b#",
+      "a.c...b.",
+      "bac....."
+     ],
+     "par": 4,
+     "solution": [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       1,
+       7
+      ]
+     ],
+     "difficulty": 6.31,
+     "budget": 7,
+     "twists": [
+      "bolt"
+     ]
+    },
+    {
+     "id": "montreal-012",
+     "n": 12,
+     "spokes": 8,
+     "rings": [
+      "....cb#a",
+      "..ca..b.",
+      "c.b.a..."
+     ],
+     "par": 5,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       2,
+       3
+      ]
+     ],
+     "difficulty": 6.26,
+     "budget": 8,
+     "twists": [
+      "bolt"
+     ]
+    },
+    {
+     "id": "montreal-013",
+     "n": 13,
+     "spokes": 8,
+     "rings": [
+      "b.a...c.",
+      "...c.#ba",
+      "a...b..c"
+     ],
+     "par": 5,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       3
+      ]
+     ],
+     "difficulty": 6.36,
+     "budget": 8,
+     "twists": [
+      "bolt"
+     ]
+    },
+    {
+     "id": "montreal-014",
+     "n": 14,
+     "spokes": 8,
+     "rings": [
+      "#.bc.a..",
+      "..cb.a..",
+      "c...a..b"
+     ],
+     "par": 4,
+     "solution": [
+      [
+       2,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       1,
+       2
+      ]
+     ],
+     "difficulty": 6.4,
+     "budget": 7,
+     "twists": [
+      "bolt"
+     ]
+    },
+    {
+     "id": "montreal-015",
+     "n": 15,
+     "spokes": 8,
+     "rings": [
+      "b..ca..a",
+      ".ba..c.a",
+      "c#.a..ab"
+     ],
+     "par": 5,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       0,
+       6
+      ],
+      [
+       1,
+       7
+      ]
+     ],
+     "difficulty": 6.17,
+     "budget": 8,
+     "twists": [
+      "bolt"
+     ]
+    },
+    {
+     "id": "montreal-016",
+     "n": 16,
+     "spokes": 8,
+     "rings": [
+      "..a#bc.a",
+      "a.ba.c..",
+      "b.caa..#"
+     ],
+     "par": 5,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       6
+      ],
+      [
+       2,
+       7
+      ]
+     ],
+     "difficulty": 7.21,
+     "budget": 8,
+     "twists": [
+      "bolt"
+     ]
+    },
+    {
+     "id": "montreal-017",
+     "n": 17,
+     "spokes": 8,
+     "rings": [
+      "...a#cba",
+      "abca....",
+      ".b..#aac"
+     ],
+     "par": 5,
+     "solution": [
+      [
+       0,
+       3
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       6
+      ]
+     ],
+     "difficulty": 7.31,
+     "budget": 8,
+     "twists": [
+      "bolt"
+     ]
+    },
+    {
+     "id": "montreal-018",
+     "n": 18,
+     "spokes": 8,
+     "rings": [
+      "a..bac.#",
+      "ba.a.#.c",
+      "c.b..a.a"
+     ],
+     "par": 5,
+     "solution": [
+      [
+       0,
+       2
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       0,
+       6
+      ]
+     ],
+     "difficulty": 8.05,
+     "budget": 8,
+     "twists": [
+      "bolt"
+     ]
+    },
+    {
+     "id": "montreal-019",
+     "n": 19,
+     "spokes": 8,
+     "rings": [
+      ".ac..ab.",
+      "aa..cb#.",
+      "cbaa.#.."
+     ],
+     "par": 5,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       0,
+       5
+      ]
+     ],
+     "difficulty": 6.07,
+     "budget": 8,
+     "twists": [
+      "bolt"
+     ]
+    },
+    {
+     "id": "montreal-020",
+     "n": 20,
+     "spokes": 8,
+     "rings": [
+      ".c.baa#.",
+      "..ac#.ba",
+      "ca..b..a"
+     ],
+     "par": 6,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       7
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       2,
+       3
+      ]
+     ],
+     "difficulty": 6.79,
+     "budget": 8,
+     "master": true,
+     "twists": [
+      "bolt"
+     ]
+    },
+    {
+     "id": "montreal-021",
+     "n": 21,
+     "spokes": 8,
+     "rings": [
+      ".b...ca.",
+      "..a..c.b",
+      "#...b.ac",
+      "...c#ba."
+     ],
+     "par": 6,
+     "solution": [
+      [
+       1,
+       4
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       0,
+       6
+      ],
+      [
+       2,
+       5
+      ]
+     ],
+     "difficulty": 10.53,
+     "budget": 9,
+     "twists": [
+      "bolt"
+     ]
+    },
+    {
+     "id": "montreal-022",
+     "n": 22,
+     "spokes": 8,
+     "rings": [
+      ".b....ca",
+      "...cab#.",
+      "..c..ab.",
+      "a..#b..c"
+     ],
+     "par": 6,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       0,
+       7
+      ],
+      [
+       3,
+       5
+      ]
+     ],
+     "difficulty": 9.97,
+     "budget": 9,
+     "twists": [
+      "bolt"
+     ]
+    },
+    {
+     "id": "montreal-023",
+     "n": 23,
+     "spokes": 8,
+     "rings": [
+      "..#.ca.b",
+      ".abc....",
+      "c.b...a.",
+      "b..#.a.c"
+     ],
+     "par": 6,
+     "solution": [
+      [
+       0,
+       3
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       3,
+       7
+      ],
+      [
+       0,
+       5
+      ]
+     ],
+     "difficulty": 10.31,
+     "budget": 9,
+     "twists": [
+      "bolt"
+     ]
+    },
+    {
+     "id": "montreal-024",
+     "n": 24,
+     "spokes": 8,
+     "rings": [
+      "ab....c.",
+      ".b...c.a",
+      "c#ba....",
+      "b..#ac.."
+     ],
+     "par": 6,
+     "solution": [
+      [
+       2,
+       7
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       3,
+       3
+      ]
+     ],
+     "difficulty": 10.46,
+     "budget": 9,
+     "twists": [
+      "bolt"
+     ]
+    },
+    {
+     "id": "montreal-025",
+     "n": 25,
+     "spokes": 8,
+     "rings": [
+      "acba....",
+      "ca..b..a",
+      "c..ab.a#",
+      "...cab#a"
+     ],
+     "par": 7,
+     "solution": [
+      [
+       0,
+       2
+      ],
+      [
+       3,
+       7
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       1,
+       7
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       2
+      ]
+     ],
+     "difficulty": 11.17,
+     "budget": 10,
+     "twists": [
+      "bolt"
+     ]
+    },
+    {
+     "id": "montreal-026",
+     "n": 26,
+     "spokes": 8,
+     "rings": [
+      ".#b..caa",
+      "a...bac.",
+      "b..aca..",
+      "cb.a..a#"
+     ],
+     "par": 7,
+     "solution": [
+      [
+       0,
+       5
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       1,
+       7
+      ]
+     ],
+     "difficulty": 13.06,
+     "budget": 10,
+     "twists": [
+      "bolt"
+     ]
+    },
+    {
+     "id": "montreal-027",
+     "n": 27,
+     "spokes": 8,
+     "rings": [
+      "cba.#a..",
+      "a..#b.ca",
+      "a.ba..c.",
+      "c.a.b.a."
+     ],
+     "par": 6,
+     "solution": [
+      [
+       0,
+       3
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       3,
+       7
+      ]
+     ],
+     "difficulty": 10.46,
+     "budget": 9,
+     "twists": [
+      "bolt"
+     ]
+    },
+    {
+     "id": "montreal-028",
+     "n": 28,
+     "spokes": 8,
+     "rings": [
+      "..a.ba.c",
+      "aa..b.#c",
+      ".#.baca.",
+      "ba..ca.."
+     ],
+     "par": 6,
+     "solution": [
+      [
+       0,
+       4
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       7
+      ],
+      [
+       0,
+       6
+      ]
+     ],
+     "difficulty": 10.46,
+     "budget": 9,
+     "twists": [
+      "bolt"
+     ]
+    },
+    {
+     "id": "montreal-029",
+     "n": 29,
+     "spokes": 8,
+     "rings": [
+      "..aba..c",
+      "ba.a...c",
+      ".b.aa#c.",
+      "#ba...ca"
+     ],
+     "par": 7,
+     "solution": [
+      [
+       0,
+       7
+      ],
+      [
+       1,
+       7
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       3,
+       5
+      ]
+     ],
+     "difficulty": 12.11,
+     "budget": 10,
+     "twists": [
+      "bolt"
+     ]
+    },
+    {
+     "id": "montreal-030",
+     "n": 30,
+     "spokes": 8,
+     "rings": [
+      "..a..bac",
+      "a..#ac.b",
+      "abca...#",
+      "...c.aba"
+     ],
+     "par": 8,
+     "solution": [
+      [
+       0,
+       2
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       6
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       2,
+       7
+      ]
+     ],
+     "difficulty": 15.51,
+     "budget": 10,
+     "master": true,
+     "twists": [
+      "bolt"
+     ]
+    }
+   ],
+   "finale": [
+    {
+     "id": "montreal-finale-1",
+     "n": 1,
+     "spokes": 8,
+     "rings": [
+      "c.aa.b..",
+      "..acba.#",
+      "ba....ca"
+     ],
+     "par": 5,
+     "solution": [
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       1
+      ]
+     ],
+     "difficulty": 7.67,
+     "budget": 8,
+     "twists": [
+      "bolt"
+     ]
+    },
+    {
+     "id": "montreal-finale-2",
+     "n": 2,
+     "spokes": 8,
+     "rings": [
+      "....abc.",
+      "..a.bc..",
+      "c.a#..b.",
+      ".#.cb..a"
+     ],
+     "par": 7,
+     "solution": [
+      [
+       0,
+       6
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       3,
+       7
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       6
+      ]
+     ],
+     "difficulty": 11.31,
+     "budget": 10,
+     "twists": [
+      "bolt"
+     ]
+    },
+    {
+     "id": "montreal-finale-3",
+     "n": 3,
+     "spokes": 8,
+     "rings": [
+      "ca.#.d.b",
+      ".dac#..b",
+      "c....adb",
+      "abcd...."
+     ],
+     "par": 7,
+     "solution": [
+      [
+       3,
+       6
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       6
+      ]
+     ],
+     "difficulty": 11.53,
+     "budget": 9,
+     "twists": [
+      "bolt"
+     ]
+    }
+   ]
+  }
+ ]
+}

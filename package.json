@@ -1,0 +1,13 @@
+{
+  "name": "rotor-levels",
+  "private": true,
+  "description": "Level factory for Rotor 2.0: the 1.0 TypeScript generator and solver (tools/engine), writing data/levels.json for the Godot game.",
+  "scripts": {
+    "gen": "tsx tools/gen_levels.ts",
+    "verify": "tsx tools/verify_levels.ts"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3"
+  }
+}
