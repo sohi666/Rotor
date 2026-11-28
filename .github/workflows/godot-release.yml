@@ -98,6 +98,13 @@ jobs:
         run: node scripts/ci/eas_credentials.mjs android
       - name: Export the .aab
         run: |
+          # Godot passes one password for the store and the key; EAS keys have their own.
+          # Re-protect the key in this temporary copy with the store password (same key).
+          if [[ "$ANDROID_KEY_PASSWORD" != "$ANDROID_KEYSTORE_PASSWORD" ]]; then
+            keytool -keypasswd -keystore "$ANDROID_KEYSTORE_PATH" -storepass "$ANDROID_KEYSTORE_PASSWORD" \
+              -alias "$ANDROID_KEY_ALIAS" -keypass "$ANDROID_KEY_PASSWORD" -new "$ANDROID_KEYSTORE_PASSWORD"
+            echo "key password aligned with the store password (temporary copy only)"
+          fi
           export GODOT_ANDROID_KEYSTORE_RELEASE_PATH="$ANDROID_KEYSTORE_PATH"
           export GODOT_ANDROID_KEYSTORE_RELEASE_USER="$ANDROID_KEY_ALIAS"
           export GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD="$ANDROID_KEYSTORE_PASSWORD"

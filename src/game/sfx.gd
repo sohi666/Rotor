@@ -67,7 +67,10 @@ static func music(on: bool) -> void:
 	var path := "res://assets/music/montreal.ogg"
 	if on and SaveData.setting("music") and ResourceLoader.exists(path):
 		if not me._music.playing:
-			me._music.stream = load(path)
+			var st: AudioStream = load(path)
+			if st is AudioStreamOggVorbis:
+				(st as AudioStreamOggVorbis).loop = true
+			me._music.stream = st
 			me._music.play()
 	else:
 		me._music.stop()
