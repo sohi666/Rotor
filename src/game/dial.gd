@@ -1,0 +1,285 @@
+class_name Dial
+extends Node3D
+## The 3D lock: concentric brass rings turning around a hub, gems in the slots, steel bolts in
+## blocked slots, keyed gems set in gold, padlocked rings. It only draws and animates; the
+## rules live in Rules. Lies in the XY plane facing +Z, spoke 0 at the top, clockwise.
+
+signal turned(ring: int, d: int)
+
+const PIN_COLORS := [Color("#E5483B"), Color("#2F5FD0"), Color("#F2A93B"), Color("#3FA34D"), Color("#9B4DC9"), Color("#F07AA8")]
+## Each colour has its own cut, so colour is never the only cue (same order as PIN_COLORS):
+## round ruby, triangle sapphire, hexagon topaz, square emerald, rhombus amethyst, shield rose quartz.
+const CUTS := [[24, 1.0, 0.0], [3, 1.0, 0.0], [6, 1.0, 0.0], [4, 1.0, PI / 4.0], [4, 1.35, 0.0], [5, 1.0, 0.0]]
+
+const RING_COLORS := [Color(0.88, 0.69, 0.38), Color(0.47, 0.36, 0.25), Color(0.86, 0.66, 0.36), Color(0.42, 0.34, 0.27)]
+
+var rules: Rules
+var outer := 1.0           # outer radius of the last ring
+var hub := 0.26            # hub radius
+var band := 0.0
+var ring_nodes: Array[Node3D] = []
+var pin_nodes := {}        # Vector2i(ring, spoke slot index in ring-local order) -> Node3D
+var _slot_of := []         # per ring: Array of nodes indexed by local slot (rotates with the ring)
+var _offset := []          # per ring: notches turned so far (visual)
+var _locks := {}           # ring -> padlock node
+var hub_label: Label3D
+var _font: Font
+
+
+func build(b: Rules, font: Font = null) -> void:
+	rules = b
+	_font = font
+	for c in get_children():
+		c.queue_free()
+	ring_nodes.clear()
+	_slot_of.clear()
+	_offset.clear()
+	pin_nodes.clear()
+	_locks.clear()
+	hub = 0.24 if b.R >= 4 else 0.28
+	band = (outer - hub) / b.R
+	for r in b.R:
+		var rn := Node3D.new()
+		rn.name = "Ring%d" % r
+		add_child(rn)
+		ring_nodes.append(rn)
+		_offset.append(0)
+		var ri := hub + band * r + 0.008
+		var ro := hub + band * (r + 1) - 0.008
+		var mi := MeshInstance3D.new()
+		mi.mesh = Meshes.ring(ri, ro, 0.09, 0.022)
+		var col: Color = RING_COLORS[r % RING_COLORS.size()]
+		mi.material_override = Mats.brushed(col, 0.2 + 0.05 * (r % 2), 0.3)
+		rn.add_child(mi)
+		# notch ticks between slots, engraved on the ring's top face
+		for k in b.S:
+			var a := _angle(k) + PI / b.S
+			var tick := MeshInstance3D.new()
+			var bm := BoxMesh.new()
+			bm.size = Vector3(0.008, band * 0.34, 0.006)
+			tick.mesh = bm
+			tick.material_override = Mats.metal(col.darkened(0.55), 0.5)
+			tick.position = Vector3(cos(a), sin(a), 0) * (ri + ro) * 0.5 + Vector3(0, 0, 0.09)
+			tick.rotation.z = a - PI / 2.0
+			rn.add_child(tick)
+		var slots := []
+		for p in b.S:
+			slots.append(_make_cell(r, p, b.at(r, p)))
+		_slot_of.append(slots)
+		if b.is_locked(r):
+			_add_lock(r)
+	_build_hub()
+
+
+func _angle(p: int) -> float:
+	return PI / 2.0 - TAU * p / rules.S
+
+
+func _slot_pos(r: int, p: int) -> Vector3:
+	var a := _angle(p)
+	var rad := hub + band * (r + 0.5)
+	return Vector3(cos(a) * rad, sin(a) * rad, 0.095)
+
+
+func _make_cell(r: int, p: int, v: int) -> Node3D:
+	if v == Rules.EMPTY:
+		return null
+	var n := Node3D.new()
+	n.position = _slot_pos(r, p)
+	ring_nodes[r].add_child(n)
+	var size := minf(minf(band * 0.42, 0.13 * 8.0 / rules.S + 0.03), 0.105)
+	if v == Rules.BOLT:
+		var m := MeshInstance3D.new()
+		m.mesh = Meshes.bolt(size * 0.95)
+		m.material_override = Mats.metal(Color(0.62, 0.64, 0.68), 0.32)
+		n.add_child(m)
+		return n
+	if v == Rules.WILD:
+		var g := MeshInstance3D.new()
+		g.mesh = Meshes.gem(24, size, 0.45, 0.75, 0.55)
+		g.material_override = Mats.gem(Color(0.92, 0.95, 1.0), 0.45)
+		n.add_child(g)
+		_setting(n, size, Color(0.85, 0.87, 0.9))
+		return n
+	var c := Rules.color_of(v)
+	var cut: Array = CUTS[c]
+	var gem := MeshInstance3D.new()
+	gem.mesh = Meshes.gem(cut[0], size, 0.42, 0.72, 0.55, cut[1], cut[2])
+	gem.material_override = Mats.gem(PIN_COLORS[c])
+	n.add_child(gem)
+	if Rules.is_key(v):
+		_setting(n, size * 1.12, Color(1.0, 0.82, 0.38), true)
+	else:
+		_setting(n, size, Color(0.83, 0.66, 0.4))
+	return n
+
+
+## A metal collet the gem sits in; keyed gems get a raised gold crown setting with a key bow.
+func _setting(parent: Node3D, size: float, col: Color, key := false) -> void:
+	var m := MeshInstance3D.new()
+	m.mesh = Meshes.ring(size * 0.98, size * (1.22 if key else 1.12), 0.035 if key else 0.022, 0.008, 32)
+	m.position.z = -0.012
+	m.material_override = Mats.metal(col, 0.2)
+	parent.add_child(m)
+	if key:
+		for i in 6:
+			var prong := MeshInstance3D.new()
+			var sm := SphereMesh.new()
+			sm.radius = size * 0.12
+			sm.height = size * 0.24
+			prong.mesh = sm
+			var a := TAU * i / 6.0
+			prong.position = Vector3(cos(a), sin(a), 0) * size * 1.1 + Vector3(0, 0, 0.03)
+			prong.material_override = Mats.metal(col, 0.15)
+			parent.add_child(prong)
+
+
+func _add_lock(r: int) -> void:
+	# padlock badge at the top of the ring (on the dial, not the ring, so it stays put),
+	# and the ring itself goes dark like oxidised bronze
+	var mi: MeshInstance3D = ring_nodes[r].get_child(0)
+	mi.material_override = Mats.brushed(Color(0.38, 0.3, 0.22), 0.55, 0.3)
+	var lock := Node3D.new()
+	lock.position = Vector3(0, hub + band * (r + 0.5), 0.16)
+	add_child(lock)
+	var body := MeshInstance3D.new()
+	var bm := BoxMesh.new()
+	bm.size = Vector3(0.11, 0.09, 0.04)
+	body.mesh = bm
+	body.material_override = Mats.metal(Color(0.95, 0.76, 0.35), 0.2)
+	lock.add_child(body)
+	var shackle := MeshInstance3D.new()
+	var tm := TorusMesh.new()
+	tm.inner_radius = 0.028
+	tm.outer_radius = 0.04
+	shackle.mesh = tm
+	shackle.rotation.x = PI / 2.0
+	shackle.position = Vector3(0, 0.055, 0)
+	shackle.material_override = Mats.metal(Color(0.75, 0.76, 0.8), 0.2)
+	shackle.name = "Shackle"
+	lock.add_child(shackle)
+	_locks[r] = lock
+
+
+func _build_hub() -> void:
+	var knob := MeshInstance3D.new()
+	var p := PackedVector2Array()
+	for i in 9:   # domed cap: catches the light from every side
+		var t := float(i) / 8.0
+		p.append(Vector2(0.001 + hub * 0.8 * sin(t * PI / 2.0), 0.12 + 0.1 * cos(t * PI / 2.0)))
+	p.append_array([Vector2(hub * 0.88, 0.1), Vector2(hub * 0.92, 0.05), Vector2(hub - 0.01, 0.03), Vector2(hub - 0.01, -0.05)])
+	p.reverse()
+	knob.mesh = Meshes.lathe(p, 96, hub)
+	knob.material_override = Mats.brushed(Color(0.9, 0.72, 0.4), 0.16, 0.35)
+	add_child(knob)
+	# knurled grip: small teeth around the knob's rim
+	for i in 36:
+		var a := TAU * i / 36.0
+		var t := MeshInstance3D.new()
+		var bm := BoxMesh.new()
+		bm.size = Vector3(0.018, 0.03, 0.09)
+		t.mesh = bm
+		t.position = Vector3(cos(a), sin(a), 0) * (hub * 0.9) + Vector3(0, 0, 0.09)
+		t.rotation.z = a
+		t.material_override = Mats.metal(Color(0.78, 0.6, 0.32), 0.3)
+		add_child(t)
+	hub_label = Label3D.new()
+	hub_label.font = _font
+	hub_label.font_size = 96
+	hub_label.pixel_size = 0.0021
+	hub_label.position = Vector3(0, -0.005, 0.235)
+	hub_label.modulate = Color(0.16, 0.1, 0.04)
+	hub_label.outline_size = 0
+	hub_label.shaded = false
+	add_child(hub_label)
+
+
+func set_hub_text(t: String) -> void:
+	if hub_label:
+		hub_label.text = t
+
+
+## Which ring is under a point on the dial plane (local XY), or -1.
+func ring_at(local: Vector2) -> int:
+	var d := local.length()
+	if d < hub or d > outer + 0.06:
+		return -1
+	return clampi(int((d - hub) / band), 0, rules.R - 1)
+
+
+## Live rotation while dragging (radians, positive = counter-clockwise on screen).
+func set_drag(ring: int, angle: float, group: Array) -> void:
+	for g in group:
+		var r: int = g[0]
+		var m: int = g[1]
+		ring_nodes[r].rotation.z = -TAU * _offset[r] / rules.S + angle * m
+
+
+## Snap rings to their notches after a turn; `group` = [[ring, multiplier]...].
+func settle(group: Array, d: int, dur := 0.16) -> void:
+	for g in group:
+		var r: int = g[0]
+		_offset[r] = _offset[r] + d * int(g[1])
+		var target: float = -TAU * _offset[r] / rules.S
+		var tw := create_tween()
+		tw.tween_property(ring_nodes[r], "rotation:z", target, dur).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+
+func spring_back(group: Array) -> void:
+	settle(group, 0, 0.22)
+
+
+## Apply a turn result: re-map slot nodes to their new spokes, then burst cleared pins.
+func apply(res: Dictionary) -> Array:
+	for m in res["moved"]:
+		var r: int = m[0]
+		var d: int = m[1]
+		var old: Array = _slot_of[r]
+		var nw := []
+		nw.resize(rules.S)
+		for p in rules.S:
+			nw[(p + d) % rules.S] = old[p]
+		_slot_of[r] = nw
+	var popped := []
+	for b in res["burst"]:
+		var n: Node3D = _slot_of[b[0]][b[1]]
+		_slot_of[b[0]][b[1]] = null
+		if n:
+			popped.append([n, b[2]])
+	return popped
+
+
+func unlock_ring(r: int) -> void:
+	if not _locks.has(r):
+		return
+	var lock: Node3D = _locks[r]
+	_locks.erase(r)
+	var mi: MeshInstance3D = ring_nodes[r].get_child(0)
+	mi.material_override = Mats.brushed(RING_COLORS[r % RING_COLORS.size()], 0.28, 0.7)
+	var tw := create_tween()
+	var sh: Node3D = lock.get_node("Shackle")
+	tw.tween_property(sh, "position:y", 0.09, 0.18)
+	tw.tween_property(lock, "position:z", 0.6, 0.35).set_ease(Tween.EASE_IN)
+	tw.parallel().tween_property(lock, "scale", Vector3.ONE * 0.01, 0.35)
+	tw.tween_callback(lock.queue_free)
+
+
+func shake_ring(r: int) -> void:
+	var n := ring_nodes[r]
+	var base := n.rotation.z
+	var tw := create_tween()
+	for i in 4:
+		tw.tween_property(n, "rotation:z", base + (0.03 if i % 2 == 0 else -0.03), 0.04)
+	tw.tween_property(n, "rotation:z", base, 0.04)
+	if _locks.has(r):
+		var lk: Node3D = _locks[r]
+		var t2 := create_tween()
+		t2.tween_property(lk, "scale", Vector3.ONE * 1.3, 0.08)
+		t2.tween_property(lk, "scale", Vector3.ONE, 0.12)
+
+
+func color_of_cell(v: int) -> Color:
+	if v == Rules.WILD:
+		return Color(0.9, 0.95, 1.0)
+	var c := Rules.color_of(v)
+	return PIN_COLORS[c] if c >= 0 else Color.WHITE

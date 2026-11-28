@@ -1,0 +1,231 @@
+class_name Rules
+extends RefCounted
+## Rotor's rules, a line-by-line port of 1.0's TypeScript engine (tools/engine/board.ts),
+## which also generates and solves every level. tests/test_rules.gd replays each stored
+## solution through this file, so the two can never drift apart.
+##
+## A board is R concentric rings (0 = innermost) with S slots each, addressed by spoke p.
+## Turning a ring by d notches moves its pins clockwise. A spoke unlocks when every ring has
+## a pin of one colour there (wild pins match any colour); those pins burst. Keyed pins open
+## locked rings in `lock_order`. Gears (`links`) turn a follower with its driver.
+
+const EMPTY := 0
+const BOLT := 1
+const WILD := 2
+const COLOR_BASE := 3
+const KEY_BASE := 9
+
+var R := 0
+var S := 0
+var cells := PackedByteArray()
+var locked := 0
+var lock_order: Array = []
+var links: Array = []   # [driver, follower, dir]
+
+
+static func color_of(v: int) -> int:
+	if v >= KEY_BASE:
+		return v - KEY_BASE
+	if v >= COLOR_BASE:
+		return v - COLOR_BASE
+	return -1
+
+
+static func is_pin(v: int) -> bool:
+	return v == WILD or v >= COLOR_BASE
+
+
+static func is_key(v: int) -> bool:
+	return v >= KEY_BASE
+
+
+static func char_to_cell(ch: String) -> int:
+	match ch:
+		".":
+			return EMPTY
+		"#":
+			return BOLT
+		"*":
+			return WILD
+	var c := ch.unicode_at(0)
+	if c >= 97 and c < 103:
+		return COLOR_BASE + c - 97
+	if c >= 65 and c < 71:
+		return KEY_BASE + c - 65
+	push_error("bad cell char " + ch)
+	return EMPTY
+
+
+static func from_def(def: Dictionary) -> Rules:
+	var b := Rules.new()
+	var rings: Array = def["rings"]
+	b.R = rings.size()
+	b.S = int(def["spokes"])
+	b.cells.resize(b.R * b.S)
+	for r in b.R:
+		var s: String = rings[r]
+		for p in b.S:
+			b.cells[r * b.S + p] = char_to_cell(s[p])
+	b.lock_order = def.get("locks", []).duplicate()
+	for r in b.lock_order:
+		b.locked |= 1 << int(r)
+	for l in def.get("links", []):
+		b.links.append([int(l[0]), int(l[1]), int(l[2])])
+	return b
+
+
+func copy() -> Rules:
+	var b := Rules.new()
+	b.R = R
+	b.S = S
+	b.cells = cells.duplicate()
+	b.locked = locked
+	b.lock_order = lock_order
+	b.links = links
+	return b
+
+
+func at(ring: int, spoke: int) -> int:
+	return cells[ring * S + posmod(spoke, S)]
+
+
+func is_locked(ring: int) -> bool:
+	return locked & (1 << ring) != 0
+
+
+## Rings that move when `ring` turns by `d`, as [[ring, notches 0..S-1], ...] following gear
+## chains driver -> follower. Empty if any ring in the group is locked (it jams the driver).
+func turn_group(ring: int, d: int) -> Array:
+	var mult := {ring: 1}
+	var queue := [ring]
+	var order := [ring]
+	while not queue.is_empty():
+		var r: int = queue.pop_front()
+		var m: int = mult[r]
+		for l in links:
+			if l[0] != r or mult.has(l[1]):
+				continue
+			mult[l[1]] = m * l[2]
+			queue.append(l[1])
+			order.append(l[1])
+	var moves := []
+	for r in order:
+		if is_locked(r):
+			return []
+		moves.append([r, posmod(d * int(mult[r]), S)])
+	return moves
+
+
+## For animation: [[ring, +1 or -1], ...] that move with `ring`, or [] when locked.
+func group_mult(ring: int) -> Array:
+	var mult := {ring: 1}
+	var queue := [ring]
+	var order := [ring]
+	while not queue.is_empty():
+		var r: int = queue.pop_front()
+		for l in links:
+			if l[0] != r or mult.has(l[1]):
+				continue
+			mult[l[1]] = int(mult[r]) * int(l[2])
+			queue.append(l[1])
+			order.append(l[1])
+	var out := []
+	for r in order:
+		if is_locked(r):
+			return []
+		out.append([r, mult[r]])
+	return out
+
+
+func can_turn(ring: int) -> bool:
+	return not turn_group(ring, 1).is_empty()
+
+
+static func find_clears(c: PackedByteArray, rr: int, ss: int) -> Array:
+	var out := []
+	for p in ss:
+		var color := -1
+		var ok := true
+		for r in rr:
+			var v := c[r * ss + p]
+			if v == EMPTY or v == BOLT:
+				ok = false
+				break
+			if v == WILD:
+				continue
+			var col := color_of(v)
+			if color == -1:
+				color = col
+			elif col != color:
+				ok = false
+				break
+		if ok and color != -1:
+			out.append(p)
+	return out
+
+
+## Turn `ring` by `d` notches (clockwise). Returns {} when it is locked, else
+## {moved: [[ring, d]...], cleared: [spokes], unlocked: [rings], burst: [[ring, spoke, cell]...]}
+## and updates this board.
+func turn(ring: int, d: int) -> Dictionary:
+	var moved := turn_group(ring, d)
+	if moved.is_empty():
+		return {}
+	var next := cells.duplicate()
+	for m in moved:
+		if m[1] == 0:
+			continue
+		var base: int = m[0] * S
+		for p in S:
+			next[base + (p + m[1]) % S] = cells[base + p]
+	var cleared := find_clears(next, R, S)
+	var keys := 0
+	var burst := []
+	for p in cleared:
+		for r in R:
+			var i: int = r * S + p
+			if is_key(next[i]):
+				keys += 1
+			burst.append([r, p, next[i]])
+			next[i] = EMPTY
+	var unlocked := []
+	for r in lock_order:
+		if keys == 0:
+			break
+		if is_locked(r):
+			locked &= ~(1 << int(r))
+			unlocked.append(r)
+			keys -= 1
+	cells = next
+	return {"moved": moved, "cleared": cleared, "unlocked": unlocked, "burst": burst}
+
+
+func pins_left() -> int:
+	var n := 0
+	for v in cells:
+		if is_pin(v):
+			n += 1
+	return n
+
+
+func is_won() -> bool:
+	return pins_left() == 0
+
+
+## Undo / restart support: the whole state is three values.
+func snapshot() -> Array:
+	return [cells.duplicate(), locked]
+
+
+func restore(snap: Array) -> void:
+	cells = snap[0].duplicate()
+	locked = snap[1]
+
+
+## 3 stars at par, 2 within par + 2, else 1 (same as 1.0).
+static func stars_for(turns: int, par: int) -> int:
+	if turns <= par:
+		return 3
+	if turns <= par + 2:
+		return 2
+	return 1
