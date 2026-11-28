@@ -1,0 +1,5972 @@
+{
+ "brown_photostudio_02": {
+  "name": "Brown Photostudio 02",
+  "tags": [
+   "bed",
+   "studio",
+   "fluorescent",
+   "window",
+   "couch",
+   "chair",
+   "photo",
+   "table",
+   "kitchen",
+   "fridge",
+   "backplates"
+  ],
+  "categories": [
+   "urban",
+   "studio",
+   "indoor",
+   "artificial light",
+   "natural light",
+   "medium contrast"
+  ],
+  "downloads": 787112
+ },
+ "studio_small_09": {
+  "name": "Studio Small 09",
+  "tags": [
+   "umbrella",
+   "softbox",
+   "infinity",
+   "lamp",
+   "studio",
+   "photo"
+  ],
+  "categories": [
+   "medium contrast",
+   "indoor",
+   "urban",
+   "artificial light",
+   "studio"
+  ],
+  "downloads": 715805
+ },
+ "studio_small_08": {
+  "name": "Studio Small 08",
+  "tags": [
+   "umbrella",
+   "softbox",
+   "infinity",
+   "lamp",
+   "studio",
+   "photo"
+  ],
+  "categories": [
+   "low contrast",
+   "indoor",
+   "urban",
+   "artificial light",
+   "studio"
+  ],
+  "downloads": 600772
+ },
+ "studio_small_03": {
+  "name": "Studio Small 03",
+  "tags": [
+   "lamp",
+   "studio",
+   "photo",
+   "umbrella"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "studio",
+   "high contrast",
+   "artificial light"
+  ],
+  "downloads": 588886
+ },
+ "photo_studio_01": {
+  "name": "Photo Studio 01",
+  "tags": [
+   "lamp",
+   "photo",
+   "fluorescent",
+   "bed",
+   "white",
+   "infinity",
+   "chair",
+   "backplates"
+  ],
+  "categories": [
+   "indoor",
+   "studio",
+   "urban",
+   "medium contrast",
+   "artificial light"
+  ],
+  "downloads": 359148
+ },
+ "fireplace": {
+  "name": "Fireplace",
+  "tags": [
+   "fire",
+   "couch",
+   "room",
+   "lounge"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "night",
+   "high contrast",
+   "artificial light"
+  ],
+  "downloads": 258496
+ },
+ "cayley_interior": {
+  "name": "Cayley Interior",
+  "tags": [
+   "lamp",
+   "table",
+   "window",
+   "glass",
+   "balcony",
+   "view",
+   "log"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "sunrise-sunset",
+   "artificial light",
+   "natural light",
+   "high contrast"
+  ],
+  "downloads": 254869
+ },
+ "brown_photostudio_01": {
+  "name": "Brown Photostudio 01",
+  "tags": [
+   "studio",
+   "lamp",
+   "photo",
+   "chair",
+   "window",
+   "wood",
+   "fluorescent",
+   "couch",
+   "victorian",
+   "backplates"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "natural light",
+   "artificial light",
+   "medium contrast",
+   "studio",
+   "low contrast"
+  ],
+  "downloads": 223569
+ },
+ "christmas_photo_studio_01": {
+  "name": "Christmas Photo Studio 01",
+  "tags": [
+   "couch",
+   "sofa",
+   "wood",
+   "book",
+   "blanket",
+   "tree",
+   "christmas",
+   "step",
+   "ladder",
+   "studio",
+   "backplates"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "night",
+   "high contrast",
+   "artificial light",
+   "studio"
+  ],
+  "downloads": 215081
+ },
+ "photo_studio_loft_hall": {
+  "name": "Photo Studio Loft Hall",
+  "tags": [
+   "couch",
+   "wood",
+   "sunny",
+   "apartment",
+   "backplates"
+  ],
+  "categories": [
+   "indoor",
+   "medium contrast",
+   "urban",
+   "studio",
+   "morning-afternoon",
+   "natural light"
+  ],
+  "downloads": 208084
+ },
+ "studio_small_02": {
+  "name": "Studio Small 02",
+  "tags": [
+   "lamp",
+   "studio",
+   "photo"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "studio",
+   "high contrast",
+   "artificial light"
+  ],
+  "downloads": 205718
+ },
+ "lebombo": {
+  "name": "Lebombo",
+  "tags": [
+   "house",
+   "lamp",
+   "window",
+   "wood floor",
+   "empty"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "morning-afternoon",
+   "low contrast",
+   "natural light",
+   "artificial light"
+  ],
+  "downloads": 199087
+ },
+ "studio_small_05": {
+  "name": "Studio Small 05",
+  "tags": [
+   "lamp",
+   "studio",
+   "photo",
+   "reflector",
+   "dish"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "studio",
+   "high contrast",
+   "artificial light"
+  ],
+  "downloads": 189270
+ },
+ "studio_small_04": {
+  "name": "Studio Small 04",
+  "tags": [
+   "lamp",
+   "studio",
+   "photo"
+  ],
+  "categories": [
+   "indoor",
+   "studio",
+   "urban",
+   "high contrast",
+   "artificial light"
+  ],
+  "downloads": 177986
+ },
+ "studio_small_01": {
+  "name": "Studio Small 01",
+  "tags": [
+   "lamp",
+   "studio",
+   "photo"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "studio",
+   "high contrast",
+   "artificial light"
+  ],
+  "downloads": 177871
+ },
+ "autoshop_01": {
+  "name": "Autoshop 01",
+  "tags": [
+   "garage",
+   "warehouse",
+   "industrial",
+   "car",
+   "workshop"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "low contrast",
+   "artificial light"
+  ],
+  "downloads": 167802
+ },
+ "artist_workshop": {
+  "name": "Artist Workshop",
+  "tags": [
+   "painting",
+   "canvas",
+   "window",
+   "art",
+   "atelier"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "midday",
+   "low contrast",
+   "natural light"
+  ],
+  "downloads": 164344
+ },
+ "blue_photo_studio": {
+  "name": "Blue Photo Studio",
+  "tags": [
+   "couch",
+   "wooden floor",
+   "lamp",
+   "window",
+   "seat",
+   "dark",
+   "backplates"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "natural light",
+   "urban",
+   "medium contrast",
+   "midday"
+  ],
+  "downloads": 163608
+ },
+ "studio_country_hall": {
+  "name": "Studio Country Hall",
+  "tags": [
+   "studio",
+   "wood",
+   "rustic",
+   "kitchen",
+   "chair",
+   "ladder",
+   "carpet",
+   "backplates"
+  ],
+  "categories": [
+   "indoor",
+   "medium contrast",
+   "urban",
+   "studio",
+   "morning-afternoon",
+   "natural light"
+  ],
+  "downloads": 158318
+ },
+ "studio_small_07": {
+  "name": "Studio Small 07",
+  "tags": [
+   "lamp",
+   "photo",
+   "studio",
+   "single"
+  ],
+  "categories": [
+   "indoor",
+   "studio",
+   "urban",
+   "high contrast",
+   "artificial light"
+  ],
+  "downloads": 152729
+ },
+ "paul_lobe_haus": {
+  "name": "Paul Lobe Haus",
+  "tags": [
+   "architecture",
+   "berlin",
+   "germany",
+   "autumn",
+   "glass",
+   "skylight"
+  ],
+  "categories": [
+   "outdoor",
+   "indoor",
+   "urban",
+   "midday",
+   "overcast",
+   "medium contrast",
+   "natural light"
+  ],
+  "downloads": 152445
+ },
+ "empty_warehouse_01": {
+  "name": "Empty Warehouse 01",
+  "tags": [
+   "warehouse",
+   "derelict",
+   "fluorescent",
+   "concrete",
+   "industrial",
+   "backplates"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "morning-afternoon",
+   "medium contrast",
+   "artificial light"
+  ],
+  "downloads": 148206
+ },
+ "christmas_photo_studio_04": {
+  "name": "Christmas Photo Studio 04",
+  "tags": [
+   "couch",
+   "christmas",
+   "photo",
+   "shoot",
+   "curtain",
+   "presents",
+   "fluorescent",
+   "backplates"
+  ],
+  "categories": [
+   "indoor",
+   "studio",
+   "urban",
+   "night",
+   "low contrast",
+   "artificial light"
+  ],
+  "downloads": 143821
+ },
+ "adams_place_bridge": {
+  "name": "Adams Place Bridge",
+  "tags": [
+   "building",
+   "architecture",
+   "europe",
+   "bridge",
+   "tunnel",
+   "path"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "high contrast",
+   "artificial light"
+  ],
+  "downloads": 126456
+ },
+ "royal_esplanade": {
+  "name": "Royal Esplanade",
+  "tags": [
+   "mall",
+   "cruise",
+   "screen",
+   "balcony",
+   "stair",
+   "tile"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "high contrast",
+   "artificial light"
+  ],
+  "downloads": 125915
+ },
+ "neon_photostudio": {
+  "name": "Neon Photostudio",
+  "tags": [
+   "fluorescent",
+   "window",
+   "wood",
+   "lamp",
+   "studio",
+   "chair",
+   "plant",
+   "backplates"
+  ],
+  "categories": [
+   "urban",
+   "indoor",
+   "medium contrast",
+   "artificial light",
+   "natural light",
+   "studio"
+  ],
+  "downloads": 125809
+ },
+ "metro_noord": {
+  "name": "Metro: Noord",
+  "tags": [
+   "train",
+   "metro",
+   "station",
+   "modern",
+   "bench",
+   "glass",
+   "architecture",
+   "empty",
+   "platform",
+   "europe",
+   "amsterdam"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "artificial light",
+   "night",
+   "medium contrast"
+  ],
+  "downloads": 122758
+ },
+ "studio_small_06": {
+  "name": "Studio Small 06",
+  "tags": [
+   "lamp",
+   "studio",
+   "photo"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "studio",
+   "high contrast",
+   "artificial light"
+  ],
+  "downloads": 117930
+ },
+ "blocky_photo_studio": {
+  "name": "Blocky Photo Studio",
+  "tags": [
+   "studio",
+   "stair",
+   "ramp",
+   "stand",
+   "modern",
+   "concrete"
+  ],
+  "categories": [
+   "urban",
+   "indoor",
+   "studio",
+   "artificial light",
+   "natural light",
+   "low contrast"
+  ],
+  "downloads": 117687
+ },
+ "veranda": {
+  "name": "Veranda",
+  "tags": [
+   "table",
+   "tile",
+   "brick",
+   "patio",
+   "veranda",
+   "porch"
+  ],
+  "categories": [
+   "indoor",
+   "outdoor",
+   "urban",
+   "morning-afternoon",
+   "medium contrast",
+   "natural light"
+  ],
+  "downloads": 109784
+ },
+ "ballroom": {
+  "name": "Ballroom",
+  "tags": [
+   "tile",
+   "victorian",
+   "window",
+   "piano",
+   "chandelier"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "medium contrast",
+   "artificial light",
+   "natural light"
+  ],
+  "downloads": 109081
+ },
+ "peppermint_powerplant": {
+  "name": "Peppermint Powerplant",
+  "tags": [
+   "abandoned",
+   "industrial",
+   "factory",
+   "workshop"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "morning-afternoon",
+   "medium contrast",
+   "natural light"
+  ],
+  "downloads": 108299
+ },
+ "hotel_room": {
+  "name": "Hotel Room",
+  "tags": [
+   "bed",
+   "tv",
+   "table",
+   "chair",
+   "mirror",
+   "window",
+   "curtain",
+   "lamp",
+   "hotel"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "high contrast",
+   "natural light",
+   "artificial light"
+  ],
+  "downloads": 106808
+ },
+ "christmas_photo_studio_05": {
+  "name": "Christmas Photo Studio 05",
+  "tags": [
+   "table",
+   "couch",
+   "christmas",
+   "fireplace",
+   "victorian",
+   "apartment",
+   "backplates"
+  ],
+  "categories": [
+   "indoor",
+   "studio",
+   "morning-afternoon",
+   "natural light",
+   "artificial light",
+   "low contrast",
+   "urban"
+  ],
+  "downloads": 105872
+ },
+ "monochrome_studio_02": {
+  "name": "Monochrome Studio 02",
+  "tags": [
+   "lamp",
+   "white",
+   "photo",
+   "dark ceiling",
+   "infinity",
+   "umbrella",
+   "rectangle",
+   "softbox"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "medium contrast"
+  ],
+  "downloads": 104898
+ },
+ "poly_haven_studio": {
+  "name": "Poly Haven Studio",
+  "tags": [
+   "chair",
+   "office",
+   "table",
+   "heater",
+   "cat",
+   "wooden ceiling",
+   "computer",
+   "window",
+   "lamp",
+   "curtain",
+   "tiles",
+   "desk",
+   "room",
+   "bright"
+  ],
+  "categories": [
+   "low contrast",
+   "indoor",
+   "urban",
+   "artificial light",
+   "natural light",
+   "midday"
+  ],
+  "downloads": 104360
+ },
+ "cyclorama_hard_light": {
+  "name": "Cyclorama Hard Light",
+  "tags": [
+   "studio",
+   "lamp",
+   "umbrella",
+   "white",
+   "infinity",
+   "clean"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "high contrast",
+   "urban",
+   "artificial light"
+  ],
+  "downloads": 102886
+ },
+ "empty_play_room": {
+  "name": "Empty Play Room",
+  "tags": [
+   "carpet",
+   "table tennis",
+   "curtain",
+   "fluorescent",
+   "brick",
+   "wood"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "natural light",
+   "artificial light",
+   "medium contrast",
+   "morning-afternoon"
+  ],
+  "downloads": 102504
+ },
+ "colorful_studio": {
+  "name": "Colorful Studio",
+  "tags": [
+   "couch",
+   "bar",
+   "bottle",
+   "incandescent",
+   "set",
+   "lounge",
+   "backplates"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "high contrast",
+   "artificial light"
+  ],
+  "downloads": 99109
+ },
+ "christmas_photo_studio_07": {
+  "name": "Christmas Photo Studio 07",
+  "tags": [
+   "kitchen",
+   "chair",
+   "umbrella",
+   "wood",
+   "wooden floor",
+   "table",
+   "window",
+   "plant",
+   "christmas",
+   "backplates"
+  ],
+  "categories": [
+   "artificial light",
+   "studio",
+   "urban",
+   "indoor",
+   "medium contrast",
+   "high contrast"
+  ],
+  "downloads": 98741
+ },
+ "rostock_laage_airport": {
+  "name": "Rostock-Laage Airport",
+  "tags": [
+   "airport",
+   "hall",
+   "warehouse",
+   "high ceiling",
+   "tiles",
+   "europe",
+   "building",
+   "aviation",
+   "museum",
+   "modern"
+  ],
+  "categories": [
+   "indoor",
+   "low contrast",
+   "natural light",
+   "artificial light",
+   "urban"
+  ],
+  "downloads": 97758
+ },
+ "wooden_lounge": {
+  "name": "Wooden Lounge",
+  "tags": [
+   "couch",
+   "wood",
+   "lamp",
+   "table"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "high contrast",
+   "artificial light"
+  ],
+  "downloads": 97588
+ },
+ "dancing_hall": {
+  "name": "Dancing Hall",
+  "tags": [
+   "lamp",
+   "hall",
+   "architecture",
+   "empty",
+   "curtain",
+   "stage",
+   "backplates"
+  ],
+  "categories": [
+   "urban",
+   "medium contrast",
+   "indoor",
+   "artificial light"
+  ],
+  "downloads": 96274
+ },
+ "thatch_chapel": {
+  "name": "Thatch Chapel",
+  "tags": [
+   "room",
+   "thatch",
+   "windows",
+   "door",
+   "basket",
+   "table",
+   "chapel"
+  ],
+  "categories": [
+   "artificial light",
+   "indoor",
+   "urban",
+   "high contrast",
+   "morning-afternoon"
+  ],
+  "downloads": 95490
+ },
+ "large_corridor": {
+  "name": "Large Corridor",
+  "tags": [
+   "entrance",
+   "hall",
+   "arch",
+   "empty",
+   "victorian",
+   "backplates"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "morning-afternoon",
+   "medium contrast",
+   "natural light"
+  ],
+  "downloads": 94204
+ },
+ "leadenhall_market": {
+  "name": "Leadenhall Market",
+  "tags": [
+   "hall",
+   "mall",
+   "europe",
+   "architecture",
+   "london",
+   "cobblestone",
+   "street",
+   "road"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "morning-afternoon",
+   "medium contrast",
+   "natural light",
+   "artificial light"
+  ],
+  "downloads": 92974
+ },
+ "brown_photostudio_06": {
+  "name": "Brown Photostudio 06",
+  "tags": [
+   "studio",
+   "couch",
+   "curtain",
+   "wood",
+   "mirror",
+   "backplates"
+  ],
+  "categories": [
+   "indoor",
+   "studio",
+   "urban",
+   "natural light",
+   "medium contrast"
+  ],
+  "downloads": 92529
+ },
+ "machine_shop_02": {
+  "name": "Machine Shop 02",
+  "tags": [
+   "workshop",
+   "hall",
+   "warehouse",
+   "industrial",
+   "machine",
+   "metal"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "medium contrast",
+   "natural light"
+  ],
+  "downloads": 85292
+ },
+ "small_empty_room_3": {
+  "name": "Small Empty Room 3",
+  "tags": [
+   "room",
+   "empty",
+   "office",
+   "door",
+   "curtain",
+   "wooden floor",
+   "led panel"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "artificial light",
+   "medium contrast",
+   "morning-afternoon"
+  ],
+  "downloads": 83901
+ },
+ "circus_arena": {
+  "name": "Circus Arena",
+  "tags": [
+   "seat",
+   "theater",
+   "arena",
+   "show"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "medium contrast",
+   "artificial light"
+  ],
+  "downloads": 82019
+ },
+ "skylit_garage": {
+  "name": "Skylit Garage",
+  "tags": [
+   "road",
+   "parking",
+   "pillar",
+   "backplates"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "medium contrast",
+   "natural light"
+  ],
+  "downloads": 82018
+ },
+ "lythwood_room": {
+  "name": "Lythwood Room",
+  "tags": [
+   "couch",
+   "bed",
+   "lamp",
+   "window",
+   "mantel",
+   "carpet",
+   "backplates"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "midday",
+   "overcast",
+   "low contrast",
+   "natural light",
+   "artificial light"
+  ],
+  "downloads": 80145
+ },
+ "comfy_cafe": {
+  "name": "Comfy Caf\u00e9",
+  "tags": [
+   "shop",
+   "coffee",
+   "cafe",
+   "couch",
+   "table",
+   "store",
+   "backplates"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "low contrast",
+   "artificial light"
+  ],
+  "downloads": 78619
+ },
+ "aerodynamics_workshop": {
+  "name": "Aerodynamics Workshop",
+  "tags": [
+   "machine",
+   "industrial",
+   "workshop",
+   "wind tunnel",
+   "window"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "morning-afternoon",
+   "medium contrast",
+   "natural light",
+   "artificial light"
+  ],
+  "downloads": 78014
+ },
+ "photo_studio_london_hall": {
+  "name": "Photo Studio London Hall",
+  "tags": [
+   "table",
+   "couch",
+   "victorian",
+   "apartment",
+   "backplates"
+  ],
+  "categories": [
+   "indoor",
+   "natural light",
+   "urban",
+   "low contrast",
+   "midday",
+   "studio"
+  ],
+  "downloads": 77500
+ },
+ "pine_attic": {
+  "name": "Pine Attic",
+  "tags": [
+   "wood",
+   "carpet",
+   "pallet",
+   "skylight",
+   "wooden ceiling",
+   "cozy",
+   "warm",
+   "backplates"
+  ],
+  "categories": [
+   "indoor",
+   "artificial light",
+   "natural light",
+   "urban",
+   "medium contrast"
+  ],
+  "downloads": 75592
+ },
+ "reading_room": {
+  "name": "Reading Room",
+  "tags": [
+   "chair",
+   "couch",
+   "window",
+   "door",
+   "tile"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "morning-afternoon",
+   "medium contrast",
+   "natural light"
+  ],
+  "downloads": 72324
+ },
+ "brown_photostudio_04": {
+  "name": "Brown Photostudio 04",
+  "tags": [
+   "studio",
+   "couch",
+   "bed",
+   "window",
+   "table",
+   "kitchen",
+   "plant",
+   "curtain",
+   "backplates"
+  ],
+  "categories": [
+   "studio",
+   "natural light",
+   "indoor",
+   "urban",
+   "midday",
+   "low contrast"
+  ],
+  "downloads": 71473
+ },
+ "bathroom": {
+  "name": "Bathroom",
+  "tags": [
+   "bath",
+   "basin",
+   "tiles",
+   "sink"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "medium contrast",
+   "artificial light"
+  ],
+  "downloads": 71126
+ },
+ "abandoned_hall_01": {
+  "name": "Abandoned Hall 01",
+  "tags": [
+   "hall",
+   "window",
+   "abandoned",
+   "empty",
+   "bare"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "low contrast",
+   "natural light"
+  ],
+  "downloads": 68042
+ },
+ "kiara_interior": {
+  "name": "Kiara Interior",
+  "tags": [
+   "tile",
+   "table",
+   "fridge",
+   "window",
+   "door",
+   "glass",
+   "kitchen",
+   "lounge"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "sunrise-sunset",
+   "medium contrast",
+   "natural light",
+   "artificial light"
+  ],
+  "downloads": 67615
+ },
+ "small_empty_room_1": {
+  "name": "Small Empty Room 1",
+  "tags": [
+   "room",
+   "empty",
+   "office",
+   "door",
+   "window",
+   "curtain",
+   "wooden floor"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "natural light",
+   "medium contrast",
+   "midday"
+  ],
+  "downloads": 65288
+ },
+ "photo_studio_broadway_hall": {
+  "name": "Photo Studio Broadway Hall",
+  "tags": [
+   "wood",
+   "wall",
+   "chair",
+   "flash",
+   "umbrella",
+   "studio",
+   "photo",
+   "backplates"
+  ],
+  "categories": [
+   "indoor",
+   "low contrast",
+   "natural light",
+   "overcast",
+   "urban",
+   "studio",
+   "morning-afternoon"
+  ],
+  "downloads": 64413
+ },
+ "small_hangar_01": {
+  "name": "Small Hangar 01",
+  "tags": [
+   "hangar",
+   "plane",
+   "industrial",
+   "warehouse"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "morning-afternoon",
+   "low contrast",
+   "natural light"
+  ],
+  "downloads": 64166
+ },
+ "dresden_station_night": {
+  "name": "Dresden Station Night",
+  "tags": [
+   "train",
+   "station",
+   "bench",
+   "hall",
+   "tracks",
+   "fluorescent"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "night",
+   "medium contrast",
+   "artificial light"
+  ],
+  "downloads": 62193
+ },
+ "cave_wall": {
+  "name": "Cave Wall",
+  "tags": [
+   "rock",
+   "tree",
+   "wall",
+   "river",
+   "vine",
+   "ledge",
+   "cave"
+  ],
+  "categories": [
+   "outdoor",
+   "indoor",
+   "nature",
+   "morning-afternoon",
+   "medium contrast",
+   "natural light"
+  ],
+  "downloads": 61346
+ },
+ "aft_lounge": {
+  "name": "Aft Lounge",
+  "tags": [
+   "lounge",
+   "chair",
+   "ship",
+   "stage",
+   "carpet",
+   "window",
+   "ocean",
+   "sun",
+   "lamp",
+   "table"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "sunrise-sunset",
+   "clear",
+   "high contrast",
+   "natural light",
+   "artificial light"
+  ],
+  "downloads": 61019
+ },
+ "industrial_pipe_and_valve_01": {
+  "name": "Industrial Pipe & Valve 01",
+  "tags": [
+   "workshop",
+   "lamp",
+   "industrial",
+   "warehouse"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "high contrast",
+   "artificial light"
+  ],
+  "downloads": 59761
+ },
+ "christmas_photo_studio_02": {
+  "name": "Christmas Photo Studio 02",
+  "tags": [
+   "blanket",
+   "cloth",
+   "christmas",
+   "ladder",
+   "wood",
+   "studio",
+   "backplates"
+  ],
+  "categories": [
+   "indoor",
+   "studio",
+   "urban",
+   "medium contrast",
+   "artificial light"
+  ],
+  "downloads": 59376
+ },
+ "parking_garage": {
+  "name": "Parking Garage",
+  "tags": [
+   "lamp",
+   "car",
+   "parking",
+   "road",
+   "garage",
+   "underground",
+   "backplates"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "natural light",
+   "high contrast"
+  ],
+  "downloads": 56688
+ },
+ "georgentor": {
+  "name": "Georgentor",
+  "tags": [
+   "brick",
+   "architecture",
+   "tunnel",
+   "passage"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "medium contrast",
+   "natural light"
+  ],
+  "downloads": 56132
+ },
+ "ferndale_studio_12": {
+  "name": "Ferndale Studio 12",
+  "tags": [
+   "photo",
+   "lamp",
+   "infinity",
+   "dark ceiling",
+   "rectangle",
+   "tube",
+   "blue",
+   "colors",
+   "white"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "medium contrast"
+  ],
+  "downloads": 55540
+ },
+ "old_bus_depot": {
+  "name": "Old Bus Depot",
+  "tags": [
+   "warehouse",
+   "industrial",
+   "concrete",
+   "abandoned",
+   "backplates"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "midday",
+   "medium contrast",
+   "natural light"
+  ],
+  "downloads": 54116
+ },
+ "brown_photostudio_07": {
+  "name": "Brown Photostudio 07",
+  "tags": [
+   "studio",
+   "bed",
+   "fabric",
+   "wood",
+   "wooden floor",
+   "white",
+   "windows",
+   "chair"
+  ],
+  "categories": [
+   "natural light",
+   "studio",
+   "indoor",
+   "medium contrast",
+   "urban"
+  ],
+  "downloads": 53485
+ },
+ "small_cathedral_02": {
+  "name": "Small Cathedral 02",
+  "tags": [
+   "sun",
+   "europe",
+   "architecture",
+   "arch",
+   "church",
+   "tree",
+   "cobblestone",
+   "brick",
+   "backplates"
+  ],
+  "categories": [
+   "outdoor",
+   "urban",
+   "sunrise-sunset",
+   "partly cloudy",
+   "medium contrast",
+   "natural light",
+   "indoor"
+  ],
+  "downloads": 53329
+ },
+ "modern_bathroom": {
+  "name": "Modern Bathroom",
+  "tags": [
+   "contemporary",
+   "clean",
+   "white",
+   "bath",
+   "shower",
+   "toilet",
+   "basin",
+   "sink",
+   "bathroom",
+   "spacious",
+   "tiles",
+   "sloped ceiling",
+   "heater"
+  ],
+  "categories": [
+   "indoor",
+   "midday",
+   "low contrast",
+   "natural light"
+  ],
+  "downloads": 51688
+ },
+ "old_hall": {
+  "name": "Old Hall",
+  "tags": [
+   "victorian",
+   "abandoned",
+   "empty",
+   "hall",
+   "europe",
+   "building",
+   "arch",
+   "backplates"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "morning-afternoon",
+   "medium contrast",
+   "natural light"
+  ],
+  "downloads": 51505
+ },
+ "decor_shop": {
+  "name": "Decor Shop",
+  "tags": [
+   "tile",
+   "couch",
+   "decor",
+   "chandelier",
+   "store",
+   "shop",
+   "backplates"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "morning-afternoon",
+   "medium contrast",
+   "artificial light"
+  ],
+  "downloads": 51216
+ },
+ "hamburg_hbf": {
+  "name": "Hamburg Hbf",
+  "tags": [
+   "hall",
+   "windows",
+   "sun",
+   "train",
+   "station"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "morning-afternoon",
+   "medium contrast",
+   "natural light"
+  ],
+  "downloads": 51094
+ },
+ "gym_entrance": {
+  "name": "Gym Entrance",
+  "tags": [
+   "shop",
+   "couch",
+   "gym",
+   "red",
+   "fluorescent"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "medium contrast",
+   "artificial light"
+  ],
+  "downloads": 50859
+ },
+ "provence_studio": {
+  "name": "Provence Studio",
+  "tags": [
+   "couch",
+   "stair",
+   "door",
+   "studio",
+   "umbrella",
+   "chair",
+   "curtain",
+   "bicycle"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "urban",
+   "artificial light",
+   "low contrast"
+  ],
+  "downloads": 50645
+ },
+ "brown_photostudio_05": {
+  "name": "Brown Photostudio 05",
+  "tags": [
+   "wood",
+   "couch",
+   "decor",
+   "studio",
+   "windows",
+   "door",
+   "curtain",
+   "backplates"
+  ],
+  "categories": [
+   "indoor",
+   "natural light",
+   "urban",
+   "morning-afternoon",
+   "low contrast",
+   "studio"
+  ],
+  "downloads": 49875
+ },
+ "peppermint_powerplant_2": {
+  "name": "Peppermint Powerplant 2",
+  "tags": [
+   "abandoned",
+   "industrial",
+   "window",
+   "workshop",
+   "tiles",
+   "machine",
+   "factory"
+  ],
+  "categories": [
+   "urban",
+   "natural light",
+   "sunrise-sunset",
+   "indoor",
+   "medium contrast"
+  ],
+  "downloads": 49559
+ },
+ "glass_passage": {
+  "name": "Glass Passage",
+  "tags": [
+   "tunnel",
+   "plant",
+   "tree",
+   "lamp",
+   "enclosure"
+  ],
+  "categories": [
+   "indoor",
+   "nature",
+   "urban",
+   "low contrast",
+   "natural light",
+   "artificial light"
+  ],
+  "downloads": 49272
+ },
+ "anniversary_lounge": {
+  "name": "Anniversary Lounge",
+  "tags": [
+   "window",
+   "room",
+   "couch",
+   "lamp",
+   "carpet",
+   "table"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "medium contrast",
+   "natural light",
+   "artificial light"
+  ],
+  "downloads": 49174
+ },
+ "sculpture_exhibition": {
+  "name": "Sculpture Exhibition",
+  "tags": [
+   "horse",
+   "art",
+   "exhibition",
+   "museum"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "medium contrast",
+   "artificial light"
+  ],
+  "downloads": 47213
+ },
+ "mirrored_hall": {
+  "name": "Mirrored Hall",
+  "tags": [
+   "hall",
+   "mirror",
+   "window",
+   "victorian",
+   "high ceiling",
+   "abandoned"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "medium contrast",
+   "natural light",
+   "midday"
+  ],
+  "downloads": 46899
+ },
+ "blinds": {
+  "name": "Blinds",
+  "tags": [
+   "kitchen",
+   "window",
+   "counter",
+   "table"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "morning-afternoon",
+   "medium contrast",
+   "natural light"
+  ],
+  "downloads": 46310
+ },
+ "burnt_warehouse": {
+  "name": "Burnt Warehouse",
+  "tags": [
+   "abandoned",
+   "warehouse",
+   "industrial",
+   "concrete",
+   "burnt",
+   "trash",
+   "brick",
+   "rubble",
+   "ruin",
+   "backplates"
+  ],
+  "categories": [
+   "natural light",
+   "indoor",
+   "urban",
+   "medium contrast"
+  ],
+  "downloads": 46153
+ },
+ "drachenfels_cellar": {
+  "name": "Drachenfels Cellar",
+  "tags": [
+   "tunnel",
+   "brick",
+   "dirt",
+   "cave",
+   "castle",
+   "arch",
+   "shelter",
+   "doorway"
+  ],
+  "categories": [
+   "indoor",
+   "nature",
+   "urban",
+   "medium contrast",
+   "natural light"
+  ],
+  "downloads": 45179
+ },
+ "bush_restaurant": {
+  "name": "Bush Restaurant",
+  "tags": [
+   "table",
+   "chair",
+   "restaurant",
+   "window",
+   "door"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "medium contrast",
+   "natural light"
+  ],
+  "downloads": 45125
+ },
+ "lythwood_lounge": {
+  "name": "Lythwood Lounge",
+  "tags": [
+   "couch",
+   "warm",
+   "lounge",
+   "lamp",
+   "room"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "midday",
+   "overcast",
+   "medium contrast",
+   "natural light",
+   "artificial light"
+  ],
+  "downloads": 45042
+ },
+ "subway_entrance": {
+  "name": "Subway Entrance",
+  "tags": [
+   "tile",
+   "fluorescent",
+   "stair",
+   "map",
+   "tunnel",
+   "station",
+   "escalator"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "midday",
+   "medium contrast",
+   "artificial light"
+  ],
+  "downloads": 44812
+ },
+ "christmas_photo_studio_03": {
+  "name": "Christmas Photo Studio 03",
+  "tags": [
+   "couch",
+   "christmas",
+   "photo",
+   "shoot",
+   "backplates"
+  ],
+  "categories": [
+   "indoor",
+   "studio",
+   "urban",
+   "artificial light",
+   "medium contrast",
+   "night"
+  ],
+  "downloads": 44592
+ },
+ "phone_shop": {
+  "name": "Phone Shop",
+  "tags": [
+   "lamp",
+   "shop",
+   "store",
+   "display",
+   "counter"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "medium contrast",
+   "artificial light"
+  ],
+  "downloads": 44244
+ },
+ "country_club": {
+  "name": "Country Club",
+  "tags": [
+   "victorian",
+   "room",
+   "window",
+   "ballroom",
+   "wood floor",
+   "backplates"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "natural light",
+   "high contrast",
+   "morning-afternoon"
+  ],
+  "downloads": 44014
+ },
+ "cinema_lobby": {
+  "name": "Cinema Lobby",
+  "tags": [
+   "couch",
+   "seat",
+   "bench",
+   "fluorescent"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "medium contrast",
+   "artificial light"
+  ],
+  "downloads": 42858
+ },
+ "st_fagans_interior": {
+  "name": "St. Fagans Interior",
+  "tags": [
+   "bench",
+   "couch",
+   "lobby",
+   "modern",
+   "museum",
+   "stairs",
+   "wooden floor"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "low contrast",
+   "artificial light"
+  ],
+  "downloads": 42753
+ },
+ "relax_inn_seaview_suite": {
+  "name": "Relax Inn Seaview Suite",
+  "tags": [
+   "hotel",
+   "bed",
+   "bedroom",
+   "window",
+   "clock",
+   "table",
+   "balcony",
+   "sliding glass door",
+   "wicker ottoman",
+   "chaise"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "natural light",
+   "artificial light",
+   "medium contrast",
+   "midday",
+   "morning-afternoon"
+  ],
+  "downloads": 42648
+ },
+ "empty_workshop": {
+  "name": "Empty Workshop",
+  "tags": [
+   "bare",
+   "empty",
+   "clean",
+   "spacious",
+   "brick",
+   "concrete",
+   "wood"
+  ],
+  "categories": [
+   "medium contrast",
+   "indoor",
+   "urban",
+   "midday",
+   "natural light"
+  ],
+  "downloads": 41466
+ },
+ "warm_restaurant_night": {
+  "name": "Warm Restaurant Night",
+  "tags": [
+   "restaurant",
+   "seat",
+   "chair",
+   "bench",
+   "animal skin",
+   "dining",
+   "rafters",
+   "window",
+   "table",
+   "tiles",
+   "cozy",
+   "fireplace"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "artificial light",
+   "night",
+   "medium contrast"
+  ],
+  "downloads": 41395
+ },
+ "hangar_interior": {
+  "name": "Hangar Interior",
+  "tags": [
+   "hangar",
+   "plane",
+   "airport",
+   "concrete",
+   "aviation",
+   "warehouse"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "natural light",
+   "medium contrast",
+   "midday"
+  ],
+  "downloads": 41168
+ },
+ "old_room": {
+  "name": "Old Room",
+  "tags": [
+   "window",
+   "arch",
+   "fireplace",
+   "backplates"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "morning-afternoon",
+   "low contrast",
+   "natural light"
+  ],
+  "downloads": 40278
+ },
+ "en_suite": {
+  "name": "En Suite",
+  "tags": [
+   "bathroom",
+   "sink",
+   "basin",
+   "shower",
+   "toilet"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "artificial light",
+   "high contrast"
+  ],
+  "downloads": 40245
+ },
+ "acoustical_shell": {
+  "name": "Acoustical Shell",
+  "tags": [
+   "stage",
+   "promenade",
+   "tree",
+   "garden",
+   "bay"
+  ],
+  "categories": [
+   "indoor",
+   "outdoor",
+   "natural light",
+   "urban",
+   "morning-afternoon",
+   "partly cloudy",
+   "medium contrast"
+  ],
+  "downloads": 40147
+ },
+ "carpentry_shop_02": {
+  "name": "Carpentry Shop 02",
+  "tags": [
+   "lamp",
+   "fluorescent",
+   "workshop",
+   "machine",
+   "tools",
+   "wood",
+   "carpentry",
+   "workbench"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "high contrast",
+   "artificial light"
+  ],
+  "downloads": 39890
+ },
+ "solitude_interior": {
+  "name": "Solitude Interior",
+  "tags": [
+   "architecture",
+   "europe",
+   "building",
+   "column",
+   "pillar",
+   "arch",
+   "victorian",
+   "backplates"
+  ],
+  "categories": [
+   "indoor",
+   "medium contrast",
+   "urban",
+   "natural light",
+   "morning-afternoon"
+  ],
+  "downloads": 39555
+ },
+ "billiard_hall": {
+  "name": "Billiard Hall",
+  "tags": [
+   "brick",
+   "pool",
+   "snooker",
+   "ball game",
+   "carpet",
+   "window",
+   "lamp",
+   "billiards",
+   "table"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "natural light",
+   "artificial light",
+   "medium contrast",
+   "morning-afternoon"
+  ],
+  "downloads": 39476
+ },
+ "studio_kontrast_04": {
+  "name": "Studio Kontrast 04",
+  "tags": [
+   "infinity",
+   "lamp",
+   "white",
+   "rectangle",
+   "softbox",
+   "photo"
+  ],
+  "categories": [
+   "studio",
+   "urban",
+   "artificial light",
+   "indoor",
+   "low contrast"
+  ],
+  "downloads": 39266
+ },
+ "pretville_cinema": {
+  "name": "Pretville Cinema",
+  "tags": [
+   "chair",
+   "seat",
+   "stage",
+   "cinema",
+   "theater",
+   "movie",
+   "red",
+   "piano",
+   "chandelier",
+   "projector"
+  ],
+  "categories": [
+   "indoor",
+   "artificial light",
+   "medium contrast",
+   "urban"
+  ],
+  "downloads": 39040
+ },
+ "small_cave": {
+  "name": "Small Cave",
+  "tags": [
+   "cave",
+   "forest",
+   "rock"
+  ],
+  "categories": [
+   "indoor",
+   "nature",
+   "morning-afternoon",
+   "medium contrast",
+   "natural light"
+  ],
+  "downloads": 38451
+ },
+ "abandoned_tiled_room": {
+  "name": "Abandoned Tiled Room",
+  "tags": [
+   "abandoned",
+   "industrial",
+   "rubble",
+   "ruin",
+   "trash",
+   "weathered",
+   "broken",
+   "neglected",
+   "decay",
+   "debris",
+   "grunge",
+   "window"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "natural light",
+   "medium contrast",
+   "sunrise-sunset"
+  ],
+  "downloads": 38251
+ },
+ "vestibule": {
+  "name": "Vestibule",
+  "tags": [
+   "wooden floor",
+   "victorian",
+   "high ceiling",
+   "arch",
+   "architecture",
+   "europe",
+   "building",
+   "pillar",
+   "backplates"
+  ],
+  "categories": [
+   "indoor",
+   "natural light",
+   "medium contrast",
+   "urban"
+  ],
+  "downloads": 37952
+ },
+ "machine_shop_01": {
+  "name": "Machine Shop 01",
+  "tags": [
+   "workshop",
+   "hall",
+   "warehouse",
+   "industrial",
+   "machine",
+   "metal"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "medium contrast",
+   "natural light"
+  ],
+  "downloads": 37841
+ },
+ "glasshouse_interior": {
+  "name": "Glasshouse Interior",
+  "tags": [
+   "large windows",
+   "bed",
+   "kitchen",
+   "dining table",
+   "fireplace",
+   "vintage carpet",
+   "cozy",
+   "panoramic",
+   "vista"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "natural light",
+   "nature",
+   "low contrast",
+   "morning-afternoon",
+   "partly cloudy"
+  ],
+  "downloads": 37819
+ },
+ "graffiti_shelter": {
+  "name": "Graffiti Shelter",
+  "tags": [
+   "tree",
+   "shelter",
+   "bench",
+   "road",
+   "path",
+   "graffiti",
+   "hut",
+   "autumn"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "midday",
+   "overcast",
+   "medium contrast",
+   "natural light"
+  ],
+  "downloads": 37794
+ },
+ "reinforced_concrete_01": {
+  "name": "Reinforced Concrete 01",
+  "tags": [
+   "tree",
+   "sun",
+   "grass",
+   "concrete",
+   "rubble",
+   "ruin",
+   "warehouse",
+   "industrial",
+   "slab",
+   "abandoned",
+   "backplates"
+  ],
+  "categories": [
+   "outdoor",
+   "indoor",
+   "urban",
+   "sunrise-sunset",
+   "clear",
+   "medium contrast",
+   "natural light"
+  ],
+  "downloads": 37777
+ },
+ "moon_lab": {
+  "name": "Moon Lab",
+  "tags": [
+   "lamp",
+   "lunar",
+   "sand",
+   "simulation",
+   "science",
+   "museum",
+   "laboratory"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "artificial light",
+   "high contrast",
+   "studio",
+   "collection: moon"
+  ],
+  "downloads": 37469
+ },
+ "mutianyu": {
+  "name": "Mutianyu",
+  "tags": [
+   "arch",
+   "brick",
+   "window",
+   "mountain",
+   "great wall"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "morning-afternoon",
+   "clear",
+   "low contrast",
+   "natural light"
+  ],
+  "downloads": 37142
+ },
+ "teufelsberg_lookout": {
+  "name": "Teufelsberg Lookout",
+  "tags": [
+   "graffiti",
+   "abandoned",
+   "art",
+   "pallet",
+   "industrial",
+   "forest",
+   "view"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "morning-afternoon",
+   "partly cloudy",
+   "medium contrast",
+   "natural light"
+  ],
+  "downloads": 37139
+ },
+ "tv_studio": {
+  "name": "TV Studio",
+  "tags": [
+   "camera",
+   "studio",
+   "set",
+   "news",
+   "show"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "high contrast",
+   "artificial light"
+  ],
+  "downloads": 36763
+ },
+ "abandoned_greenhouse": {
+  "name": "Abandoned Greenhouse",
+  "tags": [
+   "warehouse",
+   "concrete",
+   "greenhouse",
+   "abandoned",
+   "industrial",
+   "graffiti"
+  ],
+  "categories": [
+   "low contrast",
+   "natural light",
+   "indoor",
+   "urban",
+   "overcast",
+   "midday"
+  ],
+  "downloads": 36614
+ },
+ "ferndale_studio_04": {
+  "name": "Ferndale Studio 04",
+  "tags": [
+   "photo",
+   "lamp",
+   "infinity",
+   "dark ceiling",
+   "umbrella",
+   "rectangle",
+   "spotlight",
+   "yellow",
+   "green",
+   "teal"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "medium contrast"
+  ],
+  "downloads": 36503
+ },
+ "surgery": {
+  "name": "Surgery",
+  "tags": [
+   "bed",
+   "table",
+   "hospital",
+   "lamp",
+   "medical",
+   "operation"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "medium contrast",
+   "artificial light"
+  ],
+  "downloads": 36406
+ },
+ "christmas_photo_studio_06": {
+  "name": "Christmas Photo Studio 06",
+  "tags": [
+   "couch",
+   "christmas",
+   "photo",
+   "shoot",
+   "clock",
+   "painting",
+   "chair"
+  ],
+  "categories": [
+   "medium contrast",
+   "urban",
+   "indoor",
+   "artificial light",
+   "studio"
+  ],
+  "downloads": 36333
+ },
+ "workshop": {
+  "name": "Workshop",
+  "tags": [
+   "fluorescent",
+   "lamp",
+   "table",
+   "workshop",
+   "machine",
+   "tools",
+   "concrete",
+   "mess"
+  ],
+  "categories": [
+   "indoor",
+   "high contrast",
+   "artificial light",
+   "urban"
+  ],
+  "downloads": 36072
+ },
+ "museum_of_ethnography": {
+  "name": "Museum of Ethnography",
+  "tags": [
+   "museum",
+   "antique",
+   "display"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "medium contrast",
+   "artificial light"
+  ],
+  "downloads": 35841
+ },
+ "small_empty_house": {
+  "name": "Small Empty House",
+  "tags": [
+   "house",
+   "tile",
+   "lamp",
+   "door"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "morning-afternoon",
+   "medium contrast",
+   "natural light"
+  ],
+  "downloads": 35711
+ },
+ "teufelsberg_inner": {
+  "name": "Teufelsberg Inner",
+  "tags": [
+   "abandoned",
+   "graffiti",
+   "art",
+   "industrial"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "midday",
+   "overcast",
+   "medium contrast",
+   "natural light"
+  ],
+  "downloads": 34879
+ },
+ "unfinished_office": {
+  "name": "Unfinished Office",
+  "tags": [
+   "room",
+   "empty",
+   "construction",
+   "office",
+   "door",
+   "white"
+  ],
+  "categories": [
+   "natural light",
+   "indoor",
+   "urban",
+   "morning-afternoon",
+   "low contrast"
+  ],
+  "downloads": 34584
+ },
+ "boiler_room": {
+  "name": "Boiler Room",
+  "tags": [
+   "machine",
+   "industrial",
+   "pipes",
+   "factory"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "low contrast",
+   "natural light",
+   "artificial light"
+  ],
+  "downloads": 34460
+ },
+ "pillars": {
+  "name": "Pillars",
+  "tags": [
+   "column",
+   "architecture",
+   "monument"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "morning-afternoon",
+   "low contrast",
+   "natural light"
+  ],
+  "downloads": 34458
+ },
+ "hospital_room": {
+  "name": "Hospital Room",
+  "tags": [
+   "bed",
+   "table",
+   "hospital",
+   "lamp",
+   "medical",
+   "operation"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "medium contrast",
+   "artificial light"
+  ],
+  "downloads": 34175
+ },
+ "brown_photostudio_03": {
+  "name": "Brown Photostudio 03",
+  "tags": [
+   "couch",
+   "studio",
+   "window",
+   "fireplace",
+   "plant",
+   "modern",
+   "backplates"
+  ],
+  "categories": [
+   "indoor",
+   "studio",
+   "natural light",
+   "urban",
+   "low contrast",
+   "morning-afternoon"
+  ],
+  "downloads": 34150
+ },
+ "aircraft_workshop_01": {
+  "name": "Aircraft Workshop 01",
+  "tags": [
+   "workshop",
+   "industrial",
+   "warehouse",
+   "scaffold"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "morning-afternoon",
+   "medium contrast",
+   "natural light",
+   "artificial light"
+  ],
+  "downloads": 34029
+ },
+ "sepulchral_chapel_rotunda": {
+  "name": "Sepulchral Chapel Rotunda",
+  "tags": [
+   "tiles",
+   "architecture",
+   "roman",
+   "hall",
+   "dome",
+   "pantheon",
+   "circular"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "medium contrast",
+   "natural light"
+  ],
+  "downloads": 33473
+ },
+ "ferndale_studio_11": {
+  "name": "Ferndale Studio 11",
+  "tags": [
+   "photo",
+   "lamp",
+   "infinity",
+   "dark ceiling",
+   "rectangle",
+   "tube",
+   "white",
+   "warm"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "medium contrast"
+  ],
+  "downloads": 33421
+ },
+ "ferndale_studio_01": {
+  "name": "Ferndale Studio 01",
+  "tags": [
+   "photo",
+   "lamp",
+   "infinity",
+   "dark ceiling",
+   "umbrella",
+   "white"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "high contrast"
+  ],
+  "downloads": 32743
+ },
+ "university_workshop": {
+  "name": "University Workshop",
+  "tags": [
+   "machine",
+   "workshop",
+   "tools",
+   "carpentry",
+   "workbench",
+   "spacious",
+   "industrial",
+   "concrete floor",
+   "high ceiling"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "natural light",
+   "medium contrast",
+   "midday"
+  ],
+  "downloads": 32572
+ },
+ "entrance_hall": {
+  "name": "Entrance Hall",
+  "tags": [
+   "victorian",
+   "window",
+   "tile"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "midday",
+   "medium contrast",
+   "natural light",
+   "artificial light"
+  ],
+  "downloads": 32387
+ },
+ "lapa": {
+  "name": "Lapa",
+  "tags": [
+   "thatch",
+   "couch",
+   "garden",
+   "plant",
+   "gazebo"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "medium contrast",
+   "natural light",
+   "artificial light"
+  ],
+  "downloads": 32134
+ },
+ "small_cathedral": {
+  "name": "Small Cathedral",
+  "tags": [
+   "church",
+   "chapel",
+   "carpet",
+   "painting",
+   "religion",
+   "backplates"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "low contrast",
+   "natural light"
+  ],
+  "downloads": 32095
+ },
+ "mosaic_tunnel": {
+  "name": "Mosaic Tunnel",
+  "tags": [
+   "path",
+   "tunnel",
+   "tiles",
+   "concrete",
+   "pipe",
+   "art",
+   "fluorescent",
+   "lamp",
+   "backplates"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "medium contrast",
+   "artificial light"
+  ],
+  "downloads": 32059
+ },
+ "marry_hall": {
+  "name": "Marry Hall",
+  "tags": [
+   "curtain",
+   "couch",
+   "studio",
+   "text",
+   "window",
+   "chair",
+   "backplates"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "urban",
+   "natural light",
+   "morning-afternoon",
+   "artificial light",
+   "low contrast"
+  ],
+  "downloads": 31746
+ },
+ "hayloft": {
+  "name": "Hayloft",
+  "tags": [
+   "barn",
+   "farm",
+   "hay",
+   "timber",
+   "rafters",
+   "pallet",
+   "rural",
+   "rustic"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "natural light",
+   "medium contrast",
+   "midday"
+  ],
+  "downloads": 31453
+ },
+ "garage": {
+  "name": "Garage",
+  "tags": [
+   "garage",
+   "fluorescent",
+   "concrete",
+   "parking",
+   "shelves",
+   "orange",
+   "mess",
+   "tools",
+   "junk"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "high contrast",
+   "natural light",
+   "artificial light"
+  ],
+  "downloads": 31195
+ },
+ "unfinished_office_night": {
+  "name": "Unfinished Office Night",
+  "tags": [
+   "room",
+   "empty",
+   "construction",
+   "office",
+   "door",
+   "white"
+  ],
+  "categories": [
+   "artificial light",
+   "urban",
+   "night",
+   "indoor",
+   "medium contrast"
+  ],
+  "downloads": 31118
+ },
+ "music_hall_02": {
+  "name": "Music Hall 02",
+  "tags": [
+   "hall",
+   "empty",
+   "victorian",
+   "window",
+   "couch"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "medium contrast",
+   "artificial light",
+   "natural light"
+  ],
+  "downloads": 30343
+ },
+ "industrial_pipe_and_valve_02": {
+  "name": "Industrial Pipe & Valve 02",
+  "tags": [
+   "industrial",
+   "lamp",
+   "warehouse",
+   "workshop"
+  ],
+  "categories": [
+   "artificial light",
+   "high contrast",
+   "indoor",
+   "urban"
+  ],
+  "downloads": 30034
+ },
+ "vintage_measuring_lab": {
+  "name": "Vintage Measuring Lab",
+  "tags": [
+   "machine",
+   "industrial",
+   "workshop",
+   "laboratory"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "medium contrast",
+   "natural light",
+   "artificial light"
+  ],
+  "downloads": 29339
+ },
+ "warm_restaurant": {
+  "name": "Warm Restaurant",
+  "tags": [
+   "window",
+   "table",
+   "restaurant",
+   "chair",
+   "tiles",
+   "bench",
+   "animal skin",
+   "rafters",
+   "dining",
+   "cozy",
+   "fireplace",
+   "seat"
+  ],
+  "categories": [
+   "indoor",
+   "medium contrast",
+   "natural light",
+   "urban",
+   "morning-afternoon"
+  ],
+  "downloads": 29018
+ },
+ "old_depot": {
+  "name": "Old Depot",
+  "tags": [
+   "warehouse",
+   "abandoned",
+   "industrial"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "morning-afternoon",
+   "clear",
+   "low contrast",
+   "natural light"
+  ],
+  "downloads": 28900
+ },
+ "floral_tent": {
+  "name": "Floral Tent",
+  "tags": [
+   "bush",
+   "plant",
+   "sun",
+   "tiles",
+   "tent",
+   "canopy"
+  ],
+  "categories": [
+   "indoor",
+   "nature",
+   "urban",
+   "midday",
+   "medium contrast",
+   "natural light"
+  ],
+  "downloads": 28755
+ },
+ "industrial_workshop_foundry": {
+  "name": "Industrial Workshop Foundry",
+  "tags": [
+   "industrial",
+   "warehouse",
+   "workshop",
+   "machine",
+   "tools"
+  ],
+  "categories": [
+   "indoor",
+   "medium contrast",
+   "artificial light",
+   "natural light",
+   "urban"
+  ],
+  "downloads": 28383
+ },
+ "art_studio": {
+  "name": "Art Studio",
+  "tags": [
+   "painting",
+   "art",
+   "workshop",
+   "window",
+   "atelier"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "medium contrast",
+   "natural light",
+   "artificial light"
+  ],
+  "downloads": 28374
+ },
+ "cabin": {
+  "name": "Cabin",
+  "tags": [
+   "bed",
+   "tv",
+   "hotel",
+   "cabin",
+   "boat",
+   "ship",
+   "cruise"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "high contrast",
+   "artificial light"
+  ],
+  "downloads": 28033
+ },
+ "concrete_tunnel_02": {
+  "name": "Concrete Tunnel 02",
+  "tags": [
+   "asphalt",
+   "concrete",
+   "tunnel",
+   "road",
+   "underpass"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "midday",
+   "medium contrast",
+   "natural light"
+  ],
+  "downloads": 27690
+ },
+ "music_hall_01": {
+  "name": "Music Hall 01",
+  "tags": [
+   "theater",
+   "organ",
+   "chair",
+   "victorian",
+   "hall"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "medium contrast",
+   "artificial light"
+  ],
+  "downloads": 27268
+ },
+ "abandoned_factory_canteen_02": {
+  "name": "Abandoned Factory Canteen 02",
+  "tags": [
+   "hall",
+   "abandoned",
+   "industrial",
+   "boxes",
+   "backplates"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "natural light",
+   "medium contrast"
+  ],
+  "downloads": 26962
+ },
+ "abandoned_workshop": {
+  "name": "Abandoned workshop",
+  "tags": [
+   "abandoned",
+   "warehouse",
+   "rubble",
+   "brick",
+   "pillar",
+   "bare",
+   "empty",
+   "backplates"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "medium contrast",
+   "natural light"
+  ],
+  "downloads": 26939
+ },
+ "de_balie": {
+  "name": "De Balie",
+  "tags": [
+   "stair",
+   "banister",
+   "people",
+   "bcon",
+   "door",
+   "meeting",
+   "pink"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "medium contrast",
+   "artificial light"
+  ],
+  "downloads": 26434
+ },
+ "machine_shop_03": {
+  "name": "Machine Shop 03",
+  "tags": [
+   "hall",
+   "industrial",
+   "machine",
+   "warehouse",
+   "workshop"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "morning-afternoon",
+   "medium contrast",
+   "natural light"
+  ],
+  "downloads": 26110
+ },
+ "hospital_room_2": {
+  "name": "Hospital Room 2",
+  "tags": [
+   "medical",
+   "healthcare",
+   "hospital",
+   "ward",
+   "bed",
+   "clean",
+   "clinical",
+   "recovery"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "artificial light",
+   "medium contrast"
+  ],
+  "downloads": 26109
+ },
+ "gym_01": {
+  "name": "Gym 01",
+  "tags": [
+   "fluorescent",
+   "gym",
+   "weights",
+   "fitness",
+   "exercise"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "medium contrast",
+   "artificial light"
+  ],
+  "downloads": 26024
+ },
+ "auto_service": {
+  "name": "Auto Service",
+  "tags": [
+   "workshop",
+   "warehouse",
+   "industrial",
+   "concrete",
+   "backplates"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "medium contrast",
+   "artificial light"
+  ],
+  "downloads": 25886
+ },
+ "abandoned_factory_canteen_01": {
+  "name": "Abandoned Factory Canteen 01",
+  "tags": [
+   "hall",
+   "abandoned",
+   "fluorescent",
+   "industrial",
+   "backplates",
+   "backplates"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "low contrast",
+   "natural light"
+  ],
+  "downloads": 25808
+ },
+ "warm_bar": {
+  "name": "Warm Bar",
+  "tags": [
+   "pub",
+   "bar",
+   "stool",
+   "bench",
+   "counter",
+   "fridge",
+   "bottle",
+   "rafters",
+   "cozy",
+   "drinks",
+   "tiles",
+   "wood"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "artificial light",
+   "night",
+   "medium contrast"
+  ],
+  "downloads": 25478
+ },
+ "blender_institute": {
+  "name": "Blender Institute",
+  "tags": [
+   "blender",
+   "timber",
+   "computer",
+   "chair",
+   "lamp",
+   "people"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "low contrast",
+   "artificial light"
+  ],
+  "downloads": 24711
+ },
+ "short_tunnel": {
+  "name": "Short Tunnel",
+  "tags": [
+   "tunnel",
+   "road",
+   "street",
+   "concrete",
+   "underpass",
+   "backplates"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "midday",
+   "overcast",
+   "medium contrast",
+   "natural light"
+  ],
+  "downloads": 24290
+ },
+ "old_apartments_walkway": {
+  "name": "Old Apartments Walkway",
+  "tags": [
+   "tree",
+   "railing",
+   "abandoned",
+   "balcony"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "midday",
+   "clear",
+   "low contrast",
+   "natural light"
+  ],
+  "downloads": 24008
+ },
+ "abandoned_garage": {
+  "name": "Abandoned Garage",
+  "tags": [
+   "abandoned",
+   "graffiti",
+   "grunge",
+   "workshop",
+   "tire",
+   "debris",
+   "trash"
+  ],
+  "categories": [
+   "indoor",
+   "medium contrast",
+   "urban",
+   "natural light",
+   "midday",
+   "overcast"
+  ],
+  "downloads": 23989
+ },
+ "lookout": {
+  "name": "Lookout",
+  "tags": [
+   "thatch",
+   "hide",
+   "pilanesberg",
+   "window"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "nature",
+   "medium contrast",
+   "natural light"
+  ],
+  "downloads": 23877
+ },
+ "ferndale_studio_07": {
+  "name": "Ferndale Studio 07",
+  "tags": [
+   "photo",
+   "lamp",
+   "infinity",
+   "dark ceiling",
+   "umbrella",
+   "spotlight",
+   "tube",
+   "rectangle",
+   "white",
+   "warm"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "medium contrast"
+  ],
+  "downloads": 23737
+ },
+ "hikers_cave": {
+  "name": "Hiker's Cave",
+  "tags": [
+   "forest",
+   "cave",
+   "rock"
+  ],
+  "categories": [
+   "indoor",
+   "nature",
+   "midday",
+   "medium contrast",
+   "natural light"
+  ],
+  "downloads": 23647
+ },
+ "castle_zavelstein_cellar": {
+  "name": "Castle Zavelstein Cellar",
+  "tags": [
+   "cellar",
+   "basement",
+   "arch",
+   "tunnel",
+   "brick",
+   "castle"
+  ],
+  "categories": [
+   "natural light",
+   "indoor",
+   "urban",
+   "high contrast"
+  ],
+  "downloads": 23600
+ },
+ "wrestling_gym": {
+  "name": "Wrestling Gym",
+  "tags": [
+   "gym",
+   "exercise",
+   "mat",
+   "windows",
+   "empty",
+   "hall",
+   "fitness",
+   "backplates"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "natural light",
+   "low contrast",
+   "midday",
+   "morning-afternoon"
+  ],
+  "downloads": 23405
+ },
+ "yoga_room": {
+  "name": "Yoga Room",
+  "tags": [
+   "mirror",
+   "gym",
+   "wooden floor",
+   "window",
+   "high ceiling",
+   "backplates"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "artificial light",
+   "medium contrast"
+  ],
+  "downloads": 23386
+ },
+ "rostock_arches": {
+  "name": "Rostock Arches",
+  "tags": [
+   "europe",
+   "architecture",
+   "germany",
+   "street",
+   "restaurant",
+   "city",
+   "square",
+   "building",
+   "town",
+   "arch"
+  ],
+  "categories": [
+   "indoor",
+   "artificial light",
+   "night",
+   "urban",
+   "low contrast"
+  ],
+  "downloads": 23122
+ },
+ "vulture_hide": {
+  "name": "Vulture Hide",
+  "tags": [
+   "hide",
+   "bench",
+   "brick",
+   "window"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "medium contrast",
+   "natural light"
+  ],
+  "downloads": 22927
+ },
+ "combination_room": {
+  "name": "Combination Room",
+  "tags": [
+   "couch",
+   "victorian",
+   "curtain",
+   "lamp",
+   "painting",
+   "window"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "medium contrast",
+   "natural light",
+   "artificial light"
+  ],
+  "downloads": 22264
+ },
+ "abandoned_workshop_02": {
+  "name": "Abandoned Workshop 02",
+  "tags": [
+   "abandoned",
+   "warehouse",
+   "concrete",
+   "bare",
+   "empty",
+   "overgrown",
+   "backplates"
+  ],
+  "categories": [
+   "indoor",
+   "nature",
+   "midday",
+   "low contrast",
+   "natural light",
+   "urban"
+  ],
+  "downloads": 22198
+ },
+ "abandoned_games_room_01": {
+  "name": "Abandoned Games Room 01",
+  "tags": [
+   "abandoned",
+   "room",
+   "window",
+   "tile",
+   "rubble"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "midday",
+   "low contrast",
+   "natural light"
+  ],
+  "downloads": 22066
+ },
+ "yaris_interior_garage": {
+  "name": "Yaris Interior Garage",
+  "tags": [
+   "car",
+   "driver",
+   "seat",
+   "garage"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "midday",
+   "medium contrast",
+   "natural light",
+   "artificial light"
+  ],
+  "downloads": 22022
+ },
+ "indoor_pool": {
+  "name": "Indoor Pool",
+  "tags": [
+   "pool",
+   "water",
+   "lamp",
+   "chair"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "low contrast",
+   "artificial light"
+  ],
+  "downloads": 21479
+ },
+ "hall_of_finfish": {
+  "name": "Hall of Finfish",
+  "tags": [
+   "fish",
+   "shark",
+   "museum"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "low contrast",
+   "artificial light"
+  ],
+  "downloads": 21191
+ },
+ "voortrekker_interior": {
+  "name": "Voortrekker Interior",
+  "tags": [
+   "arch",
+   "architecture",
+   "tile",
+   "window",
+   "door",
+   "museum",
+   "sculpture"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "natural light",
+   "medium contrast",
+   "low contrast",
+   "morning-afternoon"
+  ],
+  "downloads": 21110
+ },
+ "birbeck_street_underpass": {
+  "name": "Birbeck Street Underpass",
+  "tags": [
+   "road",
+   "asphalt",
+   "tunnel",
+   "underpass",
+   "brick",
+   "graffiti"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "morning-afternoon",
+   "medium contrast",
+   "natural light",
+   "artificial light"
+  ],
+  "downloads": 21109
+ },
+ "wooden_studio_08": {
+  "name": "Wooden Studio 08",
+  "tags": [
+   "lamp",
+   "photo",
+   "rectangle",
+   "wooden ceiling",
+   "wood",
+   "black floor"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "medium contrast",
+   "high contrast"
+  ],
+  "downloads": 21026
+ },
+ "childrens_hospital": {
+  "name": "Children's Hospital",
+  "tags": [
+   "bed",
+   "ward",
+   "medical",
+   "hospital",
+   "room"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "high contrast",
+   "artificial light"
+  ],
+  "downloads": 20862
+ },
+ "metro_vijzelgracht": {
+  "name": "Metro: Vijzelgracht",
+  "tags": [
+   "underground",
+   "metro",
+   "train",
+   "station",
+   "platform",
+   "metal",
+   "concrete",
+   "subway",
+   "architecture",
+   "modern",
+   "europe",
+   "amsterdam"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "artificial light",
+   "low contrast",
+   "night"
+  ],
+  "downloads": 20608
+ },
+ "storeroom": {
+  "name": "Storeroom",
+  "tags": [
+   "mess",
+   "junk",
+   "fluorescent"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "high contrast",
+   "artificial light"
+  ],
+  "downloads": 20400
+ },
+ "ferndale_studio_06": {
+  "name": "Ferndale Studio 06",
+  "tags": [
+   "photo",
+   "lamp",
+   "infinity",
+   "dark ceiling",
+   "umbrella",
+   "rectangle",
+   "red",
+   "blue"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "high contrast"
+  ],
+  "downloads": 20283
+ },
+ "distribution_board": {
+  "name": "Distribution Board",
+  "tags": [
+   "abandoned",
+   "industrial",
+   "factory",
+   "rust",
+   "rubble",
+   "electrical",
+   "machine",
+   "brick"
+  ],
+  "categories": [
+   "natural light",
+   "urban",
+   "medium contrast",
+   "indoor",
+   "morning-afternoon"
+  ],
+  "downloads": 20272
+ },
+ "pav_studio_03": {
+  "name": "PAV Studio 03",
+  "tags": [
+   "white",
+   "photo",
+   "infinity",
+   "umbrella",
+   "window",
+   "rectangle",
+   "softbox"
+  ],
+  "categories": [
+   "studio",
+   "urban",
+   "artificial light",
+   "indoor",
+   "low contrast",
+   "natural light"
+  ],
+  "downloads": 19865
+ },
+ "studio_kominka_02": {
+  "name": "Studio Kominka 02",
+  "tags": [
+   "infinity",
+   "lamp",
+   "white",
+   "umbrella",
+   "overhead",
+   "rectangle",
+   "photo"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "medium contrast"
+  ],
+  "downloads": 19539
+ },
+ "abandoned_construction": {
+  "name": "Abandoned Construction",
+  "tags": [
+   "brick",
+   "pillar",
+   "warehouse",
+   "rubble",
+   "abandoned",
+   "debris",
+   "desolate",
+   "empty",
+   "ruin",
+   "gloomy"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "natural light",
+   "medium contrast",
+   "overcast"
+  ],
+  "downloads": 19474
+ },
+ "cowboy_town_saloon": {
+  "name": "Cowboy Town Saloon",
+  "tags": [
+   "saloon",
+   "western decor",
+   "wild west",
+   "restaurant",
+   "table",
+   "chair",
+   "bar",
+   "dining"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "artificial light",
+   "natural light",
+   "medium contrast",
+   "morning-afternoon"
+  ],
+  "downloads": 19088
+ },
+ "theater_01": {
+  "name": "Theater 01",
+  "tags": [
+   "theater",
+   "theatre",
+   "seat",
+   "orchestra",
+   "stage",
+   "curtain"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "medium contrast",
+   "artificial light"
+  ],
+  "downloads": 18828
+ },
+ "small_hangar_02": {
+  "name": "Small Hangar 02",
+  "tags": [
+   "hangar",
+   "plane",
+   "industrial",
+   "europe"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "morning-afternoon",
+   "medium contrast",
+   "natural light"
+  ],
+  "downloads": 18616
+ },
+ "abandoned_bakery": {
+  "name": "Abandoned Bakery",
+  "tags": [
+   "abandoned",
+   "empty",
+   "industrial",
+   "windows",
+   "bare",
+   "rubble",
+   "brick",
+   "concrete",
+   "backplates"
+  ],
+  "categories": [
+   "natural light",
+   "artificial light",
+   "urban",
+   "indoor",
+   "high contrast"
+  ],
+  "downloads": 18574
+ },
+ "creepy_bathroom": {
+  "name": "Creepy Bathroom",
+  "tags": [
+   "dark",
+   "spooky",
+   "broken",
+   "abandoned",
+   "pipes",
+   "debris",
+   "grunge",
+   "window"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "artificial light",
+   "night",
+   "low contrast"
+  ],
+  "downloads": 18572
+ },
+ "small_empty_room_2": {
+  "name": "Small Empty Room 2",
+  "tags": [
+   "room",
+   "empty",
+   "office",
+   "door",
+   "curtain",
+   "wooden floor",
+   "led panel",
+   "wallpaper"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "artificial light",
+   "medium contrast",
+   "night"
+  ],
+  "downloads": 18488
+ },
+ "church_meeting_room": {
+  "name": "Church Meeting Room",
+  "tags": [
+   "table",
+   "pew",
+   "chair",
+   "portraits",
+   "wooden ceiling",
+   "stained glass",
+   "carpet"
+  ],
+  "categories": [
+   "indoor",
+   "low contrast",
+   "natural light",
+   "urban",
+   "morning-afternoon"
+  ],
+  "downloads": 18223
+ },
+ "warm_reception_dinner": {
+  "name": "Warm Reception Dinner",
+  "tags": [
+   "lamp",
+   "windows",
+   "table",
+   "chair",
+   "chandelier",
+   "fireplace",
+   "barn door",
+   "concrete floor",
+   "rustic",
+   "wedding",
+   "banquet",
+   "exposed brick"
+  ],
+  "categories": [
+   "indoor",
+   "artificial light",
+   "urban",
+   "medium contrast",
+   "morning-afternoon"
+  ],
+  "downloads": 17957
+ },
+ "white_home_studio": {
+  "name": "White Home Studio",
+  "tags": [
+   "lamp",
+   "white",
+   "photo",
+   "softbox",
+   "umbrella",
+   "rectangle",
+   "infinity"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "high contrast",
+   "medium contrast"
+  ],
+  "downloads": 17766
+ },
+ "carpentry_shop_01": {
+  "name": "Carpentry Shop 01",
+  "tags": [
+   "workshop",
+   "lamp",
+   "tablesaw",
+   "wood"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "high contrast",
+   "artificial light"
+  ],
+  "downloads": 17282
+ },
+ "events_hall_interior": {
+  "name": "Events Hall Interior",
+  "tags": [
+   "warehouse",
+   "concrete floor",
+   "high ceiling",
+   "rustic walls",
+   "metal roof",
+   "white chairs"
+  ],
+  "categories": [
+   "indoor",
+   "medium contrast",
+   "urban",
+   "natural light",
+   "midday"
+  ],
+  "downloads": 16865
+ },
+ "hall_of_mammals": {
+  "name": "Hall of Mammals",
+  "tags": [
+   "museum",
+   "bone",
+   "lion",
+   "tiger",
+   "whale",
+   "skeleton"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "medium contrast",
+   "artificial light"
+  ],
+  "downloads": 16597
+ },
+ "missile_launch_facility_01": {
+  "name": "Missile Launch Facility 01",
+  "tags": [
+   "tunnel",
+   "rubble",
+   "concrete",
+   "forest",
+   "arch",
+   "sand",
+   "abandoned"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "medium contrast",
+   "natural light"
+  ],
+  "downloads": 16585
+ },
+ "abandoned_games_room_02": {
+  "name": "Abandoned Games Room 02",
+  "tags": [
+   "abandoned",
+   "room",
+   "window",
+   "tile",
+   "arcade",
+   "rubble"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "midday",
+   "low contrast",
+   "natural light"
+  ],
+  "downloads": 16403
+ },
+ "sepulchral_chapel_basement": {
+  "name": "Sepulchral Chapel Basement",
+  "tags": [
+   "tiles",
+   "architecture",
+   "dome",
+   "circular"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "medium contrast",
+   "natural light",
+   "artificial light"
+  ],
+  "downloads": 16372
+ },
+ "zwartkops_pit": {
+  "name": "Zwartkops Pit",
+  "tags": [
+   "race",
+   "track",
+   "pit",
+   "parking",
+   "concrete",
+   "covered",
+   "barrier",
+   "pillar",
+   "backplates"
+  ],
+  "categories": [
+   "outdoor",
+   "indoor",
+   "natural light",
+   "medium contrast",
+   "urban",
+   "midday"
+  ],
+  "downloads": 16266
+ },
+ "bank_vault": {
+  "name": "Bank Vault",
+  "tags": [
+   "cage",
+   "bars",
+   "concrete",
+   "fluorescent",
+   "bare",
+   "empty",
+   "industrial"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "artificial light",
+   "medium contrast"
+  ],
+  "downloads": 16202
+ },
+ "cinema_hall": {
+  "name": "Cinema Hall",
+  "tags": [
+   "movie",
+   "cinema",
+   "chair",
+   "seat",
+   "projector",
+   "theater"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "medium contrast",
+   "artificial light"
+  ],
+  "downloads": 16049
+ },
+ "monkstown_castle": {
+  "name": "Monkstown Castle",
+  "tags": [
+   "tunnel",
+   "shade",
+   "castle",
+   "wall",
+   "stone",
+   "medieval",
+   "arch",
+   "doorway",
+   "historical"
+  ],
+  "categories": [
+   "low contrast",
+   "indoor",
+   "outdoor",
+   "natural light",
+   "urban",
+   "morning-afternoon",
+   "partly cloudy"
+  ],
+  "downloads": 16021
+ },
+ "monochrome_studio_04": {
+  "name": "Monochrome Studio 04",
+  "tags": [
+   "lamp",
+   "white",
+   "photo",
+   "dark ceiling",
+   "infinity",
+   "rectangle",
+   "softbox",
+   "diffuser"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "medium contrast"
+  ],
+  "downloads": 15920
+ },
+ "theater_02": {
+  "name": "Theater 02",
+  "tags": [
+   "theater",
+   "theatre",
+   "seat",
+   "orchestra",
+   "stage",
+   "curtain"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "medium contrast",
+   "artificial light"
+  ],
+  "downloads": 15536
+ },
+ "whale_skeleton": {
+  "name": "Whale Skeleton",
+  "tags": [
+   "museum",
+   "bone",
+   "whale",
+   "skeleton"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "medium contrast",
+   "artificial light"
+  ],
+  "downloads": 15196
+ },
+ "school_hall": {
+  "name": "School Hall",
+  "tags": [
+   "school",
+   "stage",
+   "hall",
+   "wood",
+   "wooden floor",
+   "curtain"
+  ],
+  "categories": [
+   "indoor",
+   "natural light",
+   "artificial light",
+   "urban",
+   "medium contrast",
+   "morning-afternoon"
+  ],
+  "downloads": 14717
+ },
+ "small_empty_room_4": {
+  "name": "Small Empty Room 4",
+  "tags": [
+   "room",
+   "empty",
+   "office",
+   "door",
+   "window",
+   "curtain",
+   "wooden floor",
+   "wallpaper"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "natural light",
+   "medium contrast",
+   "midday"
+  ],
+  "downloads": 14592
+ },
+ "newman_lobby": {
+  "name": "Newman Lobby",
+  "tags": [
+   "school",
+   "university",
+   "brick",
+   "concrete ceiling",
+   "doorway",
+   "table",
+   "hallway"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "artificial light",
+   "medium contrast"
+  ],
+  "downloads": 14543
+ },
+ "basement_boxing_ring": {
+  "name": "Basement Boxing Ring",
+  "tags": [
+   "sport",
+   "boxing",
+   "ring",
+   "basement",
+   "fluorescent"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "artificial light",
+   "medium contrast"
+  ],
+  "downloads": 14493
+ },
+ "concrete_tunnel": {
+  "name": "Concrete Tunnel",
+  "tags": [
+   "tunnel",
+   "brick",
+   "concrete",
+   "lamp",
+   "bench"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "high contrast",
+   "artificial light"
+  ],
+  "downloads": 14445
+ },
+ "pump_house": {
+  "name": "Pump House",
+  "tags": [
+   "brick",
+   "pump",
+   "dirt",
+   "pipe",
+   "shed",
+   "window"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "morning-afternoon",
+   "high contrast",
+   "natural light"
+  ],
+  "downloads": 14418
+ },
+ "historic_cloister_passage": {
+  "name": "Historic Cloister Passage",
+  "tags": [
+   "arched windows",
+   "sandstone",
+   "wooden door",
+   "gothic",
+   "medieval",
+   "monastery",
+   "castle",
+   "arch"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "natural light",
+   "medium contrast",
+   "midday"
+  ],
+  "downloads": 14209
+ },
+ "ferndale_studio_02": {
+  "name": "Ferndale Studio 02",
+  "tags": [
+   "photo",
+   "lamp",
+   "infinity",
+   "dark ceiling",
+   "umbrella",
+   "rectangle",
+   "spotlight",
+   "blue",
+   "teal",
+   "red"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "high contrast"
+  ],
+  "downloads": 13978
+ },
+ "kart_club": {
+  "name": "Kart Club",
+  "tags": [
+   "track",
+   "race",
+   "tire",
+   "warehouse",
+   "graffiti",
+   "pillar",
+   "window",
+   "concrete",
+   "gocart",
+   "backplates"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "natural light",
+   "high contrast",
+   "midday"
+  ],
+  "downloads": 13845
+ },
+ "gear_store": {
+  "name": "Gear Store",
+  "tags": [
+   "shelves",
+   "fluorescent",
+   "boxes",
+   "store"
+  ],
+  "categories": [
+   "indoor",
+   "artificial light",
+   "urban",
+   "medium contrast"
+  ],
+  "downloads": 13538
+ },
+ "small_workshop": {
+  "name": "Small Workshop",
+  "tags": [
+   "workshop",
+   "machine",
+   "fluorescent",
+   "lamp",
+   "table",
+   "tablesaw",
+   "concrete",
+   "tools",
+   "mess"
+  ],
+  "categories": [
+   "artificial light",
+   "natural light",
+   "indoor",
+   "urban",
+   "low contrast",
+   "medium contrast",
+   "morning-afternoon"
+  ],
+  "downloads": 13481
+ },
+ "boma": {
+  "name": "Boma",
+  "tags": [
+   "bench",
+   "restaurant",
+   "arch",
+   "brick",
+   "rafters",
+   "cafe",
+   "seat",
+   "flag"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "natural light",
+   "medium contrast",
+   "morning-afternoon"
+  ],
+  "downloads": 13079
+ },
+ "ferndale_studio_03": {
+  "name": "Ferndale Studio 03",
+  "tags": [
+   "photo",
+   "lamp",
+   "infinity",
+   "dark ceiling",
+   "umbrella",
+   "rectangle",
+   "spotlight",
+   "white",
+   "warm"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "medium contrast"
+  ],
+  "downloads": 12605
+ },
+ "outdoor_chapel": {
+  "name": "Outdoor Chapel",
+  "tags": [
+   "bench",
+   "altar",
+   "wedding",
+   "stone wall",
+   "arch",
+   "transparent roof",
+   "airy",
+   "flower decorations",
+   "concrete floor"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "nature",
+   "natural light",
+   "medium contrast",
+   "morning-afternoon"
+  ],
+  "downloads": 12586
+ },
+ "interior_construction": {
+  "name": "Interior Construction",
+  "tags": [
+   "bare",
+   "construction",
+   "brick",
+   "wood",
+   "chipboard",
+   "empty",
+   "backplates"
+  ],
+  "categories": [
+   "indoor",
+   "low contrast",
+   "urban",
+   "midday",
+   "natural light"
+  ],
+  "downloads": 12396
+ },
+ "wooden_studio_09": {
+  "name": "Wooden Studio 09",
+  "tags": [
+   "black floor",
+   "led panel",
+   "rectangle",
+   "lamp",
+   "blue",
+   "red",
+   "teal",
+   "wooden ceiling",
+   "photo"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "high contrast"
+  ],
+  "downloads": 11924
+ },
+ "wooden_studio_19": {
+  "name": "Wooden Studio 19",
+  "tags": [
+   "black floor",
+   "lamp",
+   "softbox",
+   "soft",
+   "white",
+   "rectangle",
+   "photo"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "low contrast"
+  ],
+  "downloads": 11669
+ },
+ "ferndale_studio_08": {
+  "name": "Ferndale Studio 08",
+  "tags": [
+   "photo",
+   "lamp",
+   "infinity",
+   "dark ceiling",
+   "umbrella",
+   "rectangle",
+   "spotlight",
+   "warm"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "medium contrast"
+  ],
+  "downloads": 11284
+ },
+ "monochrome_studio_03": {
+  "name": "Monochrome Studio 03",
+  "tags": [
+   "lamp",
+   "white",
+   "photo",
+   "dark ceiling",
+   "infinity",
+   "softbox",
+   "rectangle",
+   "diffuser",
+   "soft"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "low contrast"
+  ],
+  "downloads": 10989
+ },
+ "school_quad": {
+  "name": "School Quad",
+  "tags": [
+   "concrete",
+   "pavers",
+   "covered",
+   "hall",
+   "square",
+   "campus",
+   "school",
+   "symmetrical"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "natural light",
+   "artificial light",
+   "medium contrast",
+   "morning-afternoon"
+  ],
+  "downloads": 10910
+ },
+ "chapel_day": {
+  "name": "Chapel Day",
+  "tags": [
+   "chair",
+   "bench",
+   "cross",
+   "altar",
+   "barrel",
+   "seat",
+   "church",
+   "pew",
+   "stained glass",
+   "religion"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "artificial light",
+   "natural light",
+   "low contrast",
+   "midday"
+  ],
+  "downloads": 10862
+ },
+ "industrial_wooden_attic": {
+  "name": "Industrial Wooden Attic",
+  "tags": [
+   "wooden floor",
+   "rafters",
+   "machine",
+   "rustic",
+   "beam ceiling",
+   "loft",
+   "old factory",
+   "barn",
+   "whitewashed walls"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "natural light",
+   "midday",
+   "high contrast"
+  ],
+  "downloads": 10705
+ },
+ "debris_basement_corridor": {
+  "name": "Debris Basement Corridor",
+  "tags": [
+   "basement",
+   "storage area",
+   "construction",
+   "debris",
+   "utility room",
+   "underground",
+   "maintenance"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "artificial light",
+   "high contrast"
+  ],
+  "downloads": 10418
+ },
+ "trekker_monument": {
+  "name": "Trekker Monument",
+  "tags": [
+   "concrete",
+   "monument",
+   "symmetrical",
+   "circular",
+   "skylight"
+  ],
+  "categories": [
+   "natural light",
+   "indoor",
+   "urban",
+   "medium contrast",
+   "overcast",
+   "midday"
+  ],
+  "downloads": 10339
+ },
+ "studio_kominka_01": {
+  "name": "Studio Kominka 01",
+  "tags": [
+   "infinity",
+   "lamp",
+   "white",
+   "rectangle",
+   "overhead",
+   "umbrella",
+   "reflector",
+   "photo"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "high contrast"
+  ],
+  "downloads": 10243
+ },
+ "church_stairway": {
+  "name": "Church Stairway",
+  "tags": [
+   "wooden staircase",
+   "stained glass",
+   "wooden ceiling",
+   "historic architecture",
+   "balusters",
+   "balcony",
+   "arched windows"
+  ],
+  "categories": [
+   "indoor",
+   "natural light",
+   "high contrast",
+   "urban",
+   "morning-afternoon",
+   "artificial light"
+  ],
+  "downloads": 10090
+ },
+ "bell_tower": {
+  "name": "Bell Tower",
+  "tags": [
+   "church",
+   "tower",
+   "wooden beams",
+   "stained glass",
+   "architecture",
+   "arched windows",
+   "empty",
+   "wooden floor",
+   "ladder"
+  ],
+  "categories": [
+   "indoor",
+   "natural light",
+   "urban",
+   "medium contrast",
+   "morning-afternoon"
+  ],
+  "downloads": 9853
+ },
+ "squash_court": {
+  "name": "Squash Court",
+  "tags": [
+   "sport",
+   "court",
+   "lines",
+   "ball game",
+   "arena",
+   "wooden floor",
+   "rafters"
+  ],
+  "categories": [
+   "indoor",
+   "artificial light",
+   "urban",
+   "medium contrast"
+  ],
+  "downloads": 9261
+ },
+ "sundowner_deck": {
+  "name": "Sundowner Deck",
+  "tags": [
+   "patio",
+   "restaurant",
+   "table",
+   "chair",
+   "cafe",
+   "sea view",
+   "ocean",
+   "wooden deck",
+   "covered terrace"
+  ],
+  "categories": [
+   "indoor",
+   "outdoor",
+   "natural light",
+   "medium contrast",
+   "morning-afternoon"
+  ],
+  "downloads": 8473
+ },
+ "newman_cafeteria": {
+  "name": "Newman Cafeteria",
+  "tags": [
+   "lockers",
+   "fluorescent",
+   "brick",
+   "table",
+   "school",
+   "university",
+   "hallway"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "artificial light",
+   "medium contrast"
+  ],
+  "downloads": 8379
+ },
+ "monochrome_studio_01": {
+  "name": "Monochrome Studio 01",
+  "tags": [
+   "white",
+   "photo",
+   "lamp",
+   "umbrella",
+   "infinity",
+   "dark ceiling"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "high contrast"
+  ],
+  "downloads": 7805
+ },
+ "story_studio_01": {
+  "name": "Story Studio 01",
+  "tags": [
+   "umbrella",
+   "softbox",
+   "infinity",
+   "window",
+   "lamp",
+   "white",
+   "photo"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "natural light",
+   "medium contrast"
+  ],
+  "downloads": 7765
+ },
+ "newman_locker_room": {
+  "name": "Newman Locker Room",
+  "tags": [
+   "lockers",
+   "fluorescent",
+   "brick",
+   "school",
+   "university",
+   "concrete ceiling",
+   "hallway"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "artificial light",
+   "medium contrast"
+  ],
+  "downloads": 7701
+ },
+ "ushaka_sea_world_aquarium": {
+  "name": "Ushaka Sea World Aquarium",
+  "tags": [
+   "aquarium",
+   "water",
+   "window",
+   "tank",
+   "wooden floor",
+   "wooden ceiling",
+   "wooden beams",
+   "pirate",
+   "ship",
+   "museum",
+   "shipwreck"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "artificial light",
+   "medium contrast"
+  ],
+  "downloads": 7546
+ },
+ "ferndale_studio_10": {
+  "name": "Ferndale Studio 10",
+  "tags": [
+   "photo",
+   "lamp",
+   "infinity",
+   "dark ceiling",
+   "umbrella",
+   "reflector",
+   "weathered",
+   "blue",
+   "teal"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "high contrast"
+  ],
+  "downloads": 7538
+ },
+ "white_studio_06": {
+  "name": "White Studio 06",
+  "tags": [
+   "white",
+   "photo",
+   "infinity",
+   "high ceiling",
+   "soft",
+   "skylight"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "urban",
+   "low contrast",
+   "natural light"
+  ],
+  "downloads": 7488
+ },
+ "afrikaans_church_interior": {
+  "name": "Afrikaans Church Interior",
+  "tags": [
+   "windows",
+   "pew",
+   "altar",
+   "red carpet",
+   "stage",
+   "wooden ceiling",
+   "pulpit",
+   "high ceiling"
+  ],
+  "categories": [
+   "indoor",
+   "high contrast",
+   "natural light",
+   "urban",
+   "morning-afternoon"
+  ],
+  "downloads": 7452
+ },
+ "climbing_gym": {
+  "name": "Climbing Gym",
+  "tags": [
+   "fitness",
+   "gym",
+   "exercise",
+   "mat",
+   "climbing",
+   "training",
+   "warehouse",
+   "high ceiling",
+   "wall"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "artificial light",
+   "medium contrast"
+  ],
+  "downloads": 6494
+ },
+ "wooden_studio_17": {
+  "name": "Wooden Studio 17",
+  "tags": [
+   "black floor",
+   "lamp",
+   "softbox",
+   "soft",
+   "white",
+   "photo"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "medium contrast",
+   "low contrast"
+  ],
+  "downloads": 6082
+ },
+ "penguin_museum": {
+  "name": "Penguin Museum",
+  "tags": [
+   "museum",
+   "carpet",
+   "display",
+   "fish",
+   "penguin",
+   "vaulted ceiling",
+   "wooden beams",
+   "exhibition cases",
+   "wall-mounted specimens"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "artificial light",
+   "natural light",
+   "medium contrast",
+   "morning-afternoon"
+  ],
+  "downloads": 5801
+ },
+ "ferndale_studio_05": {
+  "name": "Ferndale Studio 05",
+  "tags": [
+   "photo",
+   "lamp",
+   "infinity",
+   "dark ceiling",
+   "umbrella",
+   "rectangle",
+   "pink",
+   "purple"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "high contrast"
+  ],
+  "downloads": 5765
+ },
+ "white_studio_04": {
+  "name": "White Studio 04",
+  "tags": [
+   "lamp",
+   "white",
+   "photo",
+   "infinity",
+   "dark ceiling",
+   "umbrella",
+   "soft",
+   "high ceiling"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "low contrast"
+  ],
+  "downloads": 5700
+ },
+ "white_studio_03": {
+  "name": "White Studio 03",
+  "tags": [
+   "lamp",
+   "white",
+   "photo",
+   "infinity",
+   "umbrella",
+   "high ceiling",
+   "grid",
+   "dark ceiling"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "medium contrast"
+  ],
+  "downloads": 5591
+ },
+ "ferndale_studio_09": {
+  "name": "Ferndale Studio 09",
+  "tags": [
+   "photo",
+   "lamp",
+   "infinity",
+   "dark ceiling",
+   "umbrella",
+   "reflector",
+   "warm",
+   "white"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "high contrast"
+  ],
+  "downloads": 5420
+ },
+ "smelting_tower_interior": {
+  "name": "Smelting Tower Interior",
+  "tags": [
+   "stone tower",
+   "rock",
+   "arched doorway",
+   "historical",
+   "abandoned",
+   "ruin",
+   "rubble",
+   "weathered"
+  ],
+  "categories": [
+   "natural light",
+   "indoor",
+   "urban",
+   "high contrast"
+  ],
+  "downloads": 5310
+ },
+ "wooden_studio_15": {
+  "name": "Wooden Studio 15",
+  "tags": [
+   "black floor",
+   "lamp",
+   "softbox",
+   "soft",
+   "white",
+   "photo"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "high contrast",
+   "medium contrast"
+  ],
+  "downloads": 5056
+ },
+ "graaff_reinet_groote_kerk": {
+  "name": "Graaff Reinet Groote Kerk",
+  "tags": [
+   "church",
+   "religion",
+   "stained glass",
+   "altar",
+   "pew",
+   "arched windows",
+   "wooden ceiling"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "artificial light",
+   "medium contrast"
+  ],
+  "downloads": 4794
+ },
+ "church_museum": {
+  "name": "Church Museum",
+  "tags": [
+   "wooden ceiling",
+   "vaulted ceiling",
+   "stained glass",
+   "carpet",
+   "table",
+   "chair",
+   "bench",
+   "display",
+   "high ceiling",
+   "decorative windows"
+  ],
+  "categories": [
+   "indoor",
+   "natural light",
+   "urban",
+   "medium contrast",
+   "morning-afternoon"
+  ],
+  "downloads": 4787
+ },
+ "wooden_studio_04": {
+  "name": "Wooden Studio 04",
+  "tags": [
+   "umbrella",
+   "lamp",
+   "photo",
+   "rectangle",
+   "wooden ceiling",
+   "wood",
+   "black floor",
+   "softbox"
+  ],
+  "categories": [
+   "studio",
+   "artificial light",
+   "indoor",
+   "urban",
+   "low contrast"
+  ],
+  "downloads": 4525
+ },
+ "cowboy_town_hall": {
+  "name": "Cowboy Town Hall",
+  "tags": [
+   "saloon",
+   "western decor",
+   "wild west",
+   "bench",
+   "lamp",
+   "table",
+   "corrugated metal ceiling"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "natural light",
+   "artificial light",
+   "medium contrast",
+   "morning-afternoon"
+  ],
+  "downloads": 4490
+ },
+ "wooden_studio_03": {
+  "name": "Wooden Studio 03",
+  "tags": [
+   "umbrella",
+   "lamp",
+   "photo",
+   "rectangle",
+   "wooden ceiling",
+   "wood",
+   "black floor",
+   "softbox"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "medium contrast"
+  ],
+  "downloads": 4395
+ },
+ "studio_kontrast_01": {
+  "name": "Studio Kontrast 01",
+  "tags": [
+   "infinity",
+   "lamp",
+   "white",
+   "umbrella",
+   "warm",
+   "photo"
+  ],
+  "categories": [
+   "studio",
+   "urban",
+   "artificial light",
+   "indoor",
+   "medium contrast"
+  ],
+  "downloads": 4360
+ },
+ "wooden_studio_10": {
+  "name": "Wooden Studio 10",
+  "tags": [
+   "black floor",
+   "wooden ceiling",
+   "led panel",
+   "rectangle",
+   "blue",
+   "pink",
+   "orange",
+   "softbox",
+   "photo"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "high contrast"
+  ],
+  "downloads": 4353
+ },
+ "wooden_studio_07": {
+  "name": "Wooden Studio 07",
+  "tags": [
+   "red",
+   "lamp",
+   "photo",
+   "rectangle",
+   "wooden ceiling",
+   "wood",
+   "black floor"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "medium contrast",
+   "high contrast"
+  ],
+  "downloads": 4269
+ },
+ "crossfit_gym": {
+  "name": "Crossfit Gym",
+  "tags": [
+   "rubber floor",
+   "workout equipment",
+   "gym",
+   "metal roof",
+   "fluorescent",
+   "fitness",
+   "exercise",
+   "weights",
+   "training"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "artificial light",
+   "medium contrast"
+  ],
+  "downloads": 4131
+ },
+ "white_chapel": {
+  "name": "White Chapel",
+  "tags": [
+   "church",
+   "wedding",
+   "thatch",
+   "vaulted ceiling",
+   "religion",
+   "chapel",
+   "round window",
+   "symmetrical"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "natural light",
+   "medium contrast",
+   "midday"
+  ],
+  "downloads": 4075
+ },
+ "wooden_studio_02": {
+  "name": "Wooden Studio 02",
+  "tags": [
+   "lamp",
+   "photo",
+   "rectangle",
+   "wooden ceiling",
+   "wood",
+   "black floor",
+   "softbox"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "medium contrast"
+  ],
+  "downloads": 4069
+ },
+ "white_studio_01": {
+  "name": "White Studio 01",
+  "tags": [
+   "lamp",
+   "white",
+   "photo",
+   "infinity",
+   "umbrella",
+   "high ceiling"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "medium contrast"
+  ],
+  "downloads": 4030
+ },
+ "story_studio_05": {
+  "name": "Story Studio 05",
+  "tags": [
+   "umbrella",
+   "softbox",
+   "infinity",
+   "lamp",
+   "white",
+   "overhead",
+   "photo"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "high contrast"
+  ],
+  "downloads": 3777
+ },
+ "witsand_woolshop": {
+  "name": "Witsand Woolshop",
+  "tags": [
+   "shop",
+   "table",
+   "wool",
+   "wood",
+   "yarn",
+   "spinning wheel",
+   "crochet",
+   "fabric",
+   "colorful"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "natural light",
+   "artificial light",
+   "medium contrast",
+   "morning-afternoon"
+  ],
+  "downloads": 3334
+ },
+ "studio_kontrast_03": {
+  "name": "Studio Kontrast 03",
+  "tags": [
+   "infinity",
+   "lamp",
+   "white",
+   "rectangle",
+   "softbox",
+   "photo"
+  ],
+  "categories": [
+   "studio",
+   "urban",
+   "artificial light",
+   "indoor",
+   "medium contrast"
+  ],
+  "downloads": 3311
+ },
+ "wooden_studio_05": {
+  "name": "Wooden Studio 05",
+  "tags": [
+   "lamp",
+   "photo",
+   "rectangle",
+   "wooden ceiling",
+   "wood",
+   "black floor",
+   "softbox",
+   "soft"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "low contrast"
+  ],
+  "downloads": 3132
+ },
+ "wooden_studio_11": {
+  "name": "Wooden Studio 11",
+  "tags": [
+   "wooden ceiling",
+   "rectangle",
+   "diffuser",
+   "black floor",
+   "lamp",
+   "blue",
+   "orange",
+   "softbox",
+   "photo"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "high contrast"
+  ],
+  "downloads": 3120
+ },
+ "pav_studio_02": {
+  "name": "PAV Studio 02",
+  "tags": [
+   "red",
+   "photo",
+   "infinity",
+   "rectangle",
+   "umbrella",
+   "softbox",
+   "window"
+  ],
+  "categories": [
+   "studio",
+   "urban",
+   "artificial light",
+   "indoor",
+   "medium contrast",
+   "natural light"
+  ],
+  "downloads": 3076
+ },
+ "wooden_studio_16": {
+  "name": "Wooden Studio 16",
+  "tags": [
+   "black floor",
+   "lamp",
+   "softbox",
+   "soft",
+   "white",
+   "photo"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "medium contrast"
+  ],
+  "downloads": 3060
+ },
+ "wooden_studio_14": {
+  "name": "Wooden Studio 14",
+  "tags": [
+   "wooden ceiling",
+   "black floor",
+   "lamp",
+   "red",
+   "green",
+   "blue",
+   "led panel",
+   "photo"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "high contrast"
+  ],
+  "downloads": 3047
+ },
+ "studio_kontrast_02": {
+  "name": "Studio Kontrast 02",
+  "tags": [
+   "infinity",
+   "lamp",
+   "white",
+   "umbrella",
+   "rectangle",
+   "softbox",
+   "photo"
+  ],
+  "categories": [
+   "studio",
+   "urban",
+   "artificial light",
+   "indoor",
+   "low contrast"
+  ],
+  "downloads": 3028
+ },
+ "white_studio_05": {
+  "name": "White Studio 05",
+  "tags": [
+   "lamp",
+   "white",
+   "photo",
+   "infinity",
+   "high ceiling",
+   "soft",
+   "umbrella"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "low contrast"
+  ],
+  "downloads": 2846
+ },
+ "wooden_studio_13": {
+  "name": "Wooden Studio 13",
+  "tags": [
+   "wooden ceiling",
+   "umbrella",
+   "diffuser",
+   "pink",
+   "green",
+   "black floor",
+   "lamp",
+   "photo"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "high contrast"
+  ],
+  "downloads": 2659
+ },
+ "story_studio_03": {
+  "name": "Story Studio 03",
+  "tags": [
+   "umbrella",
+   "softbox",
+   "infinity",
+   "lamp",
+   "white",
+   "photo"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "medium contrast"
+  ],
+  "downloads": 2658
+ },
+ "studio_wizja_03": {
+  "name": "Studio Wizja 03",
+  "tags": [
+   "photo",
+   "infinity",
+   "white",
+   "lamp",
+   "rectangle"
+  ],
+  "categories": [
+   "studio",
+   "artificial light",
+   "urban",
+   "indoor",
+   "medium contrast"
+  ],
+  "downloads": 2267
+ },
+ "studio_wizja_01": {
+  "name": "Studio Wizja 01",
+  "tags": [
+   "photo",
+   "infinity",
+   "white",
+   "lamp",
+   "umbrella",
+   "rectangle",
+   "softbox"
+  ],
+  "categories": [
+   "studio",
+   "artificial light",
+   "urban",
+   "indoor",
+   "medium contrast"
+  ],
+  "downloads": 2266
+ },
+ "wooden_studio_01": {
+  "name": "Wooden Studio 01",
+  "tags": [
+   "lamp",
+   "photo",
+   "rectangle",
+   "wooden ceiling",
+   "wood",
+   "black floor"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "medium contrast"
+  ],
+  "downloads": 2235
+ },
+ "white_studio_02": {
+  "name": "White Studio 02",
+  "tags": [
+   "lamp",
+   "white",
+   "photo",
+   "infinity",
+   "umbrella",
+   "high ceiling",
+   "grid",
+   "dark ceiling"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "low contrast"
+  ],
+  "downloads": 2043
+ },
+ "wooden_studio_06": {
+  "name": "Wooden Studio 06",
+  "tags": [
+   "lamp",
+   "photo",
+   "rectangle",
+   "wooden ceiling",
+   "wood",
+   "black floor",
+   "softbox"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "medium contrast"
+  ],
+  "downloads": 1999
+ },
+ "wooden_studio_12": {
+  "name": "Wooden Studio 12",
+  "tags": [
+   "wooden ceiling",
+   "diffuser",
+   "black floor",
+   "lamp",
+   "pink",
+   "yellow",
+   "photo"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "medium contrast"
+  ],
+  "downloads": 1992
+ },
+ "studio_kominka_03": {
+  "name": "Studio Kominka 03",
+  "tags": [
+   "infinity",
+   "lamp",
+   "white",
+   "umbrella",
+   "reflector",
+   "photo"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "low contrast"
+  ],
+  "downloads": 1905
+ },
+ "studio_wizja_02": {
+  "name": "Studio Wizja 02",
+  "tags": [
+   "photo",
+   "infinity",
+   "white",
+   "lamp",
+   "umbrella",
+   "rectangle",
+   "softbox"
+  ],
+  "categories": [
+   "studio",
+   "artificial light",
+   "urban",
+   "indoor",
+   "medium contrast"
+  ],
+  "downloads": 1817
+ },
+ "studio_kominka_04": {
+  "name": "Studio Kominka 04",
+  "tags": [
+   "infinity",
+   "lamp",
+   "white",
+   "umbrella",
+   "photo"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "medium contrast"
+  ],
+  "downloads": 1748
+ },
+ "story_studio_02": {
+  "name": "Story Studio 02",
+  "tags": [
+   "umbrella",
+   "softbox",
+   "infinity",
+   "lamp",
+   "white",
+   "photo"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "medium contrast"
+  ],
+  "downloads": 1732
+ },
+ "story_studio_04": {
+  "name": "Story Studio 04",
+  "tags": [
+   "umbrella",
+   "softbox",
+   "infinity",
+   "lamp",
+   "white",
+   "photo"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "medium contrast"
+  ],
+  "downloads": 1712
+ },
+ "pav_studio_01": {
+  "name": "PAV Studio 01",
+  "tags": [
+   "white",
+   "photo",
+   "infinity",
+   "rectangle"
+  ],
+  "categories": [
+   "studio",
+   "urban",
+   "artificial light",
+   "indoor",
+   "high contrast"
+  ],
+  "downloads": 1490
+ },
+ "wooden_studio_18": {
+  "name": "Wooden Studio 18",
+  "tags": [
+   "wooden ceiling",
+   "black floor",
+   "lamp",
+   "white",
+   "umbrella",
+   "photo"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "low contrast"
+  ],
+  "downloads": 1248
+ }
+}

@@ -1,0 +1,879 @@
+{
+ "fabric_pattern_07": {
+  "name": "Fabric Pattern 07",
+  "tags": [
+   "towel",
+   "plain",
+   "cloth",
+   "checkered",
+   "woven",
+   "textile",
+   "picnic"
+  ],
+  "categories": [
+   "fabric",
+   "cotton"
+  ],
+  "downloads": 339878
+ },
+ "leather_red_02": {
+  "name": "Leather Red 02",
+  "tags": [
+   "leather",
+   "even",
+   "smooth",
+   "new",
+   "creased",
+   "wrinkled",
+   "semi-gloss",
+   "upholstery",
+   "textile ",
+   "animal-hide"
+  ],
+  "categories": [
+   "fabric",
+   "leather"
+  ],
+  "downloads": 258620
+ },
+ "book_pattern": {
+  "name": "Book Pattern",
+  "tags": [
+   "plain",
+   "book",
+   "cover",
+   "textile ",
+   "olive",
+   "olive green",
+   "woven"
+  ],
+  "categories": [
+   "fabric",
+   "cotton"
+  ],
+  "downloads": 243594
+ },
+ "brown_leather": {
+  "name": "Brown Leather",
+  "tags": [
+   "leather",
+   "brown",
+   "chair",
+   "seat",
+   "upholstery",
+   "vintage",
+   "matte",
+   "wrinkled",
+   "textile ",
+   "creased"
+  ],
+  "categories": [
+   "fabric",
+   "leather"
+  ],
+  "downloads": 214876
+ },
+ "leather_white": {
+  "name": "Leather White",
+  "tags": [
+   "leather",
+   "white",
+   "smooth",
+   "new",
+   "even",
+   "textile ",
+   "upholstery",
+   "fashion",
+   "animal-hide"
+  ],
+  "categories": [
+   "fabric",
+   "leather"
+  ],
+  "downloads": 206415
+ },
+ "denmin_fabric_02": {
+  "name": "Denim Fabric 02",
+  "tags": [
+   "jeans",
+   "pants",
+   "cloth",
+   "clothing",
+   "denim",
+   "textile ",
+   "creased",
+   "folds"
+  ],
+  "categories": [
+   "fabric",
+   "denim"
+  ],
+  "downloads": 195824
+ },
+ "fabric_pattern_05": {
+  "name": "Fabric Pattern 05",
+  "tags": [
+   "plain",
+   "cloth",
+   "towel",
+   "checker",
+   "checkered",
+   "plaid",
+   "grid pattern",
+   "windowpane plaid",
+   "upholstery",
+   "textile ",
+   "woven",
+   "drape"
+  ],
+  "categories": [
+   "fabric",
+   "cotton"
+  ],
+  "downloads": 170864
+ },
+ "leather_red_03": {
+  "name": "Leather Red 03",
+  "tags": [
+   "leather",
+   "red",
+   "even",
+   "smooth",
+   "new",
+   "lustrous",
+   "textile ",
+   "upholstery"
+  ],
+  "categories": [
+   "fabric",
+   "leather"
+  ],
+  "downloads": 134038
+ },
+ "fabric_leather_02": {
+  "name": "Fabric Leather 02",
+  "tags": [
+   "leather",
+   "couch",
+   "seat",
+   "upholstery",
+   "stitched",
+   "vintage",
+   "wrinkled",
+   "aged",
+   "creased",
+   "chair"
+  ],
+  "categories": [
+   "fabric",
+   "leather"
+  ],
+  "downloads": 122108
+ },
+ "denim_fabric": {
+  "name": "Denim Fabric",
+  "tags": [
+   "jeans",
+   "pants",
+   "cloth",
+   "clothing",
+   "denim",
+   "stitching",
+   "textile",
+   "fashion",
+   "creased",
+   "folds"
+  ],
+  "categories": [
+   "fabric",
+   "denim"
+  ],
+  "downloads": 97797
+ },
+ "fabric_leather_01": {
+  "name": "Fabric Leather 01",
+  "tags": [
+   "leather",
+   "couch",
+   "seat",
+   "chair",
+   "wrinkled",
+   "aged",
+   "vintage",
+   "textile ",
+   "creased",
+   "stitched",
+   "upholstery"
+  ],
+  "categories": [
+   "fabric",
+   "leather"
+  ],
+  "downloads": 93761
+ },
+ "dirty_carpet": {
+  "name": "Dirty Carpet",
+  "tags": [
+   "carpet",
+   "dirty",
+   "floor",
+   "textile ",
+   "rug",
+   "discolored",
+   "faded"
+  ],
+  "categories": [
+   "floor",
+   "fabric",
+   "carpet"
+  ],
+  "downloads": 88577
+ },
+ "velour_velvet": {
+  "name": "Velour Velvet",
+  "tags": [
+   "red",
+   "luxury",
+   "royal",
+   "patchey",
+   "velvet",
+   "velveteen",
+   "microsuede",
+   "napped",
+   "upholstery",
+   "fashion",
+   "soft",
+   "plush"
+  ],
+  "categories": [
+   "fabric",
+   "velvet"
+  ],
+  "downloads": 65868
+ },
+ "hessian_230": {
+  "name": "Hessian 230",
+  "tags": [
+   "burlap",
+   "rough",
+   "brown",
+   "natural",
+   "coarse",
+   "sack",
+   "hessian",
+   "jute",
+   "rustic",
+   "textile ",
+   "sackcloth"
+  ],
+  "categories": [
+   "fabric",
+   "hessian"
+  ],
+  "downloads": 44764
+ },
+ "rough_linen": {
+  "name": "Rough Linen",
+  "tags": [
+   "blue",
+   "fine",
+   "textile ",
+   "fabric",
+   "woven",
+   "linen",
+   "weave",
+   "crosshatch"
+  ],
+  "categories": [
+   "fabric",
+   "cotton",
+   "hessian"
+  ],
+  "downloads": 42744
+ },
+ "cotton_jersey": {
+  "name": "Cotton Jersey",
+  "tags": [
+   "beige",
+   "rough",
+   "fabric",
+   "textile ",
+   "matte",
+   "woven",
+   "weave",
+   "cotton",
+   "jersey",
+   "ribbed"
+  ],
+  "categories": [
+   "fabric",
+   "cotton",
+   "stretchy"
+  ],
+  "downloads": 41842
+ },
+ "crepe_satin": {
+  "name": "Crepe Satin",
+  "tags": [
+   "gold",
+   "shiny",
+   "fine",
+   "luxury",
+   "crepe",
+   "satin finish",
+   "silky",
+   "soft",
+   "smooth",
+   "glossy",
+   "textile ",
+   "silk",
+   "glossy sheen",
+   "fashion",
+   "dressmaking",
+   "garment fabric",
+   "fabric"
+  ],
+  "categories": [
+   "fabric",
+   "crepe",
+   "satin"
+  ],
+  "downloads": 41678
+ },
+ "curly_teddy_natural": {
+  "name": "Curly Teddy Natural",
+  "tags": [
+   "beige",
+   "fluffy",
+   "blanket",
+   "fleece",
+   "plush",
+   "softbox",
+   "fuzzy",
+   "shaggy",
+   "textile ",
+   "napped",
+   "woolly"
+  ],
+  "categories": [
+   "fabric",
+   "fur"
+  ],
+  "downloads": 33919
+ },
+ "curly_teddy_checkered": {
+  "name": "Curly Teddy Checkered",
+  "tags": [
+   "fluffy",
+   "teal",
+   "blanket",
+   "fleece",
+   "plush",
+   "soft",
+   "fuzzy",
+   "shaggy",
+   "textile ",
+   "napped",
+   "woolly"
+  ],
+  "categories": [
+   "fabric",
+   "fur"
+  ],
+  "downloads": 33690
+ },
+ "poly_wool_herringbone": {
+  "name": "Poly Wool Herringbone",
+  "tags": [
+   "grey",
+   "rough",
+   "textile ",
+   "poly wool",
+   "fabric blend",
+   "polyester",
+   "wool",
+   "woven"
+  ],
+  "categories": [
+   "fabric",
+   "wool"
+  ],
+  "downloads": 31924
+ },
+ "hessian_380": {
+  "name": "Hessian 380",
+  "tags": [
+   "burlap",
+   "rough",
+   "brown",
+   "natural",
+   "fine",
+   "sack",
+   "hessian",
+   "jute",
+   "rustic",
+   "textile ",
+   "sackcloth"
+  ],
+  "categories": [
+   "fabric",
+   "hessian"
+  ],
+  "downloads": 31305
+ },
+ "denim_fabric_06": {
+  "name": "Denim Fabric 06",
+  "tags": [
+   "dark",
+   "worn",
+   "jeans",
+   "denim",
+   "twill",
+   "matte",
+   "durable",
+   "textile ",
+   "weave"
+  ],
+  "categories": [
+   "fabric",
+   "denim"
+  ],
+  "downloads": 28536
+ },
+ "ribbed_corduroy": {
+  "name": "Ribbed Corduroy",
+  "tags": [
+   "green",
+   "striped",
+   "fabric",
+   "textile ",
+   "corduroy",
+   "woven",
+   "corded velveteen",
+   "wales"
+  ],
+  "categories": [
+   "fabric",
+   "corduroy"
+  ],
+  "downloads": 25619
+ },
+ "terlenka": {
+  "name": "Terlenka",
+  "tags": [
+   "beige",
+   "fine",
+   "flexible",
+   "cream",
+   "terlenka",
+   "weave",
+   "woven",
+   "synthetic",
+   "polyester",
+   "fashion",
+   "apparel",
+   "textile "
+  ],
+  "categories": [
+   "fabric",
+   "stretchy"
+  ],
+  "downloads": 25099
+ },
+ "quatrefoil_jacquard_fabric": {
+  "name": "Quatrefoil Jacquard Fabric",
+  "tags": [
+   "red",
+   "patterned",
+   "floral",
+   "jacquard",
+   "quatrefoil pattern",
+   "red fabric",
+   "burgundy",
+   "material",
+   "fabric",
+   "woven",
+   "brocade",
+   "damask",
+   "matelasse",
+   "complex weave"
+  ],
+  "categories": [
+   "fabric",
+   "jacquard"
+  ],
+  "downloads": 22796
+ },
+ "jogging_melange": {
+  "name": "Jogging Melange",
+  "tags": [
+   "white",
+   "grey",
+   "tracksuit",
+   "joggers",
+   "melange",
+   "sweatpants",
+   "cozy",
+   "comfortable",
+   "cotton blend",
+   "soft",
+   "textile ",
+   "fine weave",
+   "athletic",
+   "sportswear"
+  ],
+  "categories": [
+   "fabric",
+   "fleece",
+   "stretchy"
+  ],
+  "downloads": 19354
+ },
+ "terry_cloth": {
+  "name": "Terry Cloth",
+  "tags": [
+   "blue",
+   "absorbent",
+   "microfiber",
+   "terry cloth",
+   "terry",
+   "woven",
+   "textile ",
+   "soft",
+   "plush",
+   "raised loops",
+   "looped fibers"
+  ],
+  "categories": [
+   "fabric",
+   "knitted"
+  ],
+  "downloads": 18226
+ },
+ "gingham_check": {
+  "name": "Gingham Check",
+  "tags": [
+   "checker",
+   "green",
+   "table cloth",
+   "picnic",
+   "pattern",
+   "textile ",
+   "checkered",
+   "plaid",
+   "woven",
+   "fabric",
+   "gingham"
+  ],
+  "categories": [
+   "fabric",
+   "cotton"
+  ],
+  "downloads": 17916
+ },
+ "wool_boucle": {
+  "name": "Wool Boucle",
+  "tags": [
+   "checker",
+   "blanket",
+   "boucle",
+   "wool",
+   "textile ",
+   "woven",
+   "upholstery",
+   "wool boucle",
+   "looped",
+   "looped fibers"
+  ],
+  "categories": [
+   "fabric",
+   "wool",
+   "knitted"
+  ],
+  "downloads": 16979
+ },
+ "floral_jacquard": {
+  "name": "Floral Jacquard",
+  "tags": [
+   "decorative",
+   "dark",
+   "pattern",
+   "fabric",
+   "textile ",
+   "cloth",
+   "floral",
+   "embossed",
+   "black",
+   "woven",
+   "rich"
+  ],
+  "categories": [
+   "fabric",
+   "jacquard"
+  ],
+  "downloads": 15613
+ },
+ "polar_fleece": {
+  "name": "Polar Fleece",
+  "tags": [
+   "beige",
+   "fluffy",
+   "soft",
+   "cream",
+   "fleece",
+   "cozy",
+   "gauzy",
+   "fuzzy",
+   "napped",
+   "plush",
+   "shaggy",
+   "woven"
+  ],
+  "categories": [
+   "fabric",
+   "fleece"
+  ],
+  "downloads": 15447
+ },
+ "waffle_pique_cotton": {
+  "name": "Waffle Pique Cotton",
+  "tags": [
+   "yellow",
+   "squares",
+   "cotton",
+   "woven",
+   "waffle weave",
+   "waffle pique",
+   "grid pattern",
+   "grid",
+   "textile "
+  ],
+  "categories": [
+   "fabric",
+   "cotton"
+  ],
+  "downloads": 14557
+ },
+ "knitted_fleece": {
+  "name": "Knitted Fleece",
+  "tags": [
+   "brown",
+   "jersey",
+   "warm",
+   "knitted",
+   "fleece",
+   "textile ",
+   "knit",
+   "dense weave",
+   "woven",
+   "soft",
+   "insulating",
+   "winter wear"
+  ],
+  "categories": [
+   "fabric",
+   "knitted",
+   "fleece",
+   "wool"
+  ],
+  "downloads": 14458
+ },
+ "caban": {
+  "name": "Caban",
+  "tags": [
+   "orange",
+   "fluffy",
+   "textile ",
+   "fabric",
+   "fleece",
+   "soft",
+   "fuzzy",
+   "fibrous",
+   "napped",
+   "cozy",
+   "warm",
+   "woolen"
+  ],
+  "categories": [
+   "fabric",
+   "wool",
+   "fleece"
+  ],
+  "downloads": 13219
+ },
+ "denim_fabric_03": {
+  "name": "Denim Fabric 03",
+  "tags": [
+   "jeans",
+   "light",
+   "blue",
+   "denim",
+   "twill",
+   "matte",
+   "durable",
+   "textile",
+   "weave"
+  ],
+  "categories": [
+   "fabric",
+   "denim"
+  ],
+  "downloads": 13205
+ },
+ "bi_stretch": {
+  "name": "Bi Stretch",
+  "tags": [
+   "yellow",
+   "fine",
+   "flexible",
+   "bi-stretch",
+   "polyester",
+   "textile ",
+   "woven"
+  ],
+  "categories": [
+   "fabric",
+   "stretchy"
+  ],
+  "downloads": 11553
+ },
+ "denim_fabric_05": {
+  "name": "Denim Fabric 05",
+  "tags": [
+   "jeans",
+   "dark",
+   "grey",
+   "denim",
+   "twill",
+   "matte",
+   "durable",
+   "textile ",
+   "weave"
+  ],
+  "categories": [
+   "fabric",
+   "denim"
+  ],
+  "downloads": 10515
+ },
+ "scuba_suede": {
+  "name": "Scuba Suede",
+  "tags": [
+   "blue",
+   "turquoise",
+   "waterproof",
+   "scuba",
+   "suede",
+   "neoprene"
+  ],
+  "categories": [
+   "fabric",
+   "suede"
+  ],
+  "downloads": 8596
+ },
+ "denim_fabric_04": {
+  "name": "Denim Fabric 04",
+  "tags": [
+   "jeans",
+   "light",
+   "blue",
+   "denim",
+   "twill",
+   "matte",
+   "durable",
+   "textile ",
+   "weave"
+  ],
+  "categories": [
+   "fabric",
+   "denim"
+  ],
+  "downloads": 8185
+ },
+ "jersey_melange": {
+  "name": "Jersey Melange",
+  "tags": [
+   "blue",
+   "patchey",
+   "melange",
+   "knit",
+   "textile ",
+   "fabric",
+   "heathered",
+   "mottled",
+   "jersey",
+   "soft"
+  ],
+  "categories": [
+   "fabric",
+   "stretchy",
+   "knitted"
+  ],
+  "downloads": 7682
+ },
+ "stretch_poplin": {
+  "name": "Stretch Poplin",
+  "tags": [
+   "green",
+   "fine",
+   "flexible",
+   "tight weave",
+   "textile ",
+   "cotton",
+   "stretch cotton",
+   "poplin",
+   "woven",
+   "tightweave"
+  ],
+  "categories": [
+   "fabric",
+   "stretchy"
+  ],
+  "downloads": 7667
+ },
+ "crepe_georgette": {
+  "name": "Crepe Georgette",
+  "tags": [
+   "fluffy",
+   "teal",
+   "fine",
+   "crepe",
+   "flowy",
+   "soft",
+   "gauze-like",
+   "gauzy",
+   "georgette",
+   "sheer"
+  ],
+  "categories": [
+   "fabric",
+   "crepe"
+  ],
+  "downloads": 7120
+ },
+ "faux_fur_geometric": {
+  "name": "Faux Fur Geometric",
+  "tags": [
+   "pink",
+   "luxury",
+   "fluffy",
+   "textile ",
+   "fabric",
+   "blanket",
+   "geometric",
+   "diamond",
+   "plush",
+   "fuzzy",
+   "faux fur",
+   "fur",
+   "fleece",
+   "napped"
+  ],
+  "categories": [
+   "fabric",
+   "fur"
+  ],
+  "downloads": 7053
+ }
+}

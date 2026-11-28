@@ -1,0 +1,1958 @@
+{
+ "brown_photostudio_02": {
+  "name": "Brown Photostudio 02",
+  "tags": [
+   "bed",
+   "studio",
+   "fluorescent",
+   "window",
+   "couch",
+   "chair",
+   "photo",
+   "table",
+   "kitchen",
+   "fridge",
+   "backplates"
+  ],
+  "categories": [
+   "urban",
+   "studio",
+   "indoor",
+   "artificial light",
+   "natural light",
+   "medium contrast"
+  ],
+  "downloads": 787122
+ },
+ "studio_small_09": {
+  "name": "Studio Small 09",
+  "tags": [
+   "umbrella",
+   "softbox",
+   "infinity",
+   "lamp",
+   "studio",
+   "photo"
+  ],
+  "categories": [
+   "medium contrast",
+   "indoor",
+   "urban",
+   "artificial light",
+   "studio"
+  ],
+  "downloads": 715810
+ },
+ "studio_small_08": {
+  "name": "Studio Small 08",
+  "tags": [
+   "umbrella",
+   "softbox",
+   "infinity",
+   "lamp",
+   "studio",
+   "photo"
+  ],
+  "categories": [
+   "low contrast",
+   "indoor",
+   "urban",
+   "artificial light",
+   "studio"
+  ],
+  "downloads": 600779
+ },
+ "studio_small_03": {
+  "name": "Studio Small 03",
+  "tags": [
+   "lamp",
+   "studio",
+   "photo",
+   "umbrella"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "studio",
+   "high contrast",
+   "artificial light"
+  ],
+  "downloads": 588891
+ },
+ "photo_studio_01": {
+  "name": "Photo Studio 01",
+  "tags": [
+   "lamp",
+   "photo",
+   "fluorescent",
+   "bed",
+   "white",
+   "infinity",
+   "chair",
+   "backplates"
+  ],
+  "categories": [
+   "indoor",
+   "studio",
+   "urban",
+   "medium contrast",
+   "artificial light"
+  ],
+  "downloads": 359150
+ },
+ "brown_photostudio_01": {
+  "name": "Brown Photostudio 01",
+  "tags": [
+   "studio",
+   "lamp",
+   "photo",
+   "chair",
+   "window",
+   "wood",
+   "fluorescent",
+   "couch",
+   "victorian",
+   "backplates"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "natural light",
+   "artificial light",
+   "medium contrast",
+   "studio",
+   "low contrast"
+  ],
+  "downloads": 223574
+ },
+ "christmas_photo_studio_01": {
+  "name": "Christmas Photo Studio 01",
+  "tags": [
+   "couch",
+   "sofa",
+   "wood",
+   "book",
+   "blanket",
+   "tree",
+   "christmas",
+   "step",
+   "ladder",
+   "studio",
+   "backplates"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "night",
+   "high contrast",
+   "artificial light",
+   "studio"
+  ],
+  "downloads": 215084
+ },
+ "photo_studio_loft_hall": {
+  "name": "Photo Studio Loft Hall",
+  "tags": [
+   "couch",
+   "wood",
+   "sunny",
+   "apartment",
+   "backplates"
+  ],
+  "categories": [
+   "indoor",
+   "medium contrast",
+   "urban",
+   "studio",
+   "morning-afternoon",
+   "natural light"
+  ],
+  "downloads": 208084
+ },
+ "studio_small_02": {
+  "name": "Studio Small 02",
+  "tags": [
+   "lamp",
+   "studio",
+   "photo"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "studio",
+   "high contrast",
+   "artificial light"
+  ],
+  "downloads": 205721
+ },
+ "studio_small_05": {
+  "name": "Studio Small 05",
+  "tags": [
+   "lamp",
+   "studio",
+   "photo",
+   "reflector",
+   "dish"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "studio",
+   "high contrast",
+   "artificial light"
+  ],
+  "downloads": 189271
+ },
+ "studio_small_04": {
+  "name": "Studio Small 04",
+  "tags": [
+   "lamp",
+   "studio",
+   "photo"
+  ],
+  "categories": [
+   "indoor",
+   "studio",
+   "urban",
+   "high contrast",
+   "artificial light"
+  ],
+  "downloads": 177987
+ },
+ "studio_small_01": {
+  "name": "Studio Small 01",
+  "tags": [
+   "lamp",
+   "studio",
+   "photo"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "studio",
+   "high contrast",
+   "artificial light"
+  ],
+  "downloads": 177872
+ },
+ "blue_photo_studio": {
+  "name": "Blue Photo Studio",
+  "tags": [
+   "couch",
+   "wooden floor",
+   "lamp",
+   "window",
+   "seat",
+   "dark",
+   "backplates"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "natural light",
+   "urban",
+   "medium contrast",
+   "midday"
+  ],
+  "downloads": 163611
+ },
+ "studio_country_hall": {
+  "name": "Studio Country Hall",
+  "tags": [
+   "studio",
+   "wood",
+   "rustic",
+   "kitchen",
+   "chair",
+   "ladder",
+   "carpet",
+   "backplates"
+  ],
+  "categories": [
+   "indoor",
+   "medium contrast",
+   "urban",
+   "studio",
+   "morning-afternoon",
+   "natural light"
+  ],
+  "downloads": 158319
+ },
+ "studio_small_07": {
+  "name": "Studio Small 07",
+  "tags": [
+   "lamp",
+   "photo",
+   "studio",
+   "single"
+  ],
+  "categories": [
+   "indoor",
+   "studio",
+   "urban",
+   "high contrast",
+   "artificial light"
+  ],
+  "downloads": 152730
+ },
+ "christmas_photo_studio_04": {
+  "name": "Christmas Photo Studio 04",
+  "tags": [
+   "couch",
+   "christmas",
+   "photo",
+   "shoot",
+   "curtain",
+   "presents",
+   "fluorescent",
+   "backplates"
+  ],
+  "categories": [
+   "indoor",
+   "studio",
+   "urban",
+   "night",
+   "low contrast",
+   "artificial light"
+  ],
+  "downloads": 143822
+ },
+ "neon_photostudio": {
+  "name": "Neon Photostudio",
+  "tags": [
+   "fluorescent",
+   "window",
+   "wood",
+   "lamp",
+   "studio",
+   "chair",
+   "plant",
+   "backplates"
+  ],
+  "categories": [
+   "urban",
+   "indoor",
+   "medium contrast",
+   "artificial light",
+   "natural light",
+   "studio"
+  ],
+  "downloads": 125810
+ },
+ "studio_small_06": {
+  "name": "Studio Small 06",
+  "tags": [
+   "lamp",
+   "studio",
+   "photo"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "studio",
+   "high contrast",
+   "artificial light"
+  ],
+  "downloads": 117930
+ },
+ "blocky_photo_studio": {
+  "name": "Blocky Photo Studio",
+  "tags": [
+   "studio",
+   "stair",
+   "ramp",
+   "stand",
+   "modern",
+   "concrete"
+  ],
+  "categories": [
+   "urban",
+   "indoor",
+   "studio",
+   "artificial light",
+   "natural light",
+   "low contrast"
+  ],
+  "downloads": 117687
+ },
+ "christmas_photo_studio_05": {
+  "name": "Christmas Photo Studio 05",
+  "tags": [
+   "table",
+   "couch",
+   "christmas",
+   "fireplace",
+   "victorian",
+   "apartment",
+   "backplates"
+  ],
+  "categories": [
+   "indoor",
+   "studio",
+   "morning-afternoon",
+   "natural light",
+   "artificial light",
+   "low contrast",
+   "urban"
+  ],
+  "downloads": 105872
+ },
+ "monochrome_studio_02": {
+  "name": "Monochrome Studio 02",
+  "tags": [
+   "lamp",
+   "white",
+   "photo",
+   "dark ceiling",
+   "infinity",
+   "umbrella",
+   "rectangle",
+   "softbox"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "medium contrast"
+  ],
+  "downloads": 104912
+ },
+ "cyclorama_hard_light": {
+  "name": "Cyclorama Hard Light",
+  "tags": [
+   "studio",
+   "lamp",
+   "umbrella",
+   "white",
+   "infinity",
+   "clean"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "high contrast",
+   "urban",
+   "artificial light"
+  ],
+  "downloads": 102887
+ },
+ "christmas_photo_studio_07": {
+  "name": "Christmas Photo Studio 07",
+  "tags": [
+   "kitchen",
+   "chair",
+   "umbrella",
+   "wood",
+   "wooden floor",
+   "table",
+   "window",
+   "plant",
+   "christmas",
+   "backplates"
+  ],
+  "categories": [
+   "artificial light",
+   "studio",
+   "urban",
+   "indoor",
+   "medium contrast",
+   "high contrast"
+  ],
+  "downloads": 98741
+ },
+ "brown_photostudio_06": {
+  "name": "Brown Photostudio 06",
+  "tags": [
+   "studio",
+   "couch",
+   "curtain",
+   "wood",
+   "mirror",
+   "backplates"
+  ],
+  "categories": [
+   "indoor",
+   "studio",
+   "urban",
+   "natural light",
+   "medium contrast"
+  ],
+  "downloads": 92529
+ },
+ "photo_studio_london_hall": {
+  "name": "Photo Studio London Hall",
+  "tags": [
+   "table",
+   "couch",
+   "victorian",
+   "apartment",
+   "backplates"
+  ],
+  "categories": [
+   "indoor",
+   "natural light",
+   "urban",
+   "low contrast",
+   "midday",
+   "studio"
+  ],
+  "downloads": 77501
+ },
+ "brown_photostudio_04": {
+  "name": "Brown Photostudio 04",
+  "tags": [
+   "studio",
+   "couch",
+   "bed",
+   "window",
+   "table",
+   "kitchen",
+   "plant",
+   "curtain",
+   "backplates"
+  ],
+  "categories": [
+   "studio",
+   "natural light",
+   "indoor",
+   "urban",
+   "midday",
+   "low contrast"
+  ],
+  "downloads": 71473
+ },
+ "photo_studio_broadway_hall": {
+  "name": "Photo Studio Broadway Hall",
+  "tags": [
+   "wood",
+   "wall",
+   "chair",
+   "flash",
+   "umbrella",
+   "studio",
+   "photo",
+   "backplates"
+  ],
+  "categories": [
+   "indoor",
+   "low contrast",
+   "natural light",
+   "overcast",
+   "urban",
+   "studio",
+   "morning-afternoon"
+  ],
+  "downloads": 64413
+ },
+ "christmas_photo_studio_02": {
+  "name": "Christmas Photo Studio 02",
+  "tags": [
+   "blanket",
+   "cloth",
+   "christmas",
+   "ladder",
+   "wood",
+   "studio",
+   "backplates"
+  ],
+  "categories": [
+   "indoor",
+   "studio",
+   "urban",
+   "medium contrast",
+   "artificial light"
+  ],
+  "downloads": 59377
+ },
+ "ferndale_studio_12": {
+  "name": "Ferndale Studio 12",
+  "tags": [
+   "photo",
+   "lamp",
+   "infinity",
+   "dark ceiling",
+   "rectangle",
+   "tube",
+   "blue",
+   "colors",
+   "white"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "medium contrast"
+  ],
+  "downloads": 55550
+ },
+ "brown_photostudio_07": {
+  "name": "Brown Photostudio 07",
+  "tags": [
+   "studio",
+   "bed",
+   "fabric",
+   "wood",
+   "wooden floor",
+   "white",
+   "windows",
+   "chair"
+  ],
+  "categories": [
+   "natural light",
+   "studio",
+   "indoor",
+   "medium contrast",
+   "urban"
+  ],
+  "downloads": 53486
+ },
+ "provence_studio": {
+  "name": "Provence Studio",
+  "tags": [
+   "couch",
+   "stair",
+   "door",
+   "studio",
+   "umbrella",
+   "chair",
+   "curtain",
+   "bicycle"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "urban",
+   "artificial light",
+   "low contrast"
+  ],
+  "downloads": 50645
+ },
+ "brown_photostudio_05": {
+  "name": "Brown Photostudio 05",
+  "tags": [
+   "wood",
+   "couch",
+   "decor",
+   "studio",
+   "windows",
+   "door",
+   "curtain",
+   "backplates"
+  ],
+  "categories": [
+   "indoor",
+   "natural light",
+   "urban",
+   "morning-afternoon",
+   "low contrast",
+   "studio"
+  ],
+  "downloads": 49875
+ },
+ "christmas_photo_studio_03": {
+  "name": "Christmas Photo Studio 03",
+  "tags": [
+   "couch",
+   "christmas",
+   "photo",
+   "shoot",
+   "backplates"
+  ],
+  "categories": [
+   "indoor",
+   "studio",
+   "urban",
+   "artificial light",
+   "medium contrast",
+   "night"
+  ],
+  "downloads": 44592
+ },
+ "studio_kontrast_04": {
+  "name": "Studio Kontrast 04",
+  "tags": [
+   "infinity",
+   "lamp",
+   "white",
+   "rectangle",
+   "softbox",
+   "photo"
+  ],
+  "categories": [
+   "studio",
+   "urban",
+   "artificial light",
+   "indoor",
+   "low contrast"
+  ],
+  "downloads": 39280
+ },
+ "moon_lab": {
+  "name": "Moon Lab",
+  "tags": [
+   "lamp",
+   "lunar",
+   "sand",
+   "simulation",
+   "science",
+   "museum",
+   "laboratory"
+  ],
+  "categories": [
+   "indoor",
+   "urban",
+   "artificial light",
+   "high contrast",
+   "studio",
+   "collection: moon"
+  ],
+  "downloads": 37469
+ },
+ "ferndale_studio_04": {
+  "name": "Ferndale Studio 04",
+  "tags": [
+   "photo",
+   "lamp",
+   "infinity",
+   "dark ceiling",
+   "umbrella",
+   "rectangle",
+   "spotlight",
+   "yellow",
+   "green",
+   "teal"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "medium contrast"
+  ],
+  "downloads": 36504
+ },
+ "christmas_photo_studio_06": {
+  "name": "Christmas Photo Studio 06",
+  "tags": [
+   "couch",
+   "christmas",
+   "photo",
+   "shoot",
+   "clock",
+   "painting",
+   "chair"
+  ],
+  "categories": [
+   "medium contrast",
+   "urban",
+   "indoor",
+   "artificial light",
+   "studio"
+  ],
+  "downloads": 36333
+ },
+ "brown_photostudio_03": {
+  "name": "Brown Photostudio 03",
+  "tags": [
+   "couch",
+   "studio",
+   "window",
+   "fireplace",
+   "plant",
+   "modern",
+   "backplates"
+  ],
+  "categories": [
+   "indoor",
+   "studio",
+   "natural light",
+   "urban",
+   "low contrast",
+   "morning-afternoon"
+  ],
+  "downloads": 34151
+ },
+ "ferndale_studio_11": {
+  "name": "Ferndale Studio 11",
+  "tags": [
+   "photo",
+   "lamp",
+   "infinity",
+   "dark ceiling",
+   "rectangle",
+   "tube",
+   "white",
+   "warm"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "medium contrast"
+  ],
+  "downloads": 33428
+ },
+ "ferndale_studio_01": {
+  "name": "Ferndale Studio 01",
+  "tags": [
+   "photo",
+   "lamp",
+   "infinity",
+   "dark ceiling",
+   "umbrella",
+   "white"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "high contrast"
+  ],
+  "downloads": 32746
+ },
+ "marry_hall": {
+  "name": "Marry Hall",
+  "tags": [
+   "curtain",
+   "couch",
+   "studio",
+   "text",
+   "window",
+   "chair",
+   "backplates"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "urban",
+   "natural light",
+   "morning-afternoon",
+   "artificial light",
+   "low contrast"
+  ],
+  "downloads": 31746
+ },
+ "ferndale_studio_07": {
+  "name": "Ferndale Studio 07",
+  "tags": [
+   "photo",
+   "lamp",
+   "infinity",
+   "dark ceiling",
+   "umbrella",
+   "spotlight",
+   "tube",
+   "rectangle",
+   "white",
+   "warm"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "medium contrast"
+  ],
+  "downloads": 23740
+ },
+ "wooden_studio_08": {
+  "name": "Wooden Studio 08",
+  "tags": [
+   "lamp",
+   "photo",
+   "rectangle",
+   "wooden ceiling",
+   "wood",
+   "black floor"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "medium contrast",
+   "high contrast"
+  ],
+  "downloads": 21030
+ },
+ "ferndale_studio_06": {
+  "name": "Ferndale Studio 06",
+  "tags": [
+   "photo",
+   "lamp",
+   "infinity",
+   "dark ceiling",
+   "umbrella",
+   "rectangle",
+   "red",
+   "blue"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "high contrast"
+  ],
+  "downloads": 20286
+ },
+ "pav_studio_03": {
+  "name": "PAV Studio 03",
+  "tags": [
+   "white",
+   "photo",
+   "infinity",
+   "umbrella",
+   "window",
+   "rectangle",
+   "softbox"
+  ],
+  "categories": [
+   "studio",
+   "urban",
+   "artificial light",
+   "indoor",
+   "low contrast",
+   "natural light"
+  ],
+  "downloads": 19865
+ },
+ "studio_kominka_02": {
+  "name": "Studio Kominka 02",
+  "tags": [
+   "infinity",
+   "lamp",
+   "white",
+   "umbrella",
+   "overhead",
+   "rectangle",
+   "photo"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "medium contrast"
+  ],
+  "downloads": 19540
+ },
+ "white_home_studio": {
+  "name": "White Home Studio",
+  "tags": [
+   "lamp",
+   "white",
+   "photo",
+   "softbox",
+   "umbrella",
+   "rectangle",
+   "infinity"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "high contrast",
+   "medium contrast"
+  ],
+  "downloads": 17766
+ },
+ "monochrome_studio_04": {
+  "name": "Monochrome Studio 04",
+  "tags": [
+   "lamp",
+   "white",
+   "photo",
+   "dark ceiling",
+   "infinity",
+   "rectangle",
+   "softbox",
+   "diffuser"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "medium contrast"
+  ],
+  "downloads": 15921
+ },
+ "ferndale_studio_02": {
+  "name": "Ferndale Studio 02",
+  "tags": [
+   "photo",
+   "lamp",
+   "infinity",
+   "dark ceiling",
+   "umbrella",
+   "rectangle",
+   "spotlight",
+   "blue",
+   "teal",
+   "red"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "high contrast"
+  ],
+  "downloads": 13979
+ },
+ "ferndale_studio_03": {
+  "name": "Ferndale Studio 03",
+  "tags": [
+   "photo",
+   "lamp",
+   "infinity",
+   "dark ceiling",
+   "umbrella",
+   "rectangle",
+   "spotlight",
+   "white",
+   "warm"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "medium contrast"
+  ],
+  "downloads": 12608
+ },
+ "wooden_studio_09": {
+  "name": "Wooden Studio 09",
+  "tags": [
+   "black floor",
+   "led panel",
+   "rectangle",
+   "lamp",
+   "blue",
+   "red",
+   "teal",
+   "wooden ceiling",
+   "photo"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "high contrast"
+  ],
+  "downloads": 11924
+ },
+ "wooden_studio_19": {
+  "name": "Wooden Studio 19",
+  "tags": [
+   "black floor",
+   "lamp",
+   "softbox",
+   "soft",
+   "white",
+   "rectangle",
+   "photo"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "low contrast"
+  ],
+  "downloads": 11669
+ },
+ "ferndale_studio_08": {
+  "name": "Ferndale Studio 08",
+  "tags": [
+   "photo",
+   "lamp",
+   "infinity",
+   "dark ceiling",
+   "umbrella",
+   "rectangle",
+   "spotlight",
+   "warm"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "medium contrast"
+  ],
+  "downloads": 11285
+ },
+ "monochrome_studio_03": {
+  "name": "Monochrome Studio 03",
+  "tags": [
+   "lamp",
+   "white",
+   "photo",
+   "dark ceiling",
+   "infinity",
+   "softbox",
+   "rectangle",
+   "diffuser",
+   "soft"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "low contrast"
+  ],
+  "downloads": 10991
+ },
+ "studio_kominka_01": {
+  "name": "Studio Kominka 01",
+  "tags": [
+   "infinity",
+   "lamp",
+   "white",
+   "rectangle",
+   "overhead",
+   "umbrella",
+   "reflector",
+   "photo"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "high contrast"
+  ],
+  "downloads": 10244
+ },
+ "monochrome_studio_01": {
+  "name": "Monochrome Studio 01",
+  "tags": [
+   "white",
+   "photo",
+   "lamp",
+   "umbrella",
+   "infinity",
+   "dark ceiling"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "high contrast"
+  ],
+  "downloads": 7805
+ },
+ "story_studio_01": {
+  "name": "Story Studio 01",
+  "tags": [
+   "umbrella",
+   "softbox",
+   "infinity",
+   "window",
+   "lamp",
+   "white",
+   "photo"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "natural light",
+   "medium contrast"
+  ],
+  "downloads": 7766
+ },
+ "ferndale_studio_10": {
+  "name": "Ferndale Studio 10",
+  "tags": [
+   "photo",
+   "lamp",
+   "infinity",
+   "dark ceiling",
+   "umbrella",
+   "reflector",
+   "weathered",
+   "blue",
+   "teal"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "high contrast"
+  ],
+  "downloads": 7539
+ },
+ "white_studio_06": {
+  "name": "White Studio 06",
+  "tags": [
+   "white",
+   "photo",
+   "infinity",
+   "high ceiling",
+   "soft",
+   "skylight"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "urban",
+   "low contrast",
+   "natural light"
+  ],
+  "downloads": 7488
+ },
+ "wooden_studio_17": {
+  "name": "Wooden Studio 17",
+  "tags": [
+   "black floor",
+   "lamp",
+   "softbox",
+   "soft",
+   "white",
+   "photo"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "medium contrast",
+   "low contrast"
+  ],
+  "downloads": 6083
+ },
+ "ferndale_studio_05": {
+  "name": "Ferndale Studio 05",
+  "tags": [
+   "photo",
+   "lamp",
+   "infinity",
+   "dark ceiling",
+   "umbrella",
+   "rectangle",
+   "pink",
+   "purple"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "high contrast"
+  ],
+  "downloads": 5765
+ },
+ "white_studio_04": {
+  "name": "White Studio 04",
+  "tags": [
+   "lamp",
+   "white",
+   "photo",
+   "infinity",
+   "dark ceiling",
+   "umbrella",
+   "soft",
+   "high ceiling"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "low contrast"
+  ],
+  "downloads": 5700
+ },
+ "white_studio_03": {
+  "name": "White Studio 03",
+  "tags": [
+   "lamp",
+   "white",
+   "photo",
+   "infinity",
+   "umbrella",
+   "high ceiling",
+   "grid",
+   "dark ceiling"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "medium contrast"
+  ],
+  "downloads": 5592
+ },
+ "ferndale_studio_09": {
+  "name": "Ferndale Studio 09",
+  "tags": [
+   "photo",
+   "lamp",
+   "infinity",
+   "dark ceiling",
+   "umbrella",
+   "reflector",
+   "warm",
+   "white"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "high contrast"
+  ],
+  "downloads": 5420
+ },
+ "wooden_studio_15": {
+  "name": "Wooden Studio 15",
+  "tags": [
+   "black floor",
+   "lamp",
+   "softbox",
+   "soft",
+   "white",
+   "photo"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "high contrast",
+   "medium contrast"
+  ],
+  "downloads": 5056
+ },
+ "wooden_studio_04": {
+  "name": "Wooden Studio 04",
+  "tags": [
+   "umbrella",
+   "lamp",
+   "photo",
+   "rectangle",
+   "wooden ceiling",
+   "wood",
+   "black floor",
+   "softbox"
+  ],
+  "categories": [
+   "studio",
+   "artificial light",
+   "indoor",
+   "urban",
+   "low contrast"
+  ],
+  "downloads": 4525
+ },
+ "wooden_studio_03": {
+  "name": "Wooden Studio 03",
+  "tags": [
+   "umbrella",
+   "lamp",
+   "photo",
+   "rectangle",
+   "wooden ceiling",
+   "wood",
+   "black floor",
+   "softbox"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "medium contrast"
+  ],
+  "downloads": 4398
+ },
+ "studio_kontrast_01": {
+  "name": "Studio Kontrast 01",
+  "tags": [
+   "infinity",
+   "lamp",
+   "white",
+   "umbrella",
+   "warm",
+   "photo"
+  ],
+  "categories": [
+   "studio",
+   "urban",
+   "artificial light",
+   "indoor",
+   "medium contrast"
+  ],
+  "downloads": 4363
+ },
+ "wooden_studio_10": {
+  "name": "Wooden Studio 10",
+  "tags": [
+   "black floor",
+   "wooden ceiling",
+   "led panel",
+   "rectangle",
+   "blue",
+   "pink",
+   "orange",
+   "softbox",
+   "photo"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "high contrast"
+  ],
+  "downloads": 4356
+ },
+ "wooden_studio_07": {
+  "name": "Wooden Studio 07",
+  "tags": [
+   "red",
+   "lamp",
+   "photo",
+   "rectangle",
+   "wooden ceiling",
+   "wood",
+   "black floor"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "medium contrast",
+   "high contrast"
+  ],
+  "downloads": 4270
+ },
+ "wooden_studio_02": {
+  "name": "Wooden Studio 02",
+  "tags": [
+   "lamp",
+   "photo",
+   "rectangle",
+   "wooden ceiling",
+   "wood",
+   "black floor",
+   "softbox"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "medium contrast"
+  ],
+  "downloads": 4069
+ },
+ "white_studio_01": {
+  "name": "White Studio 01",
+  "tags": [
+   "lamp",
+   "white",
+   "photo",
+   "infinity",
+   "umbrella",
+   "high ceiling"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "medium contrast"
+  ],
+  "downloads": 4032
+ },
+ "story_studio_05": {
+  "name": "Story Studio 05",
+  "tags": [
+   "umbrella",
+   "softbox",
+   "infinity",
+   "lamp",
+   "white",
+   "overhead",
+   "photo"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "high contrast"
+  ],
+  "downloads": 3778
+ },
+ "studio_kontrast_03": {
+  "name": "Studio Kontrast 03",
+  "tags": [
+   "infinity",
+   "lamp",
+   "white",
+   "rectangle",
+   "softbox",
+   "photo"
+  ],
+  "categories": [
+   "studio",
+   "urban",
+   "artificial light",
+   "indoor",
+   "medium contrast"
+  ],
+  "downloads": 3311
+ },
+ "wooden_studio_05": {
+  "name": "Wooden Studio 05",
+  "tags": [
+   "lamp",
+   "photo",
+   "rectangle",
+   "wooden ceiling",
+   "wood",
+   "black floor",
+   "softbox",
+   "soft"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "low contrast"
+  ],
+  "downloads": 3132
+ },
+ "wooden_studio_11": {
+  "name": "Wooden Studio 11",
+  "tags": [
+   "wooden ceiling",
+   "rectangle",
+   "diffuser",
+   "black floor",
+   "lamp",
+   "blue",
+   "orange",
+   "softbox",
+   "photo"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "high contrast"
+  ],
+  "downloads": 3122
+ },
+ "pav_studio_02": {
+  "name": "PAV Studio 02",
+  "tags": [
+   "red",
+   "photo",
+   "infinity",
+   "rectangle",
+   "umbrella",
+   "softbox",
+   "window"
+  ],
+  "categories": [
+   "studio",
+   "urban",
+   "artificial light",
+   "indoor",
+   "medium contrast",
+   "natural light"
+  ],
+  "downloads": 3076
+ },
+ "wooden_studio_16": {
+  "name": "Wooden Studio 16",
+  "tags": [
+   "black floor",
+   "lamp",
+   "softbox",
+   "soft",
+   "white",
+   "photo"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "medium contrast"
+  ],
+  "downloads": 3060
+ },
+ "wooden_studio_14": {
+  "name": "Wooden Studio 14",
+  "tags": [
+   "wooden ceiling",
+   "black floor",
+   "lamp",
+   "red",
+   "green",
+   "blue",
+   "led panel",
+   "photo"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "high contrast"
+  ],
+  "downloads": 3048
+ },
+ "studio_kontrast_02": {
+  "name": "Studio Kontrast 02",
+  "tags": [
+   "infinity",
+   "lamp",
+   "white",
+   "umbrella",
+   "rectangle",
+   "softbox",
+   "photo"
+  ],
+  "categories": [
+   "studio",
+   "urban",
+   "artificial light",
+   "indoor",
+   "low contrast"
+  ],
+  "downloads": 3029
+ },
+ "white_studio_05": {
+  "name": "White Studio 05",
+  "tags": [
+   "lamp",
+   "white",
+   "photo",
+   "infinity",
+   "high ceiling",
+   "soft",
+   "umbrella"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "low contrast"
+  ],
+  "downloads": 2846
+ },
+ "story_studio_03": {
+  "name": "Story Studio 03",
+  "tags": [
+   "umbrella",
+   "softbox",
+   "infinity",
+   "lamp",
+   "white",
+   "photo"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "medium contrast"
+  ],
+  "downloads": 2660
+ },
+ "wooden_studio_13": {
+  "name": "Wooden Studio 13",
+  "tags": [
+   "wooden ceiling",
+   "umbrella",
+   "diffuser",
+   "pink",
+   "green",
+   "black floor",
+   "lamp",
+   "photo"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "high contrast"
+  ],
+  "downloads": 2659
+ },
+ "studio_wizja_03": {
+  "name": "Studio Wizja 03",
+  "tags": [
+   "photo",
+   "infinity",
+   "white",
+   "lamp",
+   "rectangle"
+  ],
+  "categories": [
+   "studio",
+   "artificial light",
+   "urban",
+   "indoor",
+   "medium contrast"
+  ],
+  "downloads": 2269
+ },
+ "studio_wizja_01": {
+  "name": "Studio Wizja 01",
+  "tags": [
+   "photo",
+   "infinity",
+   "white",
+   "lamp",
+   "umbrella",
+   "rectangle",
+   "softbox"
+  ],
+  "categories": [
+   "studio",
+   "artificial light",
+   "urban",
+   "indoor",
+   "medium contrast"
+  ],
+  "downloads": 2266
+ },
+ "wooden_studio_01": {
+  "name": "Wooden Studio 01",
+  "tags": [
+   "lamp",
+   "photo",
+   "rectangle",
+   "wooden ceiling",
+   "wood",
+   "black floor"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "medium contrast"
+  ],
+  "downloads": 2237
+ },
+ "white_studio_02": {
+  "name": "White Studio 02",
+  "tags": [
+   "lamp",
+   "white",
+   "photo",
+   "infinity",
+   "umbrella",
+   "high ceiling",
+   "grid",
+   "dark ceiling"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "low contrast"
+  ],
+  "downloads": 2043
+ },
+ "wooden_studio_06": {
+  "name": "Wooden Studio 06",
+  "tags": [
+   "lamp",
+   "photo",
+   "rectangle",
+   "wooden ceiling",
+   "wood",
+   "black floor",
+   "softbox"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "medium contrast"
+  ],
+  "downloads": 1999
+ },
+ "wooden_studio_12": {
+  "name": "Wooden Studio 12",
+  "tags": [
+   "wooden ceiling",
+   "diffuser",
+   "black floor",
+   "lamp",
+   "pink",
+   "yellow",
+   "photo"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "medium contrast"
+  ],
+  "downloads": 1992
+ },
+ "studio_kominka_03": {
+  "name": "Studio Kominka 03",
+  "tags": [
+   "infinity",
+   "lamp",
+   "white",
+   "umbrella",
+   "reflector",
+   "photo"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "low contrast"
+  ],
+  "downloads": 1906
+ },
+ "studio_wizja_02": {
+  "name": "Studio Wizja 02",
+  "tags": [
+   "photo",
+   "infinity",
+   "white",
+   "lamp",
+   "umbrella",
+   "rectangle",
+   "softbox"
+  ],
+  "categories": [
+   "studio",
+   "artificial light",
+   "urban",
+   "indoor",
+   "medium contrast"
+  ],
+  "downloads": 1817
+ },
+ "studio_kominka_04": {
+  "name": "Studio Kominka 04",
+  "tags": [
+   "infinity",
+   "lamp",
+   "white",
+   "umbrella",
+   "photo"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "medium contrast"
+  ],
+  "downloads": 1748
+ },
+ "story_studio_02": {
+  "name": "Story Studio 02",
+  "tags": [
+   "umbrella",
+   "softbox",
+   "infinity",
+   "lamp",
+   "white",
+   "photo"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "medium contrast"
+  ],
+  "downloads": 1732
+ },
+ "story_studio_04": {
+  "name": "Story Studio 04",
+  "tags": [
+   "umbrella",
+   "softbox",
+   "infinity",
+   "lamp",
+   "white",
+   "photo"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "medium contrast"
+  ],
+  "downloads": 1712
+ },
+ "pav_studio_01": {
+  "name": "PAV Studio 01",
+  "tags": [
+   "white",
+   "photo",
+   "infinity",
+   "rectangle"
+  ],
+  "categories": [
+   "studio",
+   "urban",
+   "artificial light",
+   "indoor",
+   "high contrast"
+  ],
+  "downloads": 1490
+ },
+ "wooden_studio_18": {
+  "name": "Wooden Studio 18",
+  "tags": [
+   "wooden ceiling",
+   "black floor",
+   "lamp",
+   "white",
+   "umbrella",
+   "photo"
+  ],
+  "categories": [
+   "studio",
+   "indoor",
+   "artificial light",
+   "urban",
+   "low contrast"
+  ],
+  "downloads": 1248
+ }
+}
