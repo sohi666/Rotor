@@ -1,0 +1,67 @@
+# Rotor 2.0 (Godot) builds. Signing comes from EAS (scripts/ci/eas_credentials.mjs), the same
+# identity 1.0 used, so this is an update of the existing store apps.
+#   bundle exec fastlane ios build_upload      (macOS: Godot Xcode project -> archive -> TestFlight)
+#   bundle exec fastlane android upload        (Linux: .aab -> Play track)
+default_platform(:ios)
+
+ROTOR_ID = "com.behtoyi.rotor"
+ROOT = File.expand_path("..", __dir__)
+
+def env!(k)
+  v = ENV[k].to_s.strip
+  UI.user_error!("#{k} is not set") if v.empty?
+  v
+end
+
+def asc_key
+  p8 = env!("ASC_KEY_P8")
+  p8 = Base64.decode64(p8) unless p8.include?("BEGIN")
+  app_store_connect_api_key(key_id: env!("ASC_KEY_ID"), issuer_id: env!("ASC_ISSUER_ID"), key_content: p8.gsub('\n', "\n"))
+end
+
+platform :ios do
+  lane :build_upload do
+    setup_ci if ENV["CI"]
+    api_key = asc_key
+    team_id = ENV["APPLE_TEAM_ID"].to_s.empty? ? "3EJ7FPDYM4" : ENV["APPLE_TEAM_ID"]
+    version = env!("APP_VERSION")
+    build = env!("BUILD_NUMBER")
+    import_certificate(certificate_path: env!("IOS_CERT_PATH"), certificate_password: env!("IOS_CERT_PASSWORD"),
+                       keychain_name: ENV["MATCH_KEYCHAIN_NAME"] || "login.keychain", keychain_password: ENV["MATCH_KEYCHAIN_PASSWORD"] || "")
+    profile_path = env!("IOS_PROFILE_PATH")
+    plist = `security cms -D -i "#{profile_path}"`
+    uuid = plist[/<key>UUID<\/key>\s*<string>([^<]+)<\/string>/, 1]
+    name = plist[/<key>Name<\/key>\s*<string>([^<]+)<\/string>/, 1]
+    UI.user_error!("could not read the provisioning profile") unless uuid && name
+    install_provisioning_profile(path: profile_path)
+    UI.message("profile #{name} (#{uuid})")
+
+    cfg = File.read(File.join(ROOT, "export_presets.cfg"))
+    cfg = cfg.gsub("__TEAM_ID__", team_id).gsub("__PROFILE_UUID__", uuid)
+    cfg = cfg.sub(/^application\/short_version=".*"$/, %(application/short_version="#{version}"))
+    cfg = cfg.sub(/^application\/version=".*"$/, %(application/version="#{build}"))
+    File.write(File.join(ROOT, "export_presets.cfg"), cfg)
+
+    out = File.join(ROOT, "build", "ios")
+    FileUtils.mkdir_p(out)
+    sh(ENV["GODOT_BIN"] || "godot", "--headless", "--path", ROOT, "--export-release", "iOS", File.join(out, "Rotor.ipa"))
+    project = File.join(out, "Rotor.xcodeproj")
+    UI.user_error!("ROTOR_EXPORT_FAILED: Godot did not write #{project}") unless File.directory?(project)
+    update_code_signing_settings(path: project, use_automatic_signing: false, team_id: team_id,
+                                 code_sign_identity: "Apple Distribution", profile_name: name, bundle_identifier: ROTOR_ID)
+    gym(project: project, scheme: "Rotor", configuration: "Release", export_method: "app-store",
+        output_directory: out, output_name: "Rotor.ipa",
+        export_options: { provisioningProfiles: { ROTOR_ID => name } })
+    pilot(api_key: api_key, ipa: File.join(out, "Rotor.ipa"), skip_waiting_for_build_processing: true, skip_submission: true)
+  end
+end
+
+platform :android do
+  lane :upload do
+    json = env!("GOOGLE_SERVICE_ACCOUNT_JSON")
+    supply(package_name: ROTOR_ID, json_key_data: json, aab: File.join(ROOT, "build", "android", "Rotor.aab"),
+           track: ENV["PLAY_TRACK"] || "internal", release_status: ENV["PLAY_RELEASE_STATUS"] || "completed",
+           skip_upload_metadata: true, skip_upload_changelogs: true, skip_upload_images: true, skip_upload_screenshots: true,
+           skip_upload_apk: true)
+  end
+end

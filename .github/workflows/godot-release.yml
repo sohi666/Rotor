@@ -1,0 +1,178 @@
+name: Godot release
+
+# Rotor 2.0 builds: push branch godot to godot-release (git push -f origin HEAD:godot-release).
+# Settings in release.json. iOS goes to TestFlight, Android to the Play track in release.json.
+# Signing comes from EAS (the identity 1.0 used), so these are updates of the live apps.
+# Public repository: GitHub-hosted runners (macOS included) cost no minutes.
+on:
+  push:
+    branches: [godot-release]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: godot-release
+  cancel-in-progress: false
+
+env:
+  NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+  RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+  APP_NAME: Rotor
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.cfg.outputs.version }}
+      build: ${{ steps.cfg.outputs.build }}
+      ios: ${{ steps.cfg.outputs.ios }}
+      android: ${{ steps.cfg.outputs.android }}
+      track: ${{ steps.cfg.outputs.track }}
+      status: ${{ steps.cfg.outputs.status }}
+    steps:
+      - uses: actions/checkout@v6
+      - id: cfg
+        run: |
+          v=$(jq -r .version release.json); p=$(jq -r .platforms release.json)
+          b=$((2000 + GITHUB_RUN_NUMBER))
+          {
+            echo "version=$v"; echo "build=$b"
+            echo "ios=$([[ $p == all || $p == ios ]] && echo true || echo false)"
+            echo "android=$([[ $p == all || $p == android ]] && echo true || echo false)"
+            echo "track=$(jq -r .android_track release.json)"; echo "status=$(jq -r .android_status release.json)"
+          } >>"$GITHUB_OUTPUT"
+          scripts/notify.sh "Rotor $v ($b): Godot build started" "Platforms: $p. You'll get a notice when each store has it." low hammer "$RUN_URL"
+
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/cache@v5
+        with:
+          path: ~/godot
+          key: godot-4.7.2-linux
+      - run: scripts/ci/install_godot.sh
+      - run: timeout 10m "$GODOT_BIN" --headless --import --quit-after 2 >/dev/null 2>&1 || true
+      - run: $GODOT_BIN --headless --script tests/test_rules.gd
+
+  android:
+    needs: [prepare, checks]
+    if: ${{ needs.prepare.outputs.android == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      VERSION: ${{ needs.prepare.outputs.version }}
+      BUILD: ${{ needs.prepare.outputs.build }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - uses: actions/cache@v5
+        with:
+          path: |
+            ~/godot
+            ~/.local/share/godot/export_templates
+          key: godot-4.7.2-linux-templates
+      - name: Install Godot and export templates
+        run: scripts/ci/install_godot.sh --templates
+      - name: Point Godot at the Android SDK and JDK
+        run: |
+          mkdir -p ~/.config/godot
+          cat > ~/.config/godot/editor_settings-4.7.tres <<EOT
+          [gd_resource type="EditorSettings" format=3]
+
+          [resource]
+          export/android/android_sdk_path = "${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
+          export/android/java_sdk_path = "$JAVA_HOME"
+          EOT
+      - name: Upload key from EAS (same key as 1.0)
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: node scripts/ci/eas_credentials.mjs android
+      - name: Export the .aab
+        run: |
+          export GODOT_ANDROID_KEYSTORE_RELEASE_PATH="$ANDROID_KEYSTORE_PATH"
+          export GODOT_ANDROID_KEYSTORE_RELEASE_USER="$ANDROID_KEY_ALIAS"
+          export GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD="$ANDROID_KEYSTORE_PASSWORD"
+          scripts/ci/set_version.sh "$VERSION" "$BUILD"
+          scripts/ci/install_android_template.sh
+          timeout 10m "$GODOT_BIN" --headless --import --quit-after 2 >/dev/null 2>&1 || true
+          mkdir -p build/android
+          timeout 30m "$GODOT_BIN" --headless --export-release "Android" build/android/Rotor.aab
+          ls -la build/android
+          test -s build/android/Rotor.aab
+          unzip -p build/android/Rotor.aab base/manifest/AndroidManifest.xml | grep -a -o "android.permission.[A-Z_]*" | sort -u || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rotor-${{ env.VERSION }}-${{ env.BUILD }}-aab
+          path: build/android/Rotor.aab
+          retention-days: 14
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+          bundler-cache: true
+      - name: Upload to Google Play
+        env:
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          PLAY_TRACK: ${{ needs.prepare.outputs.track }}
+          PLAY_RELEASE_STATUS: ${{ needs.prepare.outputs.status }}
+        run: |
+          bundle exec fastlane android upload
+          scripts/notify.sh "Rotor Android $VERSION ($BUILD) is on Play $PLAY_TRACK testing" "Update Rotor from the Play Store on your test phone (internal testers get it within minutes)." default white_check_mark "https://play.google.com/console"
+      - name: Report failure
+        if: ${{ failure() }}
+        run: scripts/notify.sh "Rotor Android 2.0 build FAILED" "Godot export or Play upload failed. Tap for the log." urgent x "$RUN_URL"
+
+  ios:
+    needs: [prepare, checks]
+    if: ${{ needs.prepare.outputs.ios == 'true' }}
+    runs-on: macos-15
+    timeout-minutes: 90
+    env:
+      APP_VERSION: ${{ needs.prepare.outputs.version }}
+      BUILD_NUMBER: ${{ needs.prepare.outputs.build }}
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+      APPLE_TEAM_ID: '3EJ7FPDYM4'
+    steps:
+      - uses: actions/checkout@v6
+      - name: Select Xcode 26
+        run: |
+          app="$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)"
+          [[ -n "$app" ]] && sudo xcode-select -s "$app/Contents/Developer"
+          xcodebuild -version
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - uses: actions/cache@v5
+        with:
+          path: |
+            ~/godot
+            ~/Library/Application Support/Godot/export_templates
+          key: godot-4.7.2-macos-templates
+      - name: Install Godot and export templates
+        run: scripts/ci/install_godot.sh --templates
+      - name: Certificate and profile from EAS (same as 1.0)
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: node scripts/ci/eas_credentials.mjs ios
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+          bundler-cache: true
+      - name: Build and upload to TestFlight
+        run: |
+          timeout 10m "$GODOT_BIN" --headless --import --quit-after 2 >/dev/null 2>&1 || true
+          bundle exec fastlane ios build_upload
+          scripts/notify.sh "Rotor iOS $APP_VERSION ($BUILD_NUMBER) uploaded to TestFlight" "Apple is processing it (10-30 min), then it appears in TestFlight." default iphone "https://appstoreconnect.apple.com/apps"
+      - name: Report failure
+        if: ${{ failure() }}
+        run: scripts/notify.sh "Rotor iOS 2.0 build FAILED" "Signing, Godot export, archive or upload failed. Tap for the log." urgent x "$RUN_URL"

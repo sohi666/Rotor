@@ -1,0 +1,38 @@
+Rotor 2.0 "World Vaults": Godot 4.7 (GDScript, Mobile renderer; Android uses Compatibility).
+Branch `godot` of sohi666/Rotor. Branch `main` keeps the React Native 1.0 (and its over-the-air
+updates) until 2.0 replaces it in the same store records (com.behtoyi.rotor).
+Plan and phases: docs in the claude.ai project, rotor/GODOT_2.0_PROPOSAL.md.
+
+## Commands
+
+```bash
+npx tsx tools/gen_levels.ts                          # data/levels.json from the 1.0 TS engine (tools/engine)
+godot --headless --script tests/test_rules.gd        # replays every stored solution through rules.gd
+xvfb-run godot --path . --resolution 540x1170 -- --fresh --scene=play --level=11 --shot=out.png --shot-at=2.5
+xvfb-run godot --path . --resolution 540x1170 -- --fresh --scene=finale --unlock=31 --autoplay=0.35 --shot=f.png --shot-at=19
+xvfb-run godot --path . --resolution 540x1170 -- --fresh --vault-open --scene=hall --shot=h.png
+xvfb-run godot --path . --resolution 1024x1024 --script tools/render_icon.gd   # assets/icon.png
+git push -f origin HEAD:godot-release                # build: TestFlight + Play track from release.json
+```
+Scenes: home, play, map, safe, finale, hall, settings. Hooks: --level, --unlock, --autoplay=S,
+--misses=N, --lang=fr, --fresh (ignore the save), --vault-open. Renders in a sandbox run at ~2 fps
+(llvmpipe), so --shot-at is wall-clock time, not game frames.
+
+## Layout
+- `src/engine/rules.gd` mirrors tools/engine/board.ts exactly (1.0's rules). `levels.gd` loads the JSON.
+- `src/game/vault.gd` the Montréal room (CC0 Poly Haven textures in assets/textures, HDRIs in
+  assets/hdri; fetched on GitHub by .github/workflows/assets.yml from tools/assets/request.json).
+  Door on a hinge, a wall with a real round opening, the interior and treasure plinth behind it.
+- `dial.gd` the 3D lock (lathe rings, gem cuts per colour, bolts, keyed gems, padlocks).
+- `play.gd` input, turns, budget, undo, hint (rewinds to the stored solution's path).
+- `safe.gd` Safecracker (1.0 rules). `treasures.gd` the Mount Royal Egg. `hall.gd` Treasure Hall.
+- `fx.gd` particles (Cargo Swing's Burst). Effects in the vault use real meshes (gem shards, gold
+  coins): textured billboards drew plain squares there on the Compatibility renderer.
+- `src/ui/ui.gd` every 2D screen. `strings.gd` English then French. `save_data.gd` user://rotor2.json.
+
+## Rules that must not regress
+- Every stored level wins in exactly par turns under rules.gd (CI).
+- Colour is never the only cue: each gem colour has its own cut.
+- No lives, no timers, no shop, no ads in 2.0. Rewards are shown before they're given.
+- iPad stays supported (1.0 supported it; App Store updates can't drop a device family).
+- Signing: EAS credentials from 1.0 (scripts/ci/eas_credentials.mjs), never new keys.
