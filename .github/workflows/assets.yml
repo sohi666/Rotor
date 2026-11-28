@@ -1,0 +1,28 @@
+name: Fetch CC0 art
+
+# Poly Haven is unreachable from the dev sandbox, so art is fetched here and committed.
+# Edit tools/assets/request.json on branch godot and push: this run commits the result.
+on:
+  push:
+    branches: [godot]
+    paths: [tools/assets/request.json]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - run: python3 tools/assets/fetch.py
+      - name: Commit
+        run: |
+          git config user.name "rotor-assets[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A assets tools/assets/catalog
+          git diff --cached --quiet && { echo "nothing new"; exit 0; }
+          git commit -m "Fetch CC0 art (tools/assets/request.json)"
+          git push origin HEAD:godot
