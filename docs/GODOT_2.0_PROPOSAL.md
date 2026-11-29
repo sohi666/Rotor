@@ -25,7 +25,24 @@
   - Inner-ring pins slid under the hub. The hub is now a low knurled collar with a green enamel face showing the turns left, and it never rises above the rings.
   - Buttons and Settings were dark and unclear. There is a new Art Deco kit: brass medallions with icons and captions (Home, Undo, Restart, Hint) and count badges, ivory cards in brass frames, green enamel buttons, real switches and a language selector. All text had been rendering at the thinnest font weight because of a bug, which is now fixed.
   - Montréal had no entrance picture. Two Runway pictures were added: the bank's bronze doors in the snow (on the home card, and as a first-visit intro with "Enter the vault") and the banking hall with the vault door (behind the level map and on the Grand Vault card).
-- **Next:** Sohrab retests the new build. If it's clearly a step up from 1.0, Phase B begins.
+- **Phase A approved (Nov 29):** "good so far, go with next phase". Since then:
+  - **Builds 2003–2008:** colour-only metal marbles (Settings > Colour symbols for colour-blind players), hints that work from any position, Montréal grown to 100 levels, ElevenLabs jazz, level-map scrolling, the Safecracker dial no longer left behind, and the padlock moved off the marble slots.
+  - **Bonus rounds:** offered every 5 levels in rotation:
+    - Safecracker
+    - Ring Rush (Sohrab's idea: spin and stop the rings)
+    - Golden Rush
+    - Tumbler Pick
+
+    Each can be replayed from the map for 30% of the coins.
+- **Phase B, wing 2, Cairo (build 2009):**
+  - **Opens:** after Montréal level 50.
+  - **Levels:** 100, plus a three-lock Grand Vault.
+  - **Room and look:** a sandstone tomb room with cave lighting, gold rings and a lapis hub.
+  - **Art and music:** Runway entrance and chamber pictures, and an ElevenLabs desert track.
+  - **Treasure:** the Scarab of Thebes.
+  - **Mechanic, "sand":** after a clear, marbles roll down their own ring toward the bottom, and new lines cascade.
+    - This replaces the proposal's "pins fall one ring inward". That version would make boards unwinnable, because every ring must empty together.
+- **Next:** Sohrab tests Cairo. After that: Kyoto (paired rings), 1.0 progress carry-over, and the Daily Lock.
 
 ---
 
@@ -44,7 +61,7 @@ The player is a travelling locksmith who opens the world's legendary vaults. Eac
 | Wing | Vault | Materials | New mechanic (all solver-checked) |
 |---|---|---|---|
 | 1. Montréal | Art Deco bank vault | brushed brass, steel, walnut | core rules and bolts (from 1.0) |
-| 2. Cairo | Tomb gate | sandstone, gold leaf, lapis | **Sand pins**: when a spoke clears, the pins above it fall one ring inward |
+| 2. Cairo | Tomb gate | sandstone, gold leaf, lapis | **Sand**: after a clear, marbles roll down their ring toward the bottom; new lines cascade (built Nov 29) |
 | 3. Kyoto | Puzzle-box cabinet | black lacquer, jade, cedar | **Paired rings**: two rings that only turn together (plus the 1.0 gears) |
 | 4. Prague | Astronomical clock | bronze, blue enamel, star map | **Clock pins**: move one notch after every turn, a predictable moving obstacle |
 | 5. Venice | Doge's treasury | marble, Murano glass | **Mirror pins**: copy the colour of the opposite spoke |
