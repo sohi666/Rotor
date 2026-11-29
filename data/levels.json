@@ -4794,6 +4794,4390 @@
      ]
     }
    ]
+  },
+  {
+   "id": "cairo",
+   "levels": [
+    {
+     "id": "cairo-001",
+     "n": 1,
+     "spokes": 6,
+     "rings": [
+      "..a.b.",
+      "..b.a."
+     ],
+     "sand": true,
+     "par": 2,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       3
+      ]
+     ],
+     "difficulty": 2,
+     "budget": 0,
+     "twists": [
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-002",
+     "n": 2,
+     "spokes": 6,
+     "rings": [
+      "..baa.",
+      "..a.ba"
+     ],
+     "sand": true,
+     "par": 2,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "difficulty": 2,
+     "budget": 0,
+     "twists": [
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-003",
+     "n": 3,
+     "spokes": 6,
+     "rings": [
+      "ba...c",
+      "..abc.",
+      ".c.ab."
+     ],
+     "sand": true,
+     "par": 3,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       1,
+       3
+      ]
+     ],
+     "difficulty": 4.3,
+     "budget": 0,
+     "twists": [
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-004",
+     "n": 4,
+     "spokes": 6,
+     "rings": [
+      ".ca.b.",
+      "b.ca..",
+      "..c.ba"
+     ],
+     "sand": true,
+     "par": 3,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "difficulty": 4.3,
+     "budget": 0,
+     "twists": [
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-005",
+     "n": 5,
+     "spokes": 6,
+     "rings": [
+      ".c.ab.",
+      "ba..c.",
+      ".a.c.b"
+     ],
+     "sand": true,
+     "par": 3,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       1,
+       3
+      ]
+     ],
+     "difficulty": 4.43,
+     "budget": 0,
+     "twists": [
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-006",
+     "n": 6,
+     "spokes": 6,
+     "rings": [
+      "...acb",
+      "b.ac..",
+      ".c.ba."
+     ],
+     "sand": true,
+     "par": 3,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "difficulty": 5.63,
+     "budget": 0,
+     "twists": [
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-007",
+     "n": 7,
+     "spokes": 6,
+     "rings": [
+      "...bac",
+      "c.ba..",
+      ".b.c.a"
+     ],
+     "sand": true,
+     "par": 3,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       0,
+       5
+      ]
+     ],
+     "difficulty": 5.5,
+     "budget": 0,
+     "twists": [
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-008",
+     "n": 8,
+     "spokes": 6,
+     "rings": [
+      "bc...a",
+      ".ac.b.",
+      "a.b..c"
+     ],
+     "sand": true,
+     "par": 3,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "difficulty": 5.37,
+     "budget": 0,
+     "twists": [
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-009",
+     "n": 9,
+     "spokes": 6,
+     "rings": [
+      "...abc",
+      "b..c.a",
+      ".cb.a."
+     ],
+     "sand": true,
+     "par": 3,
+     "solution": [
+      [
+       0,
+       2
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       2,
+       3
+      ]
+     ],
+     "difficulty": 5.63,
+     "budget": 0,
+     "twists": [
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-010",
+     "n": 10,
+     "spokes": 6,
+     "rings": [
+      "c.a.b.",
+      ".bca..",
+      ".cb..a"
+     ],
+     "sand": true,
+     "par": 3,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       2,
+       3
+      ]
+     ],
+     "difficulty": 4.97,
+     "budget": 0,
+     "master": true,
+     "twists": [
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-011",
+     "n": 11,
+     "spokes": 8,
+     "rings": [
+      "#b.a.c..",
+      "ca....b.",
+      "....a.cb"
+     ],
+     "sand": true,
+     "par": 3,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       0,
+       7
+      ]
+     ],
+     "difficulty": 4.64,
+     "budget": 6,
+     "twists": [
+      "bolt",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-012",
+     "n": 12,
+     "spokes": 8,
+     "rings": [
+      ".ba...c.",
+      "c.#...ba",
+      "....ac.b"
+     ],
+     "sand": true,
+     "par": 3,
+     "solution": [
+      [
+       0,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "difficulty": 4.74,
+     "budget": 6,
+     "twists": [
+      "bolt",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-013",
+     "n": 13,
+     "spokes": 8,
+     "rings": [
+      "ac..#..b",
+      "....c.ba",
+      "..cb...a"
+     ],
+     "sand": true,
+     "par": 3,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "difficulty": 4.83,
+     "budget": 6,
+     "twists": [
+      "bolt",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-014",
+     "n": 14,
+     "spokes": 8,
+     "rings": [
+      "c.a.b...",
+      "c...ab..",
+      ".c.b.#.a"
+     ],
+     "sand": true,
+     "par": 4,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       2
+      ]
+     ],
+     "difficulty": 4.5,
+     "budget": 7,
+     "twists": [
+      "bolt",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-015",
+     "n": 15,
+     "spokes": 8,
+     "rings": [
+      ".b.c.a..",
+      ".ab.#.c.",
+      "..cb...a"
+     ],
+     "sand": true,
+     "par": 4,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       2,
+       1
+      ]
+     ],
+     "difficulty": 4.6,
+     "budget": 7,
+     "twists": [
+      "bolt",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-016",
+     "n": 16,
+     "spokes": 8,
+     "rings": [
+      ".c....ab",
+      "c#....ab",
+      ".ba..c.."
+     ],
+     "sand": true,
+     "par": 3,
+     "solution": [
+      [
+       0,
+       4
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "difficulty": 4.26,
+     "budget": 6,
+     "twists": [
+      "bolt",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-017",
+     "n": 17,
+     "spokes": 8,
+     "rings": [
+      "..bca...",
+      ".c#ba...",
+      ".c...ba."
+     ],
+     "sand": true,
+     "par": 3,
+     "solution": [
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "difficulty": 4.64,
+     "budget": 6,
+     "twists": [
+      "bolt",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-018",
+     "n": 18,
+     "spokes": 8,
+     "rings": [
+      "...#b.ac",
+      ".a...b.c",
+      "...ca..b"
+     ],
+     "sand": true,
+     "par": 3,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       0,
+       7
+      ]
+     ],
+     "difficulty": 4.55,
+     "budget": 6,
+     "twists": [
+      "bolt",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-019",
+     "n": 19,
+     "spokes": 8,
+     "rings": [
+      ".c..a.b.",
+      "..#ab..c",
+      "..cb..a."
+     ],
+     "sand": true,
+     "par": 3,
+     "solution": [
+      [
+       0,
+       5
+      ],
+      [
+       1,
+       7
+      ],
+      [
+       2,
+       1
+      ]
+     ],
+     "difficulty": 5.54,
+     "budget": 6,
+     "twists": [
+      "bolt",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-020",
+     "n": 20,
+     "spokes": 8,
+     "rings": [
+      ".b.a.#.c",
+      "b....ca.",
+      "bc..a..."
+     ],
+     "sand": true,
+     "par": 4,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "difficulty": 4.5,
+     "budget": 6,
+     "master": true,
+     "twists": [
+      "bolt",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-021",
+     "n": 21,
+     "spokes": 8,
+     "rings": [
+      "..a.#abc",
+      "b....caa",
+      "b..a.ac."
+     ],
+     "sand": true,
+     "par": 4,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       2,
+       5
+      ]
+     ],
+     "difficulty": 4.69,
+     "budget": 7,
+     "twists": [
+      "bolt",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-022",
+     "n": 22,
+     "spokes": 8,
+     "rings": [
+      "a..cab..",
+      "...c.aba",
+      "#a.acb.."
+     ],
+     "sand": true,
+     "par": 3,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "difficulty": 4.55,
+     "budget": 6,
+     "twists": [
+      "bolt",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-023",
+     "n": 23,
+     "spokes": 8,
+     "rings": [
+      ".bc.#a.a",
+      "..ac..ab",
+      "a..ac.b."
+     ],
+     "sand": true,
+     "par": 4,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       7
+      ]
+     ],
+     "difficulty": 4.79,
+     "budget": 7,
+     "twists": [
+      "bolt",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-024",
+     "n": 24,
+     "spokes": 8,
+     "rings": [
+      "b..aa.#c",
+      ".b..ac.a",
+      "ca..ba.."
+     ],
+     "sand": true,
+     "par": 3,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "difficulty": 4.74,
+     "budget": 6,
+     "twists": [
+      "bolt",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-025",
+     "n": 25,
+     "spokes": 8,
+     "rings": [
+      "a.a.cb..",
+      ".b..ac.a",
+      "..aab.#c"
+     ],
+     "sand": true,
+     "par": 4,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       0,
+       7
+      ]
+     ],
+     "difficulty": 4.6,
+     "budget": 7,
+     "twists": [
+      "bolt",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-026",
+     "n": 26,
+     "spokes": 8,
+     "rings": [
+      ".b.aa..c",
+      "..ab..ac",
+      "#ac..b.a"
+     ],
+     "sand": true,
+     "par": 4,
+     "solution": [
+      [
+       0,
+       2
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       0,
+       6
+      ],
+      [
+       2,
+       5
+      ]
+     ],
+     "difficulty": 4.69,
+     "budget": 7,
+     "twists": [
+      "bolt",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-027",
+     "n": 27,
+     "spokes": 8,
+     "rings": [
+      "b..ac..a",
+      ".ba.#c.a",
+      "..a.a.cb"
+     ],
+     "sand": true,
+     "par": 4,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       0,
+       7
+      ]
+     ],
+     "difficulty": 4.98,
+     "budget": 7,
+     "twists": [
+      "bolt",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-028",
+     "n": 28,
+     "spokes": 8,
+     "rings": [
+      "...aacb.",
+      ".a.b.a.c",
+      ".baa.#c."
+     ],
+     "sand": true,
+     "par": 4,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       7
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       2,
+       4
+      ]
+     ],
+     "difficulty": 4.79,
+     "budget": 7,
+     "twists": [
+      "bolt",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-029",
+     "n": 29,
+     "spokes": 8,
+     "rings": [
+      "ca..a#b.",
+      "..cab..a",
+      "ac.b.a.."
+     ],
+     "sand": true,
+     "par": 4,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       1,
+       5
+      ]
+     ],
+     "difficulty": 5.3,
+     "budget": 7,
+     "twists": [
+      "bolt",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-030",
+     "n": 30,
+     "spokes": 8,
+     "rings": [
+      "ba....ac",
+      "a.c..b#a",
+      "..aba.c."
+     ],
+     "sand": true,
+     "par": 4,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "difficulty": 5.4,
+     "budget": 6,
+     "master": true,
+     "twists": [
+      "bolt",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-031",
+     "n": 31,
+     "spokes": 8,
+     "rings": [
+      "ca....ab",
+      "abac....",
+      ".aca..b.",
+      ".c.aab#."
+     ],
+     "sand": true,
+     "par": 5,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       7
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "difficulty": 6.64,
+     "budget": 8,
+     "twists": [
+      "bolt",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-032",
+     "n": 32,
+     "spokes": 8,
+     "rings": [
+      "abac....",
+      "ba..ac..",
+      ".cb.a#.a",
+      ".a.abc.."
+     ],
+     "sand": true,
+     "par": 5,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       7
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       0,
+       6
+      ],
+      [
+       3,
+       5
+      ]
+     ],
+     "difficulty": 8.31,
+     "budget": 8,
+     "twists": [
+      "bolt",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-033",
+     "n": 33,
+     "spokes": 8,
+     "rings": [
+      "aa...b.c",
+      "acb..a..",
+      ".#aab.c.",
+      "...c.aab"
+     ],
+     "sand": true,
+     "par": 5,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       1,
+       2
+      ]
+     ],
+     "difficulty": 7.59,
+     "budget": 8,
+     "twists": [
+      "bolt",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-034",
+     "n": 34,
+     "spokes": 8,
+     "rings": [
+      "a.a.bc..",
+      ".a...acb",
+      "ab.ca#..",
+      "ba.a.c.."
+     ],
+     "sand": true,
+     "par": 5,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       0,
+       7
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "difficulty": 7.09,
+     "budget": 8,
+     "twists": [
+      "bolt",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-035",
+     "n": 35,
+     "spokes": 8,
+     "rings": [
+      ".aa..b.c",
+      "ab..ac..",
+      ".a.b.ca.",
+      "b.a#c..a"
+     ],
+     "sand": true,
+     "par": 5,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "difficulty": 7.51,
+     "budget": 8,
+     "twists": [
+      "bolt",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-036",
+     "n": 36,
+     "spokes": 8,
+     "rings": [
+      "c..b.#aa",
+      "..aa.b.c",
+      "c...ab.a",
+      ".ac.a.b."
+     ],
+     "sand": true,
+     "par": 5,
+     "solution": [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       5
+      ]
+     ],
+     "difficulty": 7.51,
+     "budget": 8,
+     "twists": [
+      "bolt",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-037",
+     "n": 37,
+     "spokes": 8,
+     "rings": [
+      ".ab#ac..",
+      "..c..aab",
+      "cab....a",
+      ".aacb..."
+     ],
+     "sand": true,
+     "par": 5,
+     "solution": [
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       0,
+       7
+      ]
+     ],
+     "difficulty": 6.71,
+     "budget": 8,
+     "twists": [
+      "bolt",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-038",
+     "n": 38,
+     "spokes": 8,
+     "rings": [
+      ".baa.c..",
+      "..caba..",
+      "a....acb",
+      ".b.#aca."
+     ],
+     "sand": true,
+     "par": 5,
+     "solution": [
+      [
+       0,
+       6
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       7
+      ]
+     ],
+     "difficulty": 8.81,
+     "budget": 8,
+     "twists": [
+      "bolt",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-039",
+     "n": 39,
+     "spokes": 8,
+     "rings": [
+      ".c.ab.a.",
+      "acb...a.",
+      "caa..b..",
+      "..abc.#a"
+     ],
+     "sand": true,
+     "par": 5,
+     "solution": [
+      [
+       0,
+       2
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       0,
+       6
+      ],
+      [
+       1,
+       7
+      ]
+     ],
+     "difficulty": 8.39,
+     "budget": 8,
+     "twists": [
+      "bolt",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-040",
+     "n": 40,
+     "spokes": 8,
+     "rings": [
+      ".c.a#a.b",
+      "..a.ac.b",
+      "..b.a.ca",
+      ".caa.b.."
+     ],
+     "sand": true,
+     "par": 5,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       1,
+       7
+      ],
+      [
+       0,
+       5
+      ]
+     ],
+     "difficulty": 7.51,
+     "budget": 7,
+     "master": true,
+     "twists": [
+      "bolt",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-041",
+     "n": 41,
+     "spokes": 8,
+     "rings": [
+      "..b.ad#c",
+      ".dab..c.",
+      ".ac.db..",
+      "a....cbd"
+     ],
+     "sand": true,
+     "par": 6,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       3,
+       7
+      ],
+      [
+       0,
+       4
+      ]
+     ],
+     "difficulty": 9.31,
+     "budget": 9,
+     "twists": [
+      "bolt",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-042",
+     "n": 42,
+     "spokes": 8,
+     "rings": [
+      ".da.bc..",
+      "..bca.d.",
+      "d.c..ab.",
+      "acd.b.#."
+     ],
+     "sand": true,
+     "par": 6,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "difficulty": 9.24,
+     "budget": 9,
+     "twists": [
+      "bolt",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-043",
+     "n": 43,
+     "spokes": 8,
+     "rings": [
+      ".ac.d.b.",
+      "d.a.b..c",
+      "bd.c...a",
+      ".b.d#ac."
+     ],
+     "sand": true,
+     "par": 6,
+     "solution": [
+      [
+       0,
+       4
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       0,
+       6
+      ],
+      [
+       1,
+       7
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "difficulty": 10.03,
+     "budget": 9,
+     "twists": [
+      "bolt",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-044",
+     "n": 44,
+     "spokes": 8,
+     "rings": [
+      "..a.bd.c",
+      "b.cd..a.",
+      "ba.d.c..",
+      "c.b.d#a."
+     ],
+     "sand": true,
+     "par": 6,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       6
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       3,
+       3
+      ]
+     ],
+     "difficulty": 7.64,
+     "budget": 9,
+     "twists": [
+      "bolt",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-045",
+     "n": 45,
+     "spokes": 8,
+     "rings": [
+      "c..#a.bd",
+      ".dab..c.",
+      "d....cba",
+      "..b..dac"
+     ],
+     "sand": true,
+     "par": 6,
+     "solution": [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       1,
+       7
+      ]
+     ],
+     "difficulty": 9.53,
+     "budget": 9,
+     "twists": [
+      "bolt",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-046",
+     "n": 46,
+     "spokes": 8,
+     "rings": [
+      "d..c.ba.",
+      ".cd..a.b",
+      "..c#.adb",
+      "adc..b.#"
+     ],
+     "sand": true,
+     "par": 6,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       7
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       7
+      ]
+     ],
+     "difficulty": 9.31,
+     "budget": 9,
+     "twists": [
+      "bolt",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-047",
+     "n": 47,
+     "spokes": 8,
+     "rings": [
+      "bc#d...a",
+      ".dca..b.",
+      "acb....d",
+      "#ba.c.d."
+     ],
+     "sand": true,
+     "par": 6,
+     "solution": [
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       5
+      ]
+     ],
+     "difficulty": 9.53,
+     "budget": 9,
+     "twists": [
+      "bolt",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-048",
+     "n": 48,
+     "spokes": 8,
+     "rings": [
+      ".acd.#.b",
+      ".c.abd..",
+      "cd.#a..b",
+      "d..b.c.a"
+     ],
+     "sand": true,
+     "par": 6,
+     "solution": [
+      [
+       0,
+       2
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "difficulty": 9.39,
+     "budget": 9,
+     "twists": [
+      "bolt",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-049",
+     "n": 49,
+     "spokes": 8,
+     "rings": [
+      ".adb..c.",
+      "#.acd..b",
+      ".cba..d#",
+      "b...dc.a"
+     ],
+     "sand": true,
+     "par": 6,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       0,
+       7
+      ]
+     ],
+     "difficulty": 9.24,
+     "budget": 9,
+     "twists": [
+      "bolt",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-050",
+     "n": 50,
+     "spokes": 8,
+     "rings": [
+      "..dbac#.",
+      "a...c.bd",
+      "#abd..c.",
+      ".da..c.b"
+     ],
+     "sand": true,
+     "par": 6,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       3,
+       1
+      ]
+     ],
+     "difficulty": 7.5,
+     "budget": 8,
+     "master": true,
+     "twists": [
+      "bolt",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-051",
+     "n": 51,
+     "spokes": 8,
+     "rings": [
+      "..dc.ba.",
+      "..bad.c#",
+      "d...cab.",
+      "..c.b#da"
+     ],
+     "sand": true,
+     "par": 6,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "difficulty": 9.67,
+     "budget": 9,
+     "twists": [
+      "bolt",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-052",
+     "n": 52,
+     "spokes": 8,
+     "rings": [
+      "c.b#.ad.",
+      "ca#bd...",
+      "..cda..b",
+      ".c.ba..d"
+     ],
+     "sand": true,
+     "par": 6,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       7
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       2,
+       1
+      ]
+     ],
+     "difficulty": 9.03,
+     "budget": 9,
+     "twists": [
+      "bolt",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-053",
+     "n": 53,
+     "spokes": 8,
+     "rings": [
+      "d.ca.#.b",
+      ".ca..d.b",
+      "c..#bad.",
+      "a..d.cb."
+     ],
+     "sand": true,
+     "par": 6,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "difficulty": 9.1,
+     "budget": 9,
+     "twists": [
+      "bolt",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-054",
+     "n": 54,
+     "spokes": 8,
+     "rings": [
+      "...cad#b",
+      "c.dba...",
+      "b.d..ca.",
+      "..bcda.#"
+     ],
+     "sand": true,
+     "par": 6,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       3,
+       6
+      ],
+      [
+       0,
+       7
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       3,
+       1
+      ]
+     ],
+     "difficulty": 9.67,
+     "budget": 9,
+     "twists": [
+      "bolt",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-055",
+     "n": 55,
+     "spokes": 8,
+     "rings": [
+      ".b.c.#da",
+      "abd..c..",
+      "d#ca...b",
+      "b..d.a.c"
+     ],
+     "sand": true,
+     "par": 6,
+     "solution": [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       7
+      ],
+      [
+       3,
+       1
+      ]
+     ],
+     "difficulty": 11.27,
+     "budget": 9,
+     "twists": [
+      "bolt",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-056",
+     "n": 56,
+     "spokes": 8,
+     "rings": [
+      "...adb.c",
+      ".bd#ca..",
+      "a#cd...b",
+      "b.da..c."
+     ],
+     "sand": true,
+     "par": 6,
+     "solution": [
+      [
+       0,
+       4
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       3,
+       7
+      ]
+     ],
+     "difficulty": 10.03,
+     "budget": 9,
+     "twists": [
+      "bolt",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-057",
+     "n": 57,
+     "spokes": 8,
+     "rings": [
+      "a..bd.c.",
+      ".bdac...",
+      "ad#..b.c",
+      "dc.#b.a."
+     ],
+     "sand": true,
+     "par": 6,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       3,
+       5
+      ]
+     ],
+     "difficulty": 9.46,
+     "budget": 9,
+     "twists": [
+      "bolt",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-058",
+     "n": 58,
+     "spokes": 8,
+     "rings": [
+      "b..c..ad",
+      "d..c.ab.",
+      "c.#.a.bd",
+      ".cda#b.."
+     ],
+     "sand": true,
+     "par": 6,
+     "solution": [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       0,
+       7
+      ]
+     ],
+     "difficulty": 9.17,
+     "budget": 9,
+     "twists": [
+      "bolt",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-059",
+     "n": 59,
+     "spokes": 8,
+     "rings": [
+      "acd..#.b",
+      ".cd.b.a.",
+      "c...ad.b",
+      "d.#.cab."
+     ],
+     "sand": true,
+     "par": 6,
+     "solution": [
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       3,
+       1
+      ]
+     ],
+     "difficulty": 9.24,
+     "budget": 9,
+     "twists": [
+      "bolt",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-060",
+     "n": 60,
+     "spokes": 8,
+     "rings": [
+      "cad..b..",
+      "c..b#a.d",
+      "bacd#...",
+      ".bd...ca"
+     ],
+     "sand": true,
+     "par": 6,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       3,
+       7
+      ]
+     ],
+     "difficulty": 8.8,
+     "budget": 8,
+     "master": true,
+     "twists": [
+      "bolt",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-061",
+     "n": 61,
+     "spokes": 8,
+     "rings": [
+      "..b..aDc",
+      "cd#..a.b",
+      "..dcb.#a",
+      "...b.dca"
+     ],
+     "locks": [
+      1
+     ],
+     "sand": true,
+     "par": 7,
+     "solution": [
+      [
+       0,
+       3
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       3,
+       7
+      ]
+     ],
+     "difficulty": 14.32,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "lock",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-062",
+     "n": 62,
+     "spokes": 8,
+     "rings": [
+      "..c.bad#",
+      "db.a...c",
+      "..bdc.a.",
+      ".da.cb#."
+     ],
+     "sand": true,
+     "par": 6,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       0,
+       7
+      ]
+     ],
+     "difficulty": 9.3,
+     "budget": 9,
+     "twists": [
+      "bolt",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-063",
+     "n": 63,
+     "spokes": 8,
+     "rings": [
+      "....bacd",
+      "..cda#.b",
+      ".c.db.a.",
+      "bd.#ac.."
+     ],
+     "sand": true,
+     "par": 6,
+     "solution": [
+      [
+       0,
+       4
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       3,
+       5
+      ]
+     ],
+     "difficulty": 9.09,
+     "budget": 9,
+     "twists": [
+      "bolt",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-064",
+     "n": 64,
+     "spokes": 8,
+     "rings": [
+      "c...d.ab",
+      "c.b#a.d.",
+      ".ac#..bd",
+      ".C..ab.d"
+     ],
+     "locks": [
+      2
+     ],
+     "sand": true,
+     "par": 7,
+     "solution": [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       0,
+       7
+      ]
+     ],
+     "difficulty": 11.92,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "lock",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-065",
+     "n": 65,
+     "spokes": 8,
+     "rings": [
+      "d.acb.#.",
+      "..da#c.b",
+      "ca.d.b..",
+      "a.b.dc.."
+     ],
+     "sand": true,
+     "par": 6,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       3,
+       7
+      ]
+     ],
+     "difficulty": 8.14,
+     "budget": 9,
+     "twists": [
+      "bolt",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-066",
+     "n": 66,
+     "spokes": 8,
+     "rings": [
+      "...ac#db",
+      "d..a#c.b",
+      "dc..ba..",
+      ".ac..bd."
+     ],
+     "sand": true,
+     "par": 6,
+     "solution": [
+      [
+       0,
+       2
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       0,
+       6
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       1,
+       7
+      ],
+      [
+       2,
+       1
+      ]
+     ],
+     "difficulty": 8.73,
+     "budget": 9,
+     "twists": [
+      "bolt",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-067",
+     "n": 67,
+     "spokes": 8,
+     "rings": [
+      "cdb.a...",
+      "#Cba..d.",
+      ".c.da#.b",
+      "a...db.c"
+     ],
+     "locks": [
+      0
+     ],
+     "sand": true,
+     "par": 7,
+     "solution": [
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       2,
+       5
+      ]
+     ],
+     "difficulty": 14.13,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "lock",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-068",
+     "n": 68,
+     "spokes": 8,
+     "rings": [
+      "ab.c...d",
+      "..#a.cbd",
+      "dca..b..",
+      "b.ad.c.#"
+     ],
+     "sand": true,
+     "par": 6,
+     "solution": [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       7
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       7
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       3,
+       1
+      ]
+     ],
+     "difficulty": 9.3,
+     "budget": 9,
+     "twists": [
+      "bolt",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-069",
+     "n": 69,
+     "spokes": 8,
+     "rings": [
+      "..c#ab.d",
+      "..b#ca.d",
+      ".d..a.bc",
+      "...db.ac"
+     ],
+     "sand": true,
+     "par": 6,
+     "solution": [
+      [
+       0,
+       5
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       0,
+       6
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       2,
+       7
+      ]
+     ],
+     "difficulty": 9.16,
+     "budget": 9,
+     "twists": [
+      "bolt",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-070",
+     "n": 70,
+     "spokes": 8,
+     "rings": [
+      ".b#dc..a",
+      "c.a.#bd.",
+      ".d.a.Cb.",
+      "b..da.c."
+     ],
+     "locks": [
+      1
+     ],
+     "sand": true,
+     "par": 8,
+     "solution": [
+      [
+       0,
+       3
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       3,
+       6
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       1,
+       7
+      ]
+     ],
+     "difficulty": 15.23,
+     "budget": 10,
+     "master": true,
+     "twists": [
+      "bolt",
+      "lock",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-071",
+     "n": 71,
+     "spokes": 8,
+     "rings": [
+      "a.c..b.d",
+      ".b.a#.dc",
+      "cd..b..a",
+      ".c.a.bd#"
+     ],
+     "sand": true,
+     "par": 6,
+     "solution": [
+      [
+       0,
+       3
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       3,
+       6
+      ]
+     ],
+     "difficulty": 8.07,
+     "budget": 9,
+     "twists": [
+      "bolt",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-072",
+     "n": 72,
+     "spokes": 8,
+     "rings": [
+      "ba..c.d#",
+      "#a.b.d.c",
+      "cb..a..d",
+      ".cd.a..b"
+     ],
+     "sand": true,
+     "par": 6,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       4
+      ]
+     ],
+     "difficulty": 8.14,
+     "budget": 9,
+     "twists": [
+      "bolt",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-073",
+     "n": 73,
+     "spokes": 8,
+     "rings": [
+      "d..ac.b.",
+      "c#b.a..d",
+      "c..B.ad.",
+      "da#cb..."
+     ],
+     "locks": [
+      3
+     ],
+     "sand": true,
+     "par": 7,
+     "solution": [
+      [
+       0,
+       6
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       5
+      ]
+     ],
+     "difficulty": 14.13,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "lock",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-074",
+     "n": 74,
+     "spokes": 8,
+     "rings": [
+      "a.d.b.c#",
+      ".cabd...",
+      ".#cdb.a.",
+      "..ba.cd."
+     ],
+     "sand": true,
+     "par": 6,
+     "solution": [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       7
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       0,
+       7
+      ]
+     ],
+     "difficulty": 8.51,
+     "budget": 9,
+     "twists": [
+      "bolt",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-075",
+     "n": 75,
+     "spokes": 8,
+     "rings": [
+      "...bad.c",
+      "b.c#d..a",
+      "...ad#bc",
+      "dc..ab.."
+     ],
+     "sand": true,
+     "par": 6,
+     "solution": [
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       1,
+       7
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       3,
+       7
+      ]
+     ],
+     "difficulty": 7.86,
+     "budget": 9,
+     "twists": [
+      "bolt",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-076",
+     "n": 76,
+     "spokes": 8,
+     "rings": [
+      "cbdA....",
+      ".c.db.#a",
+      "..cb.a.d",
+      ".cb#d..a"
+     ],
+     "locks": [
+      2
+     ],
+     "sand": true,
+     "par": 7,
+     "solution": [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       1,
+       7
+      ]
+     ],
+     "difficulty": 13.14,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "lock",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-077",
+     "n": 77,
+     "spokes": 8,
+     "rings": [
+      ".d..b#ca",
+      "c..bd.a.",
+      "dc.a#.b.",
+      ".b.cd.a."
+     ],
+     "sand": true,
+     "par": 6,
+     "solution": [
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       3,
+       6
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       1
+      ]
+     ],
+     "difficulty": 9.23,
+     "budget": 9,
+     "twists": [
+      "bolt",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-078",
+     "n": 78,
+     "spokes": 8,
+     "rings": [
+      "a.bd..c.",
+      "d#.b..ac",
+      "c.b...da",
+      "d..ba#c."
+     ],
+     "sand": true,
+     "par": 6,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       0,
+       7
+      ],
+      [
+       3,
+       6
+      ]
+     ],
+     "difficulty": 7.93,
+     "budget": 9,
+     "twists": [
+      "bolt",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-079",
+     "n": 79,
+     "spokes": 8,
+     "rings": [
+      ".cdb...a",
+      ".b.#d.cA",
+      "ad.c#..b",
+      "d....bca"
+     ],
+     "locks": [
+      2
+     ],
+     "sand": true,
+     "par": 7,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       2,
+       2
+      ]
+     ],
+     "difficulty": 14.51,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "lock",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-080",
+     "n": 80,
+     "spokes": 8,
+     "rings": [
+      ".#cd.ba.",
+      "..b.d.ca",
+      ".c...dab",
+      ".a.d#.cb"
+     ],
+     "sand": true,
+     "par": 6,
+     "solution": [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       3
+      ]
+     ],
+     "difficulty": 8.43,
+     "budget": 8,
+     "master": true,
+     "twists": [
+      "bolt",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-081",
+     "n": 81,
+     "spokes": 8,
+     "rings": [
+      "a...d#bc",
+      ".ba#c.d.",
+      "..ba.cd.",
+      ".ac.b.d."
+     ],
+     "sand": true,
+     "par": 6,
+     "solution": [
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       0,
+       7
+      ],
+      [
+       1,
+       2
+      ]
+     ],
+     "difficulty": 8.07,
+     "budget": 9,
+     "twists": [
+      "bolt",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-082",
+     "n": 82,
+     "spokes": 8,
+     "rings": [
+      "bdca....",
+      "..c.b#da",
+      "b.c.A.d.",
+      ".bdc#*.."
+     ],
+     "locks": [
+      3
+     ],
+     "sand": true,
+     "par": 7,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       1,
+       7
+      ],
+      [
+       3,
+       1
+      ]
+     ],
+     "difficulty": 14.32,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "wild",
+      "lock",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-083",
+     "n": 83,
+     "spokes": 8,
+     "rings": [
+      "b#c.a.d.",
+      "#c..db.a",
+      "ca.b...d",
+      ".b.cad.."
+     ],
+     "sand": true,
+     "par": 6,
+     "solution": [
+      [
+       0,
+       6
+      ],
+      [
+       1,
+       7
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       0,
+       7
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       3,
+       7
+      ]
+     ],
+     "difficulty": 8.29,
+     "budget": 9,
+     "twists": [
+      "bolt",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-084",
+     "n": 84,
+     "spokes": 8,
+     "rings": [
+      ".d#ca.b.",
+      "adb..c..",
+      "bcd..a..",
+      ".bca.d.#"
+     ],
+     "sand": true,
+     "par": 6,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       0,
+       5
+      ]
+     ],
+     "difficulty": 8.73,
+     "budget": 9,
+     "twists": [
+      "bolt",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-085",
+     "n": 85,
+     "spokes": 8,
+     "rings": [
+      "c#b..da.",
+      ".b..a#dc",
+      "..dac..b",
+      "ba....cD"
+     ],
+     "locks": [
+      2
+     ],
+     "sand": true,
+     "par": 7,
+     "solution": [
+      [
+       0,
+       5
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       0,
+       6
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       4
+      ]
+     ],
+     "difficulty": 11.12,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "lock",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-086",
+     "n": 86,
+     "spokes": 8,
+     "rings": [
+      "bd.a.c#.",
+      ".a.d.*c.",
+      "acd....b",
+      ".bc.d#.a"
+     ],
+     "sand": true,
+     "par": 6,
+     "solution": [
+      [
+       0,
+       2
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       7
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       2
+      ]
+     ],
+     "difficulty": 13.37,
+     "budget": 9,
+     "twists": [
+      "bolt",
+      "wild",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-087",
+     "n": 87,
+     "spokes": 8,
+     "rings": [
+      "#.dcba..",
+      "..ab.dc.",
+      ".b#c.ad.",
+      "d.a.c.b."
+     ],
+     "sand": true,
+     "par": 6,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "difficulty": 9.23,
+     "budget": 9,
+     "twists": [
+      "bolt",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-088",
+     "n": 88,
+     "spokes": 8,
+     "rings": [
+      "b...a.dc",
+      "..bCa.#d",
+      "..cad..b",
+      "d..ac#b."
+     ],
+     "locks": [
+      3
+     ],
+     "sand": true,
+     "par": 7,
+     "solution": [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       3,
+       5
+      ]
+     ],
+     "difficulty": 13.05,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "lock",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-089",
+     "n": 89,
+     "spokes": 8,
+     "rings": [
+      ".a.c..bd",
+      "db..c.a.",
+      "cd#.ba..",
+      "..dbc.#a"
+     ],
+     "sand": true,
+     "par": 6,
+     "solution": [
+      [
+       0,
+       5
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       0,
+       4
+      ]
+     ],
+     "difficulty": 9.37,
+     "budget": 9,
+     "twists": [
+      "bolt",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-090",
+     "n": 90,
+     "spokes": 8,
+     "rings": [
+      ".b*c.a..",
+      "#abc.d..",
+      "bad..c..",
+      "cb#ad..."
+     ],
+     "sand": true,
+     "par": 6,
+     "solution": [
+      [
+       0,
+       4
+      ],
+      [
+       3,
+       6
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "difficulty": 13.01,
+     "budget": 8,
+     "master": true,
+     "twists": [
+      "bolt",
+      "wild",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-091",
+     "n": 91,
+     "spokes": 8,
+     "rings": [
+      "...Ac.bd",
+      "a.#d.b.c",
+      "bc..da..",
+      ".a..dcb#"
+     ],
+     "locks": [
+      2
+     ],
+     "sand": true,
+     "par": 7,
+     "solution": [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       1,
+       2
+      ]
+     ],
+     "difficulty": 13.33,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "lock",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-092",
+     "n": 92,
+     "spokes": 8,
+     "rings": [
+      "#.bc.da.",
+      ".adb.c.#",
+      "ac.d.b..",
+      "a....cdb"
+     ],
+     "sand": true,
+     "par": 6,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       0,
+       6
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       7
+      ]
+     ],
+     "difficulty": 7.86,
+     "budget": 9,
+     "twists": [
+      "bolt",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-093",
+     "n": 93,
+     "spokes": 8,
+     "rings": [
+      ".ab.d.c.",
+      "ba.#dc..",
+      ".dab..c#",
+      "cb....ad"
+     ],
+     "sand": true,
+     "par": 6,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "difficulty": 8.66,
+     "budget": 9,
+     "twists": [
+      "bolt",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-094",
+     "n": 94,
+     "spokes": 8,
+     "rings": [
+      "..#c.abd",
+      ".cba...d",
+      "#b.*..dc",
+      "a.db..C."
+     ],
+     "locks": [
+      0
+     ],
+     "sand": true,
+     "par": 7,
+     "solution": [
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       2,
+       2
+      ]
+     ],
+     "difficulty": 14.13,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "wild",
+      "lock",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-095",
+     "n": 95,
+     "spokes": 8,
+     "rings": [
+      ".b.da..c",
+      "cba.#d..",
+      "..ca.bd.",
+      "a#.b..cd"
+     ],
+     "sand": true,
+     "par": 6,
+     "solution": [
+      [
+       0,
+       2
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       3,
+       6
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       2,
+       1
+      ]
+     ],
+     "difficulty": 8.21,
+     "budget": 9,
+     "twists": [
+      "bolt",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-096",
+     "n": 96,
+     "spokes": 8,
+     "rings": [
+      "..d.c.ba",
+      ".c.ab#d.",
+      "#da...bc",
+      "..cbd.a."
+     ],
+     "sand": true,
+     "par": 6,
+     "solution": [
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       7
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "difficulty": 8,
+     "budget": 9,
+     "twists": [
+      "bolt",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-097",
+     "n": 97,
+     "spokes": 8,
+     "rings": [
+      ".d.ca#b.",
+      "a....Dcb",
+      "#ab.d..c",
+      ".b..c.da"
+     ],
+     "locks": [
+      0
+     ],
+     "sand": true,
+     "par": 7,
+     "solution": [
+      [
+       1,
+       5
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       7
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       6
+      ],
+      [
+       1,
+       7
+      ],
+      [
+       2,
+       7
+      ]
+     ],
+     "difficulty": 14.32,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "lock",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-098",
+     "n": 98,
+     "spokes": 8,
+     "rings": [
+      "a....dbc",
+      ".ab#.*d.",
+      "bd.ac...",
+      "a...cd#b"
+     ],
+     "sand": true,
+     "par": 6,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       5
+      ]
+     ],
+     "difficulty": 12.8,
+     "budget": 9,
+     "twists": [
+      "bolt",
+      "wild",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-099",
+     "n": 99,
+     "spokes": 8,
+     "rings": [
+      "bd..c.a.",
+      "ba#d.c..",
+      "..ac.d.b",
+      ".c#b.a.d"
+     ],
+     "sand": true,
+     "par": 6,
+     "solution": [
+      [
+       0,
+       3
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       1
+      ]
+     ],
+     "difficulty": 8.21,
+     "budget": 9,
+     "twists": [
+      "bolt",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-100",
+     "n": 100,
+     "spokes": 8,
+     "rings": [
+      "..a.bd.c",
+      "bd#ac...",
+      "C.d...ab",
+      "..c.b#ad"
+     ],
+     "locks": [
+      0
+     ],
+     "sand": true,
+     "par": 8,
+     "solution": [
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       1
+      ]
+     ],
+     "difficulty": 14.85,
+     "budget": 10,
+     "master": true,
+     "twists": [
+      "bolt",
+      "lock",
+      "sand"
+     ]
+    }
+   ],
+   "finale": [
+    {
+     "id": "cairo-finale-1",
+     "n": 1,
+     "spokes": 8,
+     "rings": [
+      "a.c#bd..",
+      "....abdc",
+      "db#.c..a",
+      "..d..cab"
+     ],
+     "sand": true,
+     "par": 6,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       0,
+       2
+      ]
+     ],
+     "difficulty": 9.89,
+     "budget": 9,
+     "twists": [
+      "bolt",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-finale-2",
+     "n": 2,
+     "spokes": 8,
+     "rings": [
+      "...dac.B",
+      "b#c...ad",
+      "acb#..d.",
+      ".ad.c..b"
+     ],
+     "locks": [
+      2
+     ],
+     "sand": true,
+     "par": 8,
+     "solution": [
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       4
+      ]
+     ],
+     "difficulty": 15.04,
+     "budget": 11,
+     "twists": [
+      "bolt",
+      "lock",
+      "sand"
+     ]
+    },
+    {
+     "id": "cairo-finale-3",
+     "n": 3,
+     "spokes": 8,
+     "rings": [
+      ".ba.d.c.",
+      ".a..*b.d",
+      ".abd#..c",
+      "cda#...b"
+     ],
+     "sand": true,
+     "par": 6,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       2,
+       4
+      ]
+     ],
+     "difficulty": 12.51,
+     "budget": 8,
+     "twists": [
+      "bolt",
+      "wild",
+      "sand"
+     ]
+    }
+   ]
   }
  ]
 }
