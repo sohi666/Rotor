@@ -64,8 +64,12 @@ static func buzz(kind: String) -> void:
 static func music(on: bool) -> void:
 	if not me:
 		return
-	var path := "res://assets/music/montreal.ogg"
+	var path: String = Wings.get_data(str(SaveData.d.get("wing", "montreal")))["music"]
+	if not ResourceLoader.exists(path):
+		path = "res://assets/music/montreal.ogg"
 	if on and SaveData.setting("music") and ResourceLoader.exists(path):
+		if me._music.playing and me._music.stream and me._music.stream.resource_path != path:
+			me._music.stop()
 		if not me._music.playing:
 			var st: AudioStream = load(path)
 			if st is AudioStreamOggVorbis:

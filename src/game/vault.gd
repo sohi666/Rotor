@@ -17,8 +17,14 @@ var env: Environment
 
 const DOOR_R := 1.72
 
+var look: Dictionary = Wings.get_data("montreal")
 
-func build(hdri := "res://assets/hdri/ballroom.hdr") -> void:
+
+func build(wing := "montreal") -> void:
+	look = Wings.get_data(wing)
+	var hdri: String = look["hdri"]
+	if not ResourceLoader.exists(hdri):
+		hdri = "res://assets/hdri/ballroom.hdr"
 	_environment(hdri)
 	_lights()
 	_wall()
@@ -82,11 +88,20 @@ func _lights() -> void:
 	add_child(rim_light)
 
 
+## A Poly Haven material from a wing's [slug, uv, tint]; falls back to the Montréal one if the
+## texture is not in the build yet.
+func _pbr(spec: Array, rough := 1.0) -> Material:
+	var slug: String = spec[0]
+	if not ResourceLoader.exists("res://assets/textures/%s/diff.jpg" % slug):
+		return Mats.flat(Color(spec[2]).darkened(0.2), 0.7)
+	return Mats.pbr(slug, spec[1], spec[2], -1.0, rough)
+
+
 func _wall() -> void:
 	# walnut panelling behind, with brass pilasters; marble floor at the bottom
 	var wall := MeshInstance3D.new()
 	wall.mesh = Meshes.plane_with_hole(9, 12, DOOR_R + 0.3, 128, 3.0)
-	wall.material_override = Mats.pbr("rosewood_veneer1", Vector2.ONE, Color(0.5, 0.38, 0.32))
+	wall.material_override = _pbr(look["wall"])
 	wall.position = Vector3(0, 0, -0.55)
 	add_child(wall)
 	_interior()
@@ -96,7 +111,7 @@ func _wall() -> void:
 		bm.size = Vector3(0.22, 12, 0.12)
 		pil.mesh = bm
 		pil.position = Vector3(x, 0, -0.45)
-		pil.material_override = Mats.brushed(Color(0.78, 0.6, 0.33), 0.3, 0.4)
+		pil.material_override = Mats.brushed(Color(look["trim"]).darkened(0.08), 0.3, 0.4)
 		add_child(pil)
 	# horizontal brass trims (Art Deco bands)
 	for y in [3.05, 3.2, -3.05]:
@@ -105,13 +120,13 @@ func _wall() -> void:
 		bm2.size = Vector3(9, 0.05, 0.06)
 		tr.mesh = bm2
 		tr.position = Vector3(0, y, -0.48)
-		tr.material_override = Mats.metal(Color(0.85, 0.67, 0.38), 0.25)
+		tr.material_override = Mats.metal(look["trim"], 0.25)
 		add_child(tr)
 	var floor := MeshInstance3D.new()
 	var fm := PlaneMesh.new()
 	fm.size = Vector2(9, 5)
 	floor.mesh = fm
-	floor.material_override = Mats.pbr("marble_01", Vector2(3, 2), Color(0.92, 0.9, 0.86), -1.0, 0.6)
+	floor.material_override = _pbr(look["floor"], 0.6)
 	floor.position = Vector3(0, -3.2, 1.6)
 	add_child(floor)
 
@@ -148,7 +163,7 @@ func _door() -> void:
 		Vector2(0.001, -0.2), Vector2(DOOR_R - 0.04, -0.2), Vector2(DOOR_R, -0.16),
 		Vector2(DOOR_R, -0.1), Vector2(DOOR_R - 0.05, -0.06), Vector2(0.001, -0.06)])
 	slab.mesh = Meshes.lathe(p, 160, DOOR_R)
-	slab.material_override = Mats.brushed(Color(0.36, 0.37, 0.4), 0.34, 0.25)
+	slab.material_override = Mats.brushed(look["slab"], 0.34, 0.25)
 	door.add_child(slab)
 	# engraved Art Deco circles on the door face
 	for rr in [1.36, 1.52, 1.56]:
@@ -172,7 +187,7 @@ func _door() -> void:
 	var bez := MeshInstance3D.new()
 	bez.mesh = Meshes.ring(1.05, 1.3, 0.11, 0.03, 160)
 	bez.position.z = -0.05
-	bez.material_override = Mats.brushed(Color(0.86, 0.68, 0.38), 0.22, 0.8)
+	bez.material_override = Mats.brushed(look["trim"], 0.22, 0.8)
 	door.add_child(bez)
 	for i in 48:
 		var a := TAU * i / 48.0

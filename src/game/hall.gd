@@ -102,7 +102,7 @@ func build(treasures: Array) -> void:
 		spot.shadow_enabled = true
 		add_child(spot)
 		if WINGS[i] in treasures:
-			var t := Treasures.egg(1.0)
+			var t := Treasures.make(str(Wings.get_data(WINGS[i])["treasure"]) if WINGS[i] in Wings.DATA else "egg", 1.0)
 			t.position = Vector3(x, 0.47, 0)
 			add_child(t)
 			if i == 0:

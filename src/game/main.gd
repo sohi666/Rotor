@@ -5,7 +5,8 @@ extends Node
 ##   --shot=PATH --shot-at=SECONDS --quit-at=SECONDS  --lang=en|fr  --fresh (ignore the save)
 ##   --vault-open (pretend the Montréal vault is open: treasure in the hall)
 
-const WING := "montreal"
+## The wing being played (SaveData "wing"); see set_wing.
+var WING := "montreal"
 
 var opts := {}
 var ui: Ui
@@ -36,6 +37,11 @@ func _ready() -> void:
 		SaveData.d["settings"]["lang"] = "en"
 	if opts.has("lang"):
 		SaveData.d["settings"]["lang"] = opts["lang"]
+	if opts.has("wing"):
+		SaveData.d["wing"] = opts["wing"]
+	WING = str(SaveData.d.get("wing", "montreal"))
+	if not Levels.wing(WING) or not Wings.is_open(WING) and not opts.has("wing"):
+		WING = "montreal"
 	if opts.has("unlock"):
 		SaveData.d["unlocked"][WING] = int(opts["unlock"])
 		for n in range(1, int(opts["unlock"])):
@@ -46,11 +52,13 @@ func _ready() -> void:
 		SaveData.d["finales"] = [WING]
 		SaveData.d["treasures"] = [WING]
 	font = load("res://assets/fonts/Limelight-Regular.ttf")
+	_apply_wing()
 	sfx = Sfx.new()
 	add_child(sfx)
 	ui = Ui.new()
 	add_child(ui)
 	ui.action.connect(_on_action)
+	ui.wing = WING
 	world = Node3D.new()
 	add_child(world)
 	play = Play.new()
@@ -105,11 +113,39 @@ func _ready() -> void:
 			show_home()
 
 
+## The first-visit picture of a wing has been shown (Montréal's flag predates the list).
+func _intro_seen(id: String) -> bool:
+	if id == "montreal" and SaveData.d.get("intro_seen", false):
+		return true
+	return id in SaveData.d.get("intros", [])
+
+
 func toast(text: String) -> void:
 	ui.show_toast(text, 4.0)
 
 
 # ------------------------------------------------------------------------------------ worlds
+
+var _vault_wing := ""
+
+
+## Make `id` the current wing: its dial colours, room, music and screens.
+func set_wing(id: String) -> void:
+	WING = id
+	SaveData.d["wing"] = id
+	SaveData.save()
+	_apply_wing()
+	level = mini(SaveData.unlocked(WING), Levels.count(WING))
+	Sfx.music(true)
+
+
+func _apply_wing() -> void:
+	var w := Wings.get_data(WING)
+	Dial.palette = w["rings"]
+	Dial.hub_enamel = w["hub"]
+	if ui:
+		ui.wing = WING
+
 
 func _use_vault() -> void:
 	safe.stop()
@@ -120,10 +156,14 @@ func _use_vault() -> void:
 	if hall and is_instance_valid(hall):
 		hall.queue_free()
 		hall = null
+	if vault and is_instance_valid(vault) and _vault_wing != WING:
+		vault.queue_free()
+		vault = null
 	if not vault or not is_instance_valid(vault):
 		vault = Vault.new()
 		world.add_child(vault)
-		vault.build()
+		vault.build(WING)
+		_vault_wing = WING
 	vault.close_door()
 	vault.camera.position = Vector3(0, -0.12, 4.6)
 	vault.camera.current = true
@@ -169,7 +209,7 @@ func start_level(n: int) -> void:
 func _tutorial(def: Dictionary) -> void:
 	var n := int(def["n"])
 	if n == 1:
-		toast(T.s("tut_1"))
+		toast(T.s("tut_sand") if def.get("sand", false) else T.s("tut_1"))
 	elif n == 2:
 		toast(T.s("tut_2"))
 	elif n == 11:
@@ -243,6 +283,11 @@ func _next_after_level() -> void:
 
 ## Where play goes after level n (and its bonus): the next level, or the Grand Vault after the last.
 func _continue_after(n: int) -> void:
+	# a wing that opens at this level: say so once
+	for w in Wings.ORDER:
+		var o: Array = Wings.get_data(w)["opens"]
+		if not o.is_empty() and o[0] == WING and int(o[1]) == n:
+			toast(T.s("wing_opened", T.s("wing_" + w)))
 	if n >= Levels.count(WING):
 		if not WING in SaveData.d["finales"]:
 			ui.finale_card()
@@ -452,7 +497,7 @@ func _finale_lock_open() -> void:
 	Sfx.play("safeopen")
 	Sfx.buzz("win")
 	vault.open_door(2.2)
-	var egg := Treasures.egg(1.1)
+	var egg := Treasures.make(str(Wings.get_data(WING)["treasure"]), 1.1)
 	vault.treasure_spot.add_child(egg)
 	egg.scale = Vector3.ONE * 0.01
 	await get_tree().create_timer(2.0).timeout
@@ -495,9 +540,10 @@ func show_hall() -> void:
 func _on_hall_focus(i: int) -> void:
 	var w: String = Hall.WINGS[i]
 	if w in SaveData.d["treasures"]:
-		ui.set_hall_text(T.s("egg_name"), T.s("egg_desc"))
+		var tk := str(Wings.get_data(w)["treasure"])
+		ui.set_hall_text(T.s(tk + "_name"), T.s(tk + "_desc"))
 	else:
-		ui.set_hall_text(T.s("wing_" + w), T.s("hall_empty") if w == WING else T.s("coming_soon"))
+		ui.set_hall_text(T.s("wing_" + w), T.s("hall_empty") if w in Wings.ORDER and Wings.is_open(w) else T.s("coming_soon"))
 
 
 # ------------------------------------------------------------------------------------ actions
@@ -508,11 +554,20 @@ func _on_action(name: String, arg: Variant) -> void:
 			ui.close_card()
 			show_home()
 		"play":
-			if not SaveData.d.get("intro_seen", false):
+			if not _intro_seen(WING):
 				ui.show_wing_intro()
 				return
 			start_level(SaveData.unlocked(WING))
+		"wing_prev", "wing_next":
+			var j: int = Wings.index(WING) + (-1 if name == "wing_prev" else 1)
+			if j >= 0 and j < Wings.ORDER.size() and Levels.wing(Wings.ORDER[j]):
+				set_wing(Wings.ORDER[j])
+				show_home()
 		"intro_done":
+			var seen: Array = SaveData.d.get("intros", [])
+			if not WING in seen:
+				seen.append(WING)
+			SaveData.d["intros"] = seen
 			SaveData.d["intro_seen"] = true
 			SaveData.save()
 			Sfx.play("key")

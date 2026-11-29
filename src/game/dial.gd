@@ -16,6 +16,10 @@ const MARBLE_COLORS := [Color("#E8392C"), Color("#2A63E0"), Color("#F7CF3A"), Co
 
 const RING_COLORS := [Color(0.88, 0.69, 0.38), Color(0.47, 0.36, 0.25), Color(0.86, 0.66, 0.36), Color(0.42, 0.34, 0.27)]
 
+## The wing's ring metals and hub enamel (Wings.DATA), set when the wing changes.
+static var palette: Array = RING_COLORS
+static var hub_enamel := Color(0.09, 0.24, 0.19)
+
 var rules: Rules
 var outer := 1.0           # outer radius of the last ring
 var hub := 0.26            # hub radius
@@ -51,7 +55,7 @@ func build(b: Rules, font: Font = null) -> void:
 		var ro := hub + band * (r + 1) - 0.008
 		var mi := MeshInstance3D.new()
 		mi.mesh = Meshes.ring(ri, ro, 0.09, 0.022)
-		var col: Color = RING_COLORS[r % RING_COLORS.size()]
+		var col: Color = palette[r % palette.size()]
 		mi.material_override = Mats.brushed(col, 0.2 + 0.05 * (r % 2), 0.3)
 		rn.add_child(mi)
 		# notch ticks between slots, engraved on the ring's top face
@@ -124,7 +128,7 @@ func _make_cell(r: int, p: int, v: int) -> Node3D:
 	if Rules.is_key(v):
 		_socket(n, size * 1.08, Color(1.0, 0.82, 0.38), true)
 	else:
-		_socket(n, size, RING_COLORS[r % RING_COLORS.size()].darkened(0.45))
+		_socket(n, size, palette[r % palette.size()].darkened(0.45))
 	return n
 
 
@@ -218,7 +222,7 @@ func _build_hub() -> void:
 	face.rotation.x = PI / 2.0
 	face.position.z = 0.082
 	var enamel := StandardMaterial3D.new()
-	enamel.albedo_color = Color(0.09, 0.24, 0.19)
+	enamel.albedo_color = hub_enamel
 	enamel.roughness = 0.12
 	enamel.clearcoat_enabled = true
 	enamel.clearcoat = 1.0
@@ -323,7 +327,7 @@ func unlock_ring(r: int) -> void:
 	var lock: Node3D = _locks[r]
 	_locks.erase(r)
 	var mi: MeshInstance3D = ring_nodes[r].get_child(0)
-	mi.material_override = Mats.brushed(RING_COLORS[r % RING_COLORS.size()], 0.28, 0.7)
+	mi.material_override = Mats.brushed(palette[r % palette.size()], 0.28, 0.7)
 	var tw := create_tween()
 	var sh: Node3D = lock.get_node("Shackle")
 	tw.tween_property(sh, "position:y", 0.09, 0.18)

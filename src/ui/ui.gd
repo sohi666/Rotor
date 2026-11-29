@@ -13,8 +13,13 @@ const BRASS_DARK := Color(0.5, 0.37, 0.18)
 const INK := Color("#2B1A0A")
 const INK_SOFT := Color("#5C4730")
 const TITLE := Color("#7A4F14")
-const ART_ENTRANCE := "res://assets/art/montreal_entrance.jpg"
-const ART_HALL := "res://assets/art/montreal_hall.jpg"
+## The wing on show (main.gd sets it): its pictures and names.
+var wing := "montreal"
+
+func _art(kind: String) -> String:
+	var path: String = Wings.get_data(wing)[kind]
+	return path if ResourceLoader.exists(path) else str(Wings.get_data("montreal")[kind])
+
 
 var title_font: Font
 var body_font: FontVariation
@@ -612,12 +617,12 @@ func set_bonus_info(text: String) -> void:
 
 
 func finale_card() -> void:
-	card([banner(ART_HALL, 300, 0.47, T.s("finale_title")), _body(T.s("finale_body"))],
+	card([banner(_art("hall"), 300, 0.47, T.s("finale_title")), _body(T.s("finale_body"))],
 		[button(T.s("open_vault"), true, "finale_start", null, 32, "lock-keyhole")], 0.35)
 
 
 func treasure_card() -> void:
-	card([label(T.s("treasure_found"), 26, INK_SOFT, body_bold), _title(T.s("egg_name"), 46), _body(T.s("egg_desc"), 26)],
+	card([label(T.s("treasure_found"), 26, INK_SOFT, body_bold), _title(T.s(str(Wings.get_data(wing)["treasure"]) + "_name"), 46), _body(T.s(str(Wings.get_data(wing)["treasure"]) + "_desc"), 26)],
 		[button(T.s("home"), false, "home", null, 30, "house"), button(T.s("hall"), true, "hall", null, 30, "landmark")], 0.15)
 
 
@@ -649,7 +654,37 @@ func show_home(level: int, stars: int, total: int, finale_open: bool) -> void:
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 16)
 	p.add_child(v)
-	v.add_child(banner(ART_ENTRANCE, 290, 0.5, T.s("wing_montreal"), T.s("wing_montreal_sub")))
+	var ban := banner(_art("entrance"), 290, 0.5, T.s("wing_" + wing), T.s("wing_" + wing + "_sub"))
+	v.add_child(ban)
+	var open := Wings.is_open(wing)
+	if not open:
+		var veil := ColorRect.new()
+		veil.color = Color(0.05, 0.03, 0.02, 0.55)
+		veil.set_anchors_preset(Control.PRESET_FULL_RECT)
+		veil.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		ban.add_child(veil)
+		var lk := TextureRect.new()
+		lk.texture = Icons.tex("lock-keyhole", 72, IVORY, 2.2)
+		lk.set_anchors_preset(Control.PRESET_FULL_RECT)
+		lk.offset_bottom = -90
+		lk.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+		lk.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		ban.add_child(lk)
+	# arrows to the other wings
+	var i := Wings.index(wing)
+	for side in [-1, 1]:
+		var j: int = i + side
+		if j < 0 or j >= Wings.ORDER.size():
+			continue
+		var m := medal("chevron-left" if side < 0 else "chevron-right", "", "wing_prev" if side < 0 else "wing_next", 70)
+		m.set_anchors_preset(Control.PRESET_CENTER_LEFT if side < 0 else Control.PRESET_CENTER_RIGHT)
+		m.position = Vector2(8 if side < 0 else 0, 0)
+		m.offset_top = -60
+		if side > 0:
+			m.offset_left = -78
+		else:
+			m.offset_left = 8
+		ban.add_child(m)
 	var prog := HBoxContainer.new()
 	prog.alignment = BoxContainer.ALIGNMENT_CENTER
 	prog.add_theme_constant_override("separation", 10)
@@ -660,13 +695,22 @@ func show_home(level: int, stars: int, total: int, finale_open: bool) -> void:
 	prog.add_child(label("%d / %d" % [stars, total * 3], 30, INK, body_bold))
 	v.add_child(prog)
 	var done := level > total
-	var play := button("%s · %s" % [T.s("play"), T.s("level_n", mini(level, total))] if not done else T.s("levels"), true,
-		"play" if not done else "map", null, 38, "play" if not done else "layout-grid")
-	v.add_child(play)
+	if not open:
+		var o: Array = Wings.get_data(wing)["opens"]
+		var note := label(T.s("wing_locked", [int(o[1]), T.s("wing_" + str(o[0]))]), 28, INK_SOFT, body_bold)
+		note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		v.add_child(note)
+	else:
+		var play := button("%s · %s" % [T.s("play"), T.s("level_n", mini(level, total))] if not done else T.s("levels"), true,
+			"play" if not done else "map", null, 38, "play" if not done else "layout-grid")
+		v.add_child(play)
 	var h := HBoxContainer.new()
 	h.alignment = BoxContainer.ALIGNMENT_CENTER
 	h.add_theme_constant_override("separation", 14)
-	for b in [button(T.s("levels"), false, "map", null, 28, "layout-grid"), button(T.s("hall"), false, "hall", null, 28, "landmark")]:
+	var row := [button(T.s("hall"), false, "hall", null, 28, "landmark")]
+	if open:
+		row.push_front(button(T.s("levels"), false, "map", null, 28, "layout-grid"))
+	for b in row:
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		h.add_child(b)
 	v.add_child(h)
@@ -677,7 +721,7 @@ func show_home(level: int, stars: int, total: int, finale_open: bool) -> void:
 func show_wing_intro() -> void:
 	clear()
 	var pic := TextureRect.new()
-	pic.texture = load(ART_ENTRANCE)
+	pic.texture = load(_art("entrance"))
 	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	pic.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -691,9 +735,9 @@ func show_wing_intro() -> void:
 	v.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	v.add_theme_constant_override("separation", 14)
 	root.add_child(v)
-	v.add_child(label(T.s("wing_montreal"), 104, BRASS, title_font, HORIZONTAL_ALIGNMENT_CENTER, true))
-	v.add_child(label(T.s("wing_montreal_sub"), 32, IVORY, body_bold, HORIZONTAL_ALIGNMENT_CENTER, true))
-	var story := label(T.s("wing_intro"), 28, IVORY_DIM, body_font, HORIZONTAL_ALIGNMENT_CENTER, true)
+	v.add_child(label(T.s("wing_" + wing), 104, BRASS, title_font, HORIZONTAL_ALIGNMENT_CENTER, true))
+	v.add_child(label(T.s("wing_" + wing + "_sub"), 32, IVORY, body_bold, HORIZONTAL_ALIGNMENT_CENTER, true))
+	var story := label(T.s("wing_intro_" + wing), 28, IVORY_DIM, body_font, HORIZONTAL_ALIGNMENT_CENTER, true)
 	story.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	v.add_child(story)
 	var sp := Control.new()
@@ -725,7 +769,7 @@ func fade_out(secs := 0.5) -> void:
 func show_map(total: int, unlocked: int, stars: Dictionary, wing: String, finale_open: bool) -> void:
 	clear()
 	var pic := TextureRect.new()
-	pic.texture = load(ART_HALL)
+	pic.texture = load(_art("hall"))
 	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	pic.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -738,8 +782,8 @@ func show_map(total: int, unlocked: int, stars: Dictionary, wing: String, finale
 	scrims(root, 260, 200, 0.8)
 	var t := VBoxContainer.new()
 	t.add_theme_constant_override("separation", 0)
-	t.add_child(label(T.s("wing_montreal"), 54, BRASS, title_font, HORIZONTAL_ALIGNMENT_CENTER, true))
-	t.add_child(label(T.s("wing_montreal_sub"), 22, IVORY_DIM, body_bold, HORIZONTAL_ALIGNMENT_CENTER, true))
+	t.add_child(label(T.s("wing_" + wing), 54, BRASS, title_font, HORIZONTAL_ALIGNMENT_CENTER, true))
+	t.add_child(label(T.s("wing_" + wing + "_sub"), 22, IVORY_DIM, body_bold, HORIZONTAL_ALIGNMENT_CENTER, true))
 	_top_bar(root, medal("house", "", "home", 84), t, coin_chip())
 	var scroll := ScrollContainer.new()
 	scroll.set_anchors_preset(Control.PRESET_FULL_RECT)

@@ -1,0 +1,53 @@
+class_name Wings
+extends RefCounted
+## The wings of the museum of vaults, in order: pictures, room look, dial colours, music, treasure,
+## and what opens each one. Levels live in data/levels.json (tools/gen_levels.ts).
+
+const ORDER := ["montreal", "cairo"]
+
+const DATA := {
+	"montreal": {
+		"entrance": "res://assets/art/montreal_entrance.jpg",
+		"hall": "res://assets/art/montreal_hall.jpg",
+		"music": "res://assets/music/montreal.ogg",
+		"hdri": "res://assets/hdri/ballroom.hdr",
+		"wall": ["rosewood_veneer1", Vector2(1, 1), Color(0.5, 0.38, 0.32)],
+		"floor": ["marble_01", Vector2(3, 2), Color(0.92, 0.9, 0.86)],
+		"trim": Color(0.85, 0.67, 0.38),
+		"slab": Color(0.36, 0.37, 0.4),
+		"rings": [Color(0.88, 0.69, 0.38), Color(0.47, 0.36, 0.25), Color(0.86, 0.66, 0.36), Color(0.42, 0.34, 0.27)],
+		"hub": Color(0.09, 0.24, 0.19),
+		"treasure": "egg",
+		"opens": [],
+	},
+	"cairo": {
+		"entrance": "res://assets/art/cairo_entrance.jpg",
+		"hall": "res://assets/art/cairo_chamber.jpg",
+		"music": "res://assets/music/cairo.ogg",
+		"hdri": "res://assets/hdri/small_cave.hdr",
+		"wall": ["sandstone_blocks_08", Vector2(2, 3), Color(1.0, 0.9, 0.76)],
+		"floor": ["large_sandstone_blocks_01", Vector2(3, 2), Color(0.98, 0.9, 0.78)],
+		"trim": Color(0.98, 0.78, 0.32),
+		"slab": Color(0.44, 0.34, 0.22),
+		"rings": [Color(0.96, 0.77, 0.36), Color(0.5, 0.4, 0.26), Color(0.93, 0.73, 0.33), Color(0.44, 0.36, 0.25)],
+		"hub": Color(0.1, 0.2, 0.52),
+		"treasure": "scarab",
+		"opens": ["montreal", 50],   # after Montréal level 50 is cleared
+	},
+}
+
+
+static func get_data(id: String) -> Dictionary:
+	return DATA.get(id, DATA["montreal"])
+
+
+## Open once the wing it depends on has reached the given level (or for the first wing).
+static func is_open(id: String) -> bool:
+	var o: Array = get_data(id)["opens"]
+	if o.is_empty():
+		return true
+	return SaveData.unlocked(o[0]) > int(o[1]) or o[0] in SaveData.d["finales"]
+
+
+static func index(id: String) -> int:
+	return maxi(0, ORDER.find(id))

@@ -122,3 +122,102 @@ static func egg(scale := 1.0) -> Node3D:
 		leg.material_override = gold
 		root.add_child(leg)
 	return root
+
+
+## The treasure of a wing (Wings.DATA "treasure").
+static func make(kind: String, scale := 1.0) -> Node3D:
+	return scarab(scale) if kind == "scarab" else egg(scale)
+
+
+static func _ellipsoid(size: Vector3, mat: Material, pos: Vector3, rot := Vector3.ZERO) -> MeshInstance3D:
+	var m := MeshInstance3D.new()
+	var sm := SphereMesh.new()
+	sm.radius = 0.5
+	sm.height = 1.0
+	sm.radial_segments = 32
+	sm.rings = 16
+	m.mesh = sm
+	m.scale = size
+	m.position = pos
+	m.rotation = rot
+	m.material_override = mat
+	return m
+
+
+## Cairo's treasure: a pectoral scarab facing the viewer (head up), gold body with lapis wing
+## cases, spread wings in bands of gold, turquoise and lapis, raising a carnelian sun disc; on a
+## gold stand with a lapis band.
+static func scarab(scale := 1.0) -> Node3D:
+	var root := Node3D.new()
+	root.name = "ScarabOfThebes"
+	var s := scale
+	var gold := Mats.metal(Color(1.0, 0.8, 0.38), 0.16)
+	var lapis := enamel(Color(0.1, 0.2, 0.62))
+	var turq := enamel(Color(0.18, 0.66, 0.66))
+	var carnelian := Mats.gem(Color("#D2462A"), 0.5)
+	# body and head
+	root.add_child(_ellipsoid(Vector3(0.24, 0.3, 0.14) * s, gold, Vector3(0, 0, 0)))
+	root.add_child(_ellipsoid(Vector3(0.115, 0.27, 0.08) * s, lapis, Vector3(-0.058 * s, -0.02 * s, 0.045 * s)))
+	root.add_child(_ellipsoid(Vector3(0.115, 0.27, 0.08) * s, lapis, Vector3(0.058 * s, -0.02 * s, 0.045 * s)))
+	root.add_child(_ellipsoid(Vector3(0.14, 0.09, 0.08) * s, gold, Vector3(0, 0.17 * s, 0.02 * s)))
+	root.add_child(_ellipsoid(Vector3(0.18, 0.05, 0.05) * s, gold, Vector3(0, 0.215 * s, 0.03 * s)))
+	# spread wings: three feather bands each side, longest at the back
+	for side in [-1.0, 1.0]:
+		var bands := [[0.5, 0.075, gold], [0.42, 0.06, turq], [0.34, 0.05, lapis]]
+		for k in bands.size():
+			var b: Array = bands[k]
+			var len: float = b[0] * s
+			var w := MeshInstance3D.new()
+			var bm := BoxMesh.new()
+			bm.size = Vector3(len, b[1] * s, 0.025 * s)
+			w.mesh = bm
+			w.material_override = b[2]
+			w.position = Vector3(side * (0.1 * s + len * 0.5), (0.02 - 0.065 * k) * s, (0.01 + 0.012 * k) * s)
+			w.rotation.z = side * deg_to_rad(10 - 6 * k)
+			root.add_child(w)
+		# legs reaching up to the sun disc
+		var leg := MeshInstance3D.new()
+		var lc := CylinderMesh.new()
+		lc.top_radius = 0.012 * s
+		lc.bottom_radius = 0.016 * s
+		lc.height = 0.16 * s
+		leg.mesh = lc
+		leg.position = Vector3(side * 0.07 * s, 0.25 * s, 0.03 * s)
+		leg.rotation.z = -side * 0.5
+		leg.material_override = gold
+		root.add_child(leg)
+	# the sun disc, carnelian in a gold rim
+	var disc := MeshInstance3D.new()
+	var dc := CylinderMesh.new()
+	dc.top_radius = 0.1 * s
+	dc.bottom_radius = 0.1 * s
+	dc.height = 0.035 * s
+	disc.mesh = dc
+	disc.rotation.x = PI / 2.0
+	disc.position = Vector3(0, 0.38 * s, 0.03 * s)
+	disc.material_override = carnelian
+	root.add_child(disc)
+	var rim := MeshInstance3D.new()
+	rim.mesh = Meshes.ring(0.1 * s, 0.12 * s, 0.04 * s, 0.006 * s, 48)
+	rim.position = Vector3(0, 0.38 * s, 0.015 * s)
+	rim.material_override = gold
+	root.add_child(rim)
+	# stand: gold block with a lapis band
+	for k in 2:
+		var st := MeshInstance3D.new()
+		var sb := BoxMesh.new()
+		sb.size = Vector3(0.34 * s, (0.05 if k == 0 else 0.018) * s, 0.16 * s)
+		st.mesh = sb
+		st.position = Vector3(0, (-0.3 if k == 0 else -0.265) * s, 0)
+		st.material_override = gold if k == 0 else lapis
+		root.add_child(st)
+	var post := MeshInstance3D.new()
+	var pc := CylinderMesh.new()
+	pc.top_radius = 0.02 * s
+	pc.bottom_radius = 0.03 * s
+	pc.height = 0.14 * s
+	post.mesh = pc
+	post.position.y = -0.2 * s
+	post.material_override = gold
+	root.add_child(post)
+	return root
