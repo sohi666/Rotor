@@ -1,5 +1,1 @@
 Textures and HDRIs from Poly Haven (https://polyhaven.com), CC0 1.0 Universal.
-
-assets/music/montreal.ogg: generated with the ElevenLabs Music API on Consultation Behtoyi Inc.'s
-account (prompt rotor_mtl_combo in dodo-planet tools/audio/plan.json, take 1), looped by
-tools/audio/process.py there. The earlier FluidR3 track (tools/music/montreal.py) is retired.
