@@ -5,7 +5,7 @@
 - **Phase A built**, on branch `godot` of `sohi666/Rotor`. Rotor 1.0 stays on `main`.
   - **Montréal wing:** 30 levels plus the 3-lock Grand Vault. Every level is solver-proven, and CI replays every solution through the GDScript rules.
   - **The vault:** Art Deco room with CC0 Poly Haven textures and a ballroom HDRI.
-  - **The dial:** lathe-turned brass and bronze rings, with cut gems (each colour has its own cut), steel bolts, gold-set key gems and padlocks.
+  - **The dial:** lathe-turned brass and bronze rings, with polished metal marbles (each colour has its own inlaid symbol), steel bolts, gold-crowned key marbles and padlocks.
   - **Feel:** notch haptics, gem-shard bursts and tumbling gold coins.
   - **Hints:** a hint rewinds to the best path and lights up the next turn.
   - **Bonus and finale:** Safecracker 3D after levels 5, 15 and 25. After level 30, the Grand Vault opens on its hinge and reveals the Mount Royal Egg.
@@ -19,7 +19,13 @@
   - Progress migration from 1.0 is not built yet, so the 2.0 test builds start fresh.
   - Daily Lock, star chests, Lockbox and the other wings are not built yet.
   - The store icon is still a test render.
-- **Next:** Sohrab plays the slice on his iPhone and Galaxy A07. If it's clearly a step up from 1.0, Phase B begins.
+- **First test (builds 2001/2002):** "a step above 1.0", with five problems, all fixed in the next build:
+  - Safecracker didn't show which way to turn. Now green arrows circle the dial in that direction, and a large TURN RIGHT / TURN LEFT plate sits above it.
+  - The cut gems looked cartoony. Pins are now polished metal marbles that keep 1.0's inlaid symbols (circle, triangle, square, diamond, plus, star) and are the same size on every ring.
+  - Inner-ring pins slid under the hub. The hub is now a low knurled collar with a green enamel face showing the turns left, and it never rises above the rings.
+  - Buttons and Settings were dark and unclear. There is a new Art Deco kit: brass medallions with icons and captions (Home, Undo, Restart, Hint) and count badges, ivory cards in brass frames, green enamel buttons, real switches and a language selector. All text had been rendering at the thinnest font weight because of a bug, which is now fixed.
+  - Montréal had no entrance picture. Two Runway pictures were added: the bank's bronze doors in the snow (on the home card, and as a first-visit intro with "Enter the vault") and the banking hall with the vault door (behind the level map and on the Grand Vault card).
+- **Next:** Sohrab retests the new build. If it's clearly a step up from 1.0, Phase B begins.
 
 ---
 
