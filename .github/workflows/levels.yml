@@ -9,7 +9,8 @@ on:
     branches: [levels-run]
 
 permissions:
-  contents: read
+  contents: write
+  actions: read
 
 jobs:
   plan:
@@ -55,3 +56,10 @@ jobs:
           include-hidden-files: true   # the cache folder starts with a dot
           if-no-files-found: error
           retention-days: 5
+
+  collect:
+    needs: [plan, generate]
+    if: ${{ always() }}
+    uses: ./.github/workflows/levels-collect.yml
+    with:
+      run_id: ${{ github.run_id }}

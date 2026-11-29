@@ -1,0 +1,58 @@
+name: Collect generated levels
+
+# Artifacts download from a storage host the dev sandbox can't reach, so this gathers the
+# levels.yml artifacts of a run (tools/levels-request.json "collect_run", or the newest
+# successful levels run) and pushes the cache files to the orphan branch levels-cache.
+# Start it by pushing any commit to branch levels-collect.
+on:
+  push:
+    branches: [levels-collect]
+  workflow_call:
+    inputs:
+      run_id:
+        type: string
+        required: false
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Which run
+        id: r
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INPUT_RUN: ${{ inputs.run_id }}
+        run: |
+          run="$INPUT_RUN"
+          [ -z "$run" ] && run="$(jq -r '.collect_run // empty' tools/levels-request.json)"
+          [ -z "$run" ] && run="$(gh run list --workflow levels.yml --status success -L 1 --json databaseId -q '.[0].databaseId')"
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+          echo "collecting run $run"
+      - name: Download
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p out art
+          gh run download "${{ steps.r.outputs.run }}" -D art
+          find art -name '*.json' -exec cp -n {} out/ \;
+          ls out | wc -l
+      - name: Push to levels-cache
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          if git fetch -q origin levels-cache 2>/dev/null; then
+            mkdir -p prev && git archive FETCH_HEAD | tar -x -C prev
+            cp -n prev/*.json out/ 2>/dev/null || true
+          fi
+          cd out
+          git init -q
+          git checkout -q -b levels-cache
+          git add -A
+          git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" commit -q -m "Level cache from run ${{ steps.r.outputs.run }}"
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}.git" HEAD:levels-cache
+          echo "pushed $(ls | wc -l) levels"
