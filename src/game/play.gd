@@ -6,6 +6,8 @@ extends Node
 signal won(turns: int)
 signal failed
 signal changed
+signal rush_paid(coins: int, spokes: int, total: int)
+signal rush_over(total: int)
 
 var vault: Vault
 var dial: Dial
@@ -24,15 +26,32 @@ var _drag_total := 0.0
 var _drag_notch := 0
 var _hint_mat: ShaderMaterial
 var _hint_ring := -1
+var rush := false          # Golden Rush: clears pay and refill, the round ends after its turns
+var rush_total := 0
+var _rush_rng: RandomNumberGenerator
 var _plan := []           # repair plan the hints are following
 var _plan_at := 0
 
 
 func start(v: Vault, level: Dictionary, f: Font) -> void:
+	rush = false
+	_setup(v, level, f, Rules.from_def(level))
+
+
+## Golden Rush (1.0's rules): a refilling 3-ring board, Bonus.RUSH_TURNS turns, every clear pays.
+func start_rush(v: Vault, f: Font, seed: int) -> void:
+	rush = true
+	rush_total = 0
+	_rush_rng = RandomNumberGenerator.new()
+	_rush_rng.seed = seed * 3266489917
+	_setup(v, {"id": "rush", "budget": Bonus.RUSH_TURNS, "par": 0, "solution": []}, f, Bonus.rush_start(_rush_rng))
+
+
+func _setup(v: Vault, level: Dictionary, f: Font, r: Rules) -> void:
 	vault = v
 	def = level
 	font = f
-	rules = Rules.from_def(def)
+	rules = r
 	turns = 0
 	history.clear()
 	_plan = []
@@ -168,6 +187,9 @@ func turn(ring: int, n: int, group := []) -> void:
 			Sfx.buzz("unlock")
 		await get_tree().create_timer(0.35).timeout
 		busy = false
+	if rush:
+		await _rush_after(res["cleared"].size())
+		return
 	if rules.is_won():
 		finished = true
 		await get_tree().create_timer(0.15).timeout
@@ -176,6 +198,25 @@ func turn(ring: int, n: int, group := []) -> void:
 		finished = true
 		await get_tree().create_timer(0.5).timeout
 		failed.emit()
+
+
+## After a Golden Rush turn: pay the clears, refill the empty slots, end after the last turn.
+func _rush_after(spokes: int) -> void:
+	if spokes > 0:
+		var coins := Bonus.rush_payout(spokes)
+		rush_total += coins
+		Fx.coin_shower(vault, Vector3(0, 0, 0.8), 6 * spokes * spokes)
+		rush_paid.emit(coins, spokes, rush_total)
+		busy = true
+		await get_tree().create_timer(0.25).timeout
+		Bonus.rush_refill(rules, _rush_rng)
+		dial.build(rules, font)
+		Sfx.play("coin4", -4.0)
+		busy = false
+	if turns >= budget():
+		finished = true
+		await get_tree().create_timer(0.6).timeout
+		rush_over.emit(rush_total)
 
 
 func _burst(popped: Array, spokes: int) -> void:

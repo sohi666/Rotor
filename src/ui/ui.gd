@@ -542,9 +542,73 @@ func out_card() -> void:
 		[button(T.s("home"), false, "home", null, 30, "house"), button(T.s("try_again"), true, "restart", null, 30, "rotate-ccw")])
 
 
-func bonus_card() -> void:
-	card([label(T.s("bonus_title"), 26, INK_SOFT, body_bold), _title(T.s("safe_title"), 56), _body(T.s("bonus_safe"))],
+const BONUS_ICONS := {"safe": "lock-keyhole", "spin": "refresh-cw", "rush": "coins", "pick": "key-round"}
+
+
+## The bonus round offered after a level: its name, what to do, and the prize up front.
+func bonus_card(kind := "safe") -> void:
+	var prize := T.s("prize_tiers") if kind in ["safe", "pick"] else T.s("prize_" + kind)
+	var head := HBoxContainer.new()
+	head.alignment = BoxContainer.ALIGNMENT_CENTER
+	head.add_theme_constant_override("separation", 14)
+	var ic := TextureRect.new()
+	ic.texture = Icons.tex(BONUS_ICONS.get(kind, "gift"), 52, TITLE, 2.2)
+	ic.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+	head.add_child(ic)
+	head.add_child(_title(T.s(kind + "_title"), 54))
+	var p := label(prize, 24, TITLE, body_bold)
+	p.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	card([label(T.s("bonus_title"), 26, INK_SOFT, body_bold), head, _body(T.s("bonus_" + kind)), _rule(), p],
 		[button(T.s("skip"), false, "bonus_skip", null, 30), button(T.s("play"), true, "bonus_play", null, 32, "play")])
+
+
+## HUD for Ring Rush, Golden Rush and Tumbler Pick: title, a live info chip, an optional big
+## action button, and the one-line help.
+var bonus_info: Label
+
+
+func show_bonus_hud(title: String, help: String, action_text := "", act := "") -> void:
+	clear()
+	hud = Control.new()
+	hud.set_anchors_preset(Control.PRESET_FULL_RECT)
+	hud.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(hud)
+	scrims(hud, 360, 300)
+	var mid := VBoxContainer.new()
+	mid.add_theme_constant_override("separation", 0)
+	mid.add_child(label(T.s("bonus_title"), 22, IVORY_DIM, body_bold, HORIZONTAL_ALIGNMENT_CENTER, true))
+	mid.add_child(label(title, 46, BRASS, title_font, HORIZONTAL_ALIGNMENT_CENTER, true))
+	_top_bar(hud, coin_chip(), mid, chip_button(T.s("skip"), "round_skip"))
+	var chips := HBoxContainer.new()
+	chips.set_anchors_preset(Control.PRESET_TOP_WIDE)
+	chips.offset_top = _top_margin() + 128
+	chips.alignment = BoxContainer.ALIGNMENT_CENTER
+	chips.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	hud.add_child(chips)
+	bonus_info = _chip("")
+	chips.add_child(bonus_info.get_parent())
+	var help_l := label(help, 30, IVORY, body_bold, HORIZONTAL_ALIGNMENT_CENTER, true)
+	help_l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	help_l.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+	help_l.offset_left = 30
+	help_l.offset_right = -30
+	help_l.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	help_l.offset_bottom = -_bottom_margin() - (128 if action_text != "" else 20)
+	hud.add_child(help_l)
+	if action_text != "":
+		var b := button(action_text, true, act, null, 44)
+		b.custom_minimum_size = Vector2(320, 96)
+		var c := CenterContainer.new()
+		c.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+		c.offset_top = -_bottom_margin() - 100
+		c.offset_bottom = -_bottom_margin()
+		c.add_child(b)
+		hud.add_child(c)
+
+
+func set_bonus_info(text: String) -> void:
+	if bonus_info and is_instance_valid(bonus_info):
+		bonus_info.text = text
 
 
 func finale_card() -> void:
@@ -700,7 +764,11 @@ func show_map(total: int, unlocked: int, stars: Dictionary, wing: String, finale
 	center.add_child(grid)
 	vb.add_child(center)
 	for n in range(1, total + 1):
-		grid.add_child(_tile(n, n <= unlocked, n == unlocked, int(stars.get("%s-%03d" % [wing, n], 0)), stars.has("%s-%03d" % [wing, n])))
+		var tile := _tile(n, n <= unlocked, n == unlocked, int(stars.get("%s-%03d" % [wing, n], 0)), stars.has("%s-%03d" % [wing, n]))
+		grid.add_child(tile)
+		# bonus rounds already played can be replayed from a small badge on their level
+		if Bonus.kind_for(n) != "" and "%s-%03d" % [wing, n] in SaveData.d["bonus_done"]:
+			tile.add_child(_replay_badge(n))
 	# the Grand Vault after the last level
 	var fv := button(T.s("finale_title"), true, "finale", null, 32, "lock-keyhole")
 	fv.disabled = unlocked <= total and not finale_open
@@ -709,6 +777,35 @@ func show_map(total: int, unlocked: int, stars: Dictionary, wing: String, finale
 	var fc2 := CenterContainer.new()
 	fc2.add_child(fv)
 	vb.add_child(fc2)
+
+
+func _replay_badge(n: int) -> Control:
+	var d := 54
+	var b := Button.new()
+	b.focus_mode = Control.FOCUS_NONE
+	b.custom_minimum_size = Vector2(d, d)
+	b.size = Vector2(d, d)
+	b.position = Vector2(-6, -8)
+	b.mouse_filter = Control.MOUSE_FILTER_PASS
+	for k in ["normal", "hover", "pressed", "disabled", "focus"]:
+		b.add_theme_stylebox_override(k, StyleBoxEmpty.new())
+	var m := TextureRect.new()
+	m.texture = Deco.medallion(d, "green")
+	m.set_anchors_preset(Control.PRESET_FULL_RECT)
+	m.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	b.add_child(m)
+	var ic := TextureRect.new()
+	ic.texture = Icons.tex(BONUS_ICONS.get(Bonus.kind_for(n), "gift"), 26, IVORY, 2.4)
+	ic.set_anchors_preset(Control.PRESET_FULL_RECT)
+	ic.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+	ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	b.add_child(ic)
+	b.button_down.connect(func(): _tap_scroll = _map_scroll.scroll_vertical if _map_scroll else 0)
+	b.pressed.connect(func():
+		if _map_scroll and absi(_map_scroll.scroll_vertical - _tap_scroll) > 12:
+			return
+		_press("bonus_replay", n))
+	return b
 
 
 ## A level medallion: brass when solved (with its stars), green enamel for the next one to play,
@@ -922,8 +1019,8 @@ func set_safe_prompt(dir: int, misses: int) -> void:
 	safe_plate.create_tween().tween_property(safe_plate, "scale", Vector2.ONE, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 
-func safe_prize_card(tier: String, rewards: Array) -> void:
-	var rows := [_title(T.s("safe_" + tier), 54)]
+func safe_prize_card(title: String, rewards: Array) -> void:
+	var rows := [_title(title, 54)]
 	for r in rewards:
 		rows.append(label(r, 32, INK, body_bold))
 	card(rows, [button(T.s("collect"), true, "safe_collect", null, 32, "coins")], 0.2)

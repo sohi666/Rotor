@@ -1,6 +1,6 @@
 extends Node
 ## Rotor 2.0 flow. Test hooks (after --):
-##   --scene=home|play|map|safe|finale|hall|settings|intro  --level=N  --unlock=N (not saved)
+##   --scene=home|play|map|safe|spin|rush|pick|finale|hall|settings|intro  --replay (bonus at 30%)  --level=N  --unlock=N (not saved)
 ##   --autoplay=SECONDS (plays the stored solution / cracks the safe)  --misses=N (safe)
 ##   --shot=PATH --shot-at=SECONDS --quit-at=SECONDS  --lang=en|fr  --fresh (ignore the save)
 ##   --vault-open (pretend the Montréal vault is open: treasure in the hall)
@@ -15,6 +15,8 @@ var vault: Vault
 var hall: Hall
 var play: Play
 var safe: Safe
+var spin: Spin
+var pick: Pick
 var font: Font
 var level := 1
 var finale_k := 0
@@ -38,6 +40,8 @@ func _ready() -> void:
 		SaveData.d["unlocked"][WING] = int(opts["unlock"])
 		for n in range(1, int(opts["unlock"])):
 			SaveData.d["stars"]["%s-%03d" % [WING, n]] = 3 if n % 4 else 2
+			if Bonus.kind_for(n) != "":
+				SaveData.d["bonus_done"].append("%s-%03d" % [WING, n])
 	if opts.has("vault-open"):
 		SaveData.d["finales"] = [WING]
 		SaveData.d["treasures"] = [WING]
@@ -58,6 +62,17 @@ func _ready() -> void:
 	add_child(safe)
 	safe.progress.connect(_on_safe_progress)
 	safe.opened.connect(_on_safe_opened)
+	spin = Spin.new()
+	add_child(spin)
+	spin.changed.connect(_on_spin_changed)
+	spin.stopped.connect(_on_spin_stopped)
+	spin.finished_all.connect(_on_spin_done)
+	pick = Pick.new()
+	add_child(pick)
+	pick.progress.connect(_on_pick_progress)
+	pick.opened.connect(_on_pick_opened)
+	play.rush_paid.connect(_on_rush_paid)
+	play.rush_over.connect(_on_rush_over)
 	level = mini(SaveData.unlocked(WING), Levels.count(WING))
 	if opts.has("level"):
 		level = int(opts["level"])
@@ -69,6 +84,9 @@ func _ready() -> void:
 			show_map()
 		"safe":
 			start_safe()
+		"spin", "rush", "pick":
+			# a level whose bonus is this kind: 10 spin, 15 rush, 20 pick (5 is the safe)
+			start_bonus({"spin": 10, "rush": 15, "pick": 20}[opts["scene"]], opts.has("replay"))
 		"finale":
 			start_finale()
 		"hall":
@@ -79,6 +97,10 @@ func _ready() -> void:
 		"intro":
 			show_home()
 			ui.show_wing_intro()
+		"card":
+			# the bonus offer card: --scene=card --card=spin|rush|pick|safe
+			show_home()
+			ui.bonus_card(opts.get("card", "spin"))
 		_:
 			show_home()
 
@@ -91,6 +113,10 @@ func toast(text: String) -> void:
 
 func _use_vault() -> void:
 	safe.stop()
+	spin.stop()
+	pick.stop()
+	for n in [spin, pick]:
+		n.set_process_unhandled_input(false)
 	if hall and is_instance_valid(hall):
 		hall.queue_free()
 		hall = null
@@ -205,24 +231,162 @@ func _next_after_level() -> void:
 	var first := _pending_first
 	_pending_first = false
 	var key := "%s-%03d" % [WING, level]
-	if first and level % 10 == 5 and not key in SaveData.d["bonus_done"]:
+	var kind := Bonus.kind_for(level)
+	if first and kind != "" and not key in SaveData.d["bonus_done"]:
 		SaveData.d["bonus_done"].append(key)
 		SaveData.save()
-		ui.bonus_card()
+		_bonus_level = level
+		ui.bonus_card(kind)
 		return
-	if level >= Levels.count(WING):
+	_continue_after(level)
+
+
+## Where play goes after level n (and its bonus): the next level, or the Grand Vault after the last.
+func _continue_after(n: int) -> void:
+	if n >= Levels.count(WING):
 		if not WING in SaveData.d["finales"]:
 			ui.finale_card()
 		else:
 			show_map()
 		return
-	start_level(level + 1)
+	start_level(n + 1)
+
+
+# ------------------------------------------------------------------------------------ bonus rounds
+
+var _bonus_kind := ""
+var _bonus_level := 0
+var _bonus_replay := false
+var _bonus_rewards := []
+
+
+## Start the bonus round that follows level `n` (Bonus.kind_for). A replay (from the level map)
+## pays Bonus.REPLAY_SHARE and returns to the map.
+func start_bonus(n: int, replay := false) -> void:
+	_bonus_level = n
+	_bonus_kind = Bonus.kind_for(n)
+	_bonus_replay = replay
+	if _bonus_kind == "safe":
+		start_safe()
+		return
+	mode = "bonus"
+	_use_vault()
+	safe.set_process_unhandled_input(false)
+	play.set_process_unhandled_input(_bonus_kind == "rush")
+	spin.set_process_unhandled_input(_bonus_kind == "spin")
+	pick.set_process_unhandled_input(_bonus_kind == "pick")
+	if play.dial and is_instance_valid(play.dial) and _bonus_kind != "rush":
+		play.dial.queue_free()
+	var seed := int(SaveData.d["safes"]) * 31 + n
+	match _bonus_kind:
+		"spin":
+			ui.show_bonus_hud(T.s("spin_title"), T.s("spin_help"), T.s("spin_stop"), "spin_stop")
+			spin.start(vault, font, seed)
+			if opts.has("autoplay"):
+				spin.autoplay(float(opts["autoplay"]))
+		"rush":
+			ui.show_bonus_hud(T.s("rush_title"), T.s("rush_help"))
+			play.start_rush(vault, font, seed)
+			_on_rush_paid(0, 0, 0)
+			if opts.has("autoplay"):
+				_rush_autoplay(float(opts["autoplay"]))
+		"pick":
+			ui.show_bonus_hud(T.s("pick_title"), T.s("pick_help"))
+			pick.start(vault)
+			if opts.has("autoplay"):
+				pick.autoplay(float(opts["autoplay"]), int(opts.get("misses", "0")))
+
+
+func _on_spin_changed(n: int, rings_left: int) -> void:
+	ui.set_bonus_info(T.s("spin_info", [n, Bonus.SPINS, spin.total]))
+
+
+func _on_spin_stopped(n: int, matches: int, coins: int, total: int) -> void:
+	ui.set_bonus_info(T.s("spin_info", [n, Bonus.SPINS, total]))
+	toast(T.s("spin_jackpot", coins) if matches >= 8 else T.s("spin_result", [matches, coins]))
+
+
+func _on_spin_done(total: int) -> void:
+	_bonus_prize(T.s("spin_title"), [total, 0, 0])
+
+
+func _on_rush_paid(coins: int, spokes: int, total: int) -> void:
+	if mode != "bonus":
+		return
+	ui.set_bonus_info(T.s("rush_info", [play.turns_left(), total]))
+	if spokes > 0:
+		toast(T.s("rush_paid", [spokes, coins]))
+
+
+func _on_rush_over(total: int) -> void:
+	_bonus_prize(T.s("rush_title"), [maxi(total, 10), 0, 0])
+
+
+func _on_pick_progress(pin_n: int, misses: int) -> void:
+	ui.set_bonus_info(T.s("pick_info", [mini(pin_n + 1, Bonus.PICK_PINS), Bonus.PICK_PINS, misses]))
+
+
+func _on_pick_opened(tier: String, rewards: Array) -> void:
+	_bonus_prize(T.s("safe_" + tier), rewards)
+
+
+## Test hook: Golden Rush plays the first clearing turn it finds each time.
+func _rush_autoplay(secs: float) -> void:
+	while mode == "bonus" and play.rush and not play.finished:
+		await get_tree().create_timer(secs).timeout
+		if play.busy:
+			continue
+		var done := false
+		for r in play.rules.R:
+			for d in range(1, play.rules.S):
+				var c := play.rules.copy()
+				c.turn(r, d)
+				if c.pins_left() < play.rules.pins_left():
+					play.turn(r, d)
+					done = true
+					break
+			if done:
+				break
+		if not done:
+			play.turn(0, 1)
+
+
+## The prize card for any round; replays get Bonus.REPLAY_SHARE.
+func _bonus_prize(title: String, rewards: Array) -> void:
+	_bonus_rewards = Bonus.replay_rewards(rewards) if _bonus_replay else rewards
+	var lines := ["● %d" % _bonus_rewards[0]]
+	if _bonus_rewards[1] > 0:
+		lines.append("%s +%d" % [T.s("hint"), _bonus_rewards[1]])
+	if _bonus_rewards[2] > 0:
+		lines.append("%s +%d" % [T.s("undo"), _bonus_rewards[2]])
+	if _bonus_replay:
+		lines.append(T.s("replay_share"))
+	ui.safe_prize_card(title, lines)
+
+
+func _collect_bonus() -> void:
+	SaveData.d["coins"] = int(SaveData.d["coins"]) + int(_bonus_rewards[0])
+	SaveData.d["hints"] = int(SaveData.d["hints"]) + int(_bonus_rewards[1])
+	SaveData.d["undos"] = int(SaveData.d["undos"]) + int(_bonus_rewards[2])
+	if _bonus_kind == "safe":
+		SaveData.d["safes"] = int(SaveData.d["safes"]) + 1
+	SaveData.save()
+	Sfx.play("coin4")
+	_leave_bonus()
+
+
+func _leave_bonus() -> void:
+	if _bonus_replay:
+		show_map()
+	else:
+		_continue_after(_bonus_level)
 
 
 # ------------------------------------------------------------------------------------ safecracker
 
 func start_safe() -> void:
 	mode = "safe"
+	_bonus_kind = "safe"
 	_use_vault()
 	play.set_process_unhandled_input(false)
 	safe.set_process_unhandled_input(true)
@@ -246,27 +410,8 @@ func _on_safe_progress(step: int, misses: int) -> void:
 		ui.set_safe_prompt(0, misses)
 
 
-var _safe_rewards := []
-
-
 func _on_safe_opened(tier: String, rewards: Array) -> void:
-	_safe_rewards = rewards
-	var lines := ["● %d" % rewards[0]]
-	if rewards[1] > 0:
-		lines.append("%s +%d" % [T.s("hint"), rewards[1]])
-	if rewards[2] > 0:
-		lines.append("%s +%d" % [T.s("undo"), rewards[2]])
-	ui.safe_prize_card(tier, lines)
-
-
-func _collect_safe() -> void:
-	SaveData.d["coins"] = int(SaveData.d["coins"]) + int(_safe_rewards[0])
-	SaveData.d["hints"] = int(SaveData.d["hints"]) + int(_safe_rewards[1])
-	SaveData.d["undos"] = int(SaveData.d["undos"]) + int(_safe_rewards[2])
-	SaveData.d["safes"] = int(SaveData.d["safes"]) + 1
-	SaveData.save()
-	Sfx.play("coin4")
-	start_level(mini(level + 1, Levels.count(WING)))
+	_bonus_prize(T.s("safe_" + tier), rewards)
 
 
 # ------------------------------------------------------------------------------------ grand vault
@@ -443,15 +588,19 @@ func _on_action(name: String, arg: Variant) -> void:
 			start_level(level)
 		"bonus_play":
 			ui.close_card()
-			start_safe()
+			start_bonus(_bonus_level)
 		"bonus_skip":
 			ui.close_card()
-			start_level(mini(level + 1, Levels.count(WING)))
-		"safe_skip":
-			start_level(mini(level + 1, Levels.count(WING)))
+			_continue_after(_bonus_level)
+		"bonus_replay":
+			start_bonus(int(arg), true)
+		"safe_skip", "round_skip":
+			_leave_bonus()
+		"spin_stop":
+			spin.stop_next()
 		"safe_collect":
 			ui.close_card()
-			_collect_safe()
+			_collect_bonus()
 		"finale_start":
 			ui.close_card()
 			start_finale()

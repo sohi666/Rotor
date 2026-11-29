@@ -9,6 +9,7 @@ Plan and phases: docs in the claude.ai project, rotor/GODOT_2.0_PROPOSAL.md.
 npx tsx tools/gen_levels.ts                          # data/levels.json from the 1.0 TS engine (tools/engine)
 npx tsx tools/gen_levels.ts --from=81 --to=100      # fill part of the per-level cache (5-ring levels take minutes)
 godot --headless --script tests/test_hints.gd        # hints win from every single stray turn
+godot --headless --script tests/test_bonus.gd        # bonus rotation, Ring Rush scoring, Rush refills, Pick timing
 godot --headless --script tests/test_rules.gd        # replays every stored solution through rules.gd
 xvfb-run godot --path . --resolution 540x1170 -- --fresh --scene=play --level=11 --shot=out.png --shot-at=2.5
 xvfb-run godot --path . --resolution 540x1170 -- --fresh --scene=finale --unlock=31 --autoplay=0.35 --shot=f.png --shot-at=19
@@ -16,7 +17,8 @@ xvfb-run godot --path . --resolution 540x1170 -- --fresh --vault-open --scene=ha
 xvfb-run godot --path . --resolution 1024x1024 --script tools/render_icon.gd   # assets/icon.png
 git push -f origin HEAD:godot-release                # build: TestFlight + Play track from release.json
 ```
-Scenes: home, play, map, safe, finale, hall, settings, intro (the Montréal entrance). Hooks: --level, --unlock, --autoplay=S,
+Scenes: home, play, map, safe, spin, rush, pick, finale, hall, settings, intro (the Montréal entrance),
+card (--card=KIND: a bonus offer). --replay plays a bonus at the replay share. Hooks: --level, --unlock, --autoplay=S,
 --misses=N, --lang=fr, --fresh (ignore the save), --vault-open. Renders in a sandbox run at ~2 fps
 (llvmpipe), so --shot-at is wall-clock time, not game frames.
 
@@ -29,6 +31,11 @@ Scenes: home, play, map, safe, finale, hall, settings, intro (the Montréal entr
   `Mats.marble`, bolts, keyed marbles in gold crowns, padlocks). The hub stays below the ring tops
   so inner marbles are never hidden; one marble size for every ring.
 - `play.gd` input, turns, budget, undo, hint (rewinds to the stored solution's path).
+- Bonus rounds (`bonus.gd`): after the first clear of every 5th level, rotating safe (5, 25, ...),
+  spin (10, 30, ...), rush (15, ...), pick (20, ...); none can be lost, the prize is on the offer card.
+  Played rounds replay from a badge on their level in the map for 30% of the coins (no hints/undos).
+  `spin.gd` Ring Rush (Sohrab's idea: spin and stop the rings), Golden Rush is `Play.start_rush`
+  (1.0's refilling board), `pick.gd` Tumbler Pick.
 - `safe.gd` Safecracker (1.0 rules). The HUD shows a big TURN RIGHT / TURN LEFT plate (as 1.0's
   heading); arrows around the dial were tried and dropped as distracting (Nov 29). `treasures.gd` the Mount Royal Egg. `hall.gd` Treasure Hall.
 - `fx.gd` particles (Cargo Swing's Burst). Effects in the vault use real meshes (gem shards, gold
