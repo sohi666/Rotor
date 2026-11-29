@@ -10,6 +10,9 @@ npx tsx tools/gen_levels.ts                          # data/levels.json from the
 npx tsx tools/gen_levels.ts --from=81 --to=100      # fill part of the per-level cache (5-ring levels take minutes)
 godot --headless --script tests/test_hints.gd        # hints win from every single stray turn
 godot --headless --script tests/test_bonus.gd        # bonus rotation, Ring Rush scoring, Rush refills, Pick timing
+godot --headless --script tests/test_sand.gd         # sand settles the same as the TS engine (npx tsx tools/sand_fixture.ts)
+npx tsx tools/gen_levels.ts --wing=cairo --finale    # one wing's Grand Vault locks into the cache
+git push -f origin HEAD:levels-run                   # factory on many runners (tools/levels-request.json, levels.yml)
 godot --headless --script tests/test_rules.gd        # replays every stored solution through rules.gd
 xvfb-run godot --path . --resolution 540x1170 -- --fresh --scene=play --level=11 --shot=out.png --shot-at=2.5
 xvfb-run godot --path . --resolution 540x1170 -- --fresh --scene=finale --unlock=31 --autoplay=0.35 --shot=f.png --shot-at=19
@@ -17,12 +20,23 @@ xvfb-run godot --path . --resolution 540x1170 -- --fresh --vault-open --scene=ha
 xvfb-run godot --path . --resolution 1024x1024 --script tools/render_icon.gd   # assets/icon.png
 git push -f origin HEAD:godot-release                # build: TestFlight + Play track from release.json
 ```
+Hooks also: --wing=ID (play that wing), --hall-focus=N.
 Scenes: home, play, map, safe, spin, rush, pick, finale, hall, settings, intro (the Montréal entrance),
 card (--card=KIND: a bonus offer). --replay plays a bonus at the replay share. Hooks: --level, --unlock, --autoplay=S,
 --misses=N, --lang=fr, --fresh (ignore the save), --vault-open. Renders in a sandbox run at ~2 fps
 (llvmpipe), so --shot-at is wall-clock time, not game frames.
 
 ## Layout
+- Wings (`src/game/wings.gd`): Montréal, then Cairo (opens after Montréal level 50). Each has its
+  pictures, room look (Poly Haven slugs, HDRI, trim/slab metals), ring palette and hub enamel
+  (Dial.palette/hub_enamel), music, treasure (Treasures.make: egg, scarab) and first-visit intro
+  (SaveData "intros"). main.gd's WING is the current wing (SaveData "wing"); the home card's arrows
+  switch wings (set_wing). Progress, stars and bonus keys are all prefixed by wing id.
+- Cairo's sand (`sand: true` levels): after a clear, every marble rolls along its ring toward the
+  bottom spoke (S/2) until blocked; the top spoke is the crest; new lines cascade. Ring pin counts
+  never change (marbles falling *between* rings would make boards unwinnable: every ring must empty
+  together). Same code in tools/engine/board.ts settleSand and Rules.settle_sand; the solver keys
+  sand boards without rotation symmetry. Dial.roll animates it; Play plays cascades wave by wave.
 - `src/engine/rules.gd` mirrors tools/engine/board.ts exactly (1.0's rules). `levels.gd` loads the JSON.
 - `src/game/vault.gd` the Montréal room (CC0 Poly Haven textures in assets/textures, HDRIs in
   assets/hdri; fetched on GitHub by .github/workflows/assets.yml from tools/assets/request.json).

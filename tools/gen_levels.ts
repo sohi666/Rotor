@@ -134,8 +134,9 @@ const CACHE = 'tools/.levels-cache';
 const arg = (k: string) => process.argv.find((a) => a.startsWith(`--${k}=`))?.split('=')[1];
 const FROM = Number(arg('from') ?? 1);
 const TO = Number(arg('to') ?? 1e9);
-const PART = arg('from') !== undefined || arg('to') !== undefined;
+const PART = arg('from') !== undefined || arg('to') !== undefined || process.argv.includes('--finale');
 const ONLY_WING = arg('wing');
+const FINALE_ONLY = process.argv.includes('--finale');
 
 function build(spec: Spec, seedKey: string, id: string, n: number) {
   mkdirSync(CACHE, { recursive: true });
@@ -145,7 +146,9 @@ function build(spec: Spec, seedKey: string, id: string, n: number) {
     const c = JSON.parse(readFileSync(file, 'utf8'));
     if (c.sig === sig) return c.level;
   }
-  if (PART && (n < FROM || n > TO || id.includes('finale') || (ONLY_WING && !id.startsWith(ONLY_WING + '-')))) return null;
+  const wrongWing = ONLY_WING !== undefined && !id.startsWith(ONLY_WING + '-');
+  if (FINALE_ONLY && (wrongWing || !id.includes('finale'))) return null;
+  if (PART && !FINALE_ONLY && (n < FROM || n > TO || id.includes('finale') || wrongWing)) return null;
   const level = make(spec, seedKey, id, n);
   writeFileSync(file, JSON.stringify({ sig, level }));
   return level;
