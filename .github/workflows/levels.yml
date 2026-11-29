@@ -1,0 +1,55 @@
+name: Generate levels
+
+# The level factory on many runners at once (5-ring and sand levels take minutes each to prove).
+# Push a commit to branch levels-run; tools/levels-request.json says which wing and levels.
+# Each job fills tools/.levels-cache for its slice and uploads it; download the artifacts into
+# tools/.levels-cache locally, then `npx tsx tools/gen_levels.ts` assembles data/levels.json.
+on:
+  push:
+    branches: [levels-run]
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      slices: ${{ steps.p.outputs.slices }}
+      wing: ${{ steps.p.outputs.wing }}
+    steps:
+      - uses: actions/checkout@v6
+      - id: p
+        run: |
+          python3 - >>"$GITHUB_OUTPUT" <<'PY'
+          import json
+          r = json.load(open("tools/levels-request.json"))
+          size = int(r.get("slice", 5))
+          slices = []
+          for a, b in r["ranges"]:
+              for s in range(a, b + 1, size):
+                  slices.append({"from": s, "to": min(b, s + size - 1)})
+          print("slices=" + json.dumps(slices))
+          print("wing=" + r["wing"])
+          PY
+
+  generate:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        slice: ${{ fromJson(needs.plan.outputs.slices) }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - run: npm ci || npm install
+      - run: npx tsx tools/gen_levels.ts --wing=${{ needs.plan.outputs.wing }} --from=${{ matrix.slice.from }} --to=${{ matrix.slice.to }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: levels-${{ needs.plan.outputs.wing }}-${{ matrix.slice.from }}
+          path: tools/.levels-cache/
+          retention-days: 5
