@@ -14,6 +14,8 @@ export interface GenSpec {
   link?: 'same' | 'counter';
   wilds?: number;
   lock?: boolean;
+  /** Cairo: marbles roll down their ring after a clear. */
+  sand?: boolean;
   /** Accept only levels whose optimal turn count is in this range. */
   par: [number, number];
   /** Minimum (greedy turns − par): forces levels that reward planning. */
@@ -75,7 +77,7 @@ export function difficultyScore(par: number, greedy: number, optFirst: number, f
 /** Try one random board; returns a solver-verified candidate or null. */
 export function tryGenerate(spec: GenSpec, rng: Rng): Candidate | null {
   const { rings, links, locks } = buildRings(spec, rng);
-  const state = fromDef({ spokes: spec.spokes, rings, links, locks });
+  const state = fromDef({ spokes: spec.spokes, rings, links, locks, sand: spec.sand });
   if (findClears(state.cells, state.R, state.S).length) return null; // no free clears at start
   const res = solve(state, { maxStates: spec.maxStates ?? 250_000, maxDepth: spec.par[1] });
   if (res.status !== 'solved' || res.par < spec.par[0] || res.par > spec.par[1]) return null;
@@ -89,6 +91,7 @@ export function tryGenerate(spec: GenSpec, rng: Rng): Candidate | null {
       rings: ringsToStrings(state),
       ...(links.length ? { links } : {}),
       ...(locks.length ? { locks } : {}),
+      ...(spec.sand ? { sand: true } : {}),
       par: res.par,
       solution: res.path.map((m) => [m.ring, m.d] as [number, number]),
       difficulty: difficultyScore(res.par, greedy, res.optimalFirstMoves, res.firstMoves, spec.rings),
@@ -116,5 +119,6 @@ export function twistsOf(spec: GenSpec): Twist[] {
   if (spec.link === 'counter') t.push('counter');
   if (spec.wilds) t.push('wild');
   if (spec.lock) t.push('lock');
+  if (spec.sand) t.push('sand');
   return t;
 }

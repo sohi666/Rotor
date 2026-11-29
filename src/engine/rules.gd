@@ -21,6 +21,7 @@ var cells := PackedByteArray()
 var locked := 0
 var lock_order: Array = []
 var links: Array = []   # [driver, follower, dir]
+var sand := false       # Cairo: after a clear, marbles roll down their ring (settle_sand)
 
 
 static func color_of(v: int) -> int:
@@ -71,6 +72,7 @@ static func from_def(def: Dictionary) -> Rules:
 		b.locked |= 1 << int(r)
 	for l in def.get("links", []):
 		b.links.append([int(l[0]), int(l[1]), int(l[2])])
+	b.sand = bool(def.get("sand", false))
 	return b
 
 
@@ -82,6 +84,7 @@ func copy() -> Rules:
 	b.locked = locked
 	b.lock_order = lock_order
 	b.links = links
+	b.sand = sand
 	return b
 
 
@@ -178,16 +181,33 @@ func turn(ring: int, d: int) -> Dictionary:
 		var base: int = m[0] * S
 		for p in S:
 			next[base + (p + m[1]) % S] = cells[base + p]
-	var cleared := find_clears(next, R, S)
+	# clear; with sand the marbles then roll down and new lines clear too (a cascade).
+	# "burst" is the first wave; "steps" are the later ones, each {falls, burst}.
+	var cleared := []
 	var keys := 0
 	var burst := []
-	for p in cleared:
-		for r in R:
-			var i: int = r * S + p
-			if is_key(next[i]):
-				keys += 1
-			burst.append([r, p, next[i]])
-			next[i] = EMPTY
+	var steps := []
+	for wave in 16:
+		var now := find_clears(next, R, S)
+		var wave_burst := []
+		for p in now:
+			cleared.append(p)
+			for r in R:
+				var i: int = r * S + p
+				if is_key(next[i]):
+					keys += 1
+				wave_burst.append([r, p, next[i]])
+				next[i] = EMPTY
+		if wave == 0:
+			burst = wave_burst
+		elif not steps.is_empty():
+			steps[-1]["burst"] = wave_burst
+		if now.is_empty() or not sand:
+			break
+		var falls := settle_sand(next, R, S)
+		if falls.is_empty():
+			break
+		steps.append({"falls": falls, "burst": []})
 	var unlocked := []
 	for r in lock_order:
 		if keys == 0:
@@ -197,7 +217,37 @@ func turn(ring: int, d: int) -> Dictionary:
 			unlocked.append(r)
 			keys -= 1
 	cells = next
-	return {"moved": moved, "cleared": cleared, "unlocked": unlocked, "burst": burst}
+	return {"moved": moved, "cleared": cleared, "unlocked": unlocked, "burst": burst, "steps": steps}
+
+
+## Cairo's sand (tools/engine/board.ts settleSand, line for line): every marble rolls along its
+## ring toward the bottom spoke S/2 until the next slot is taken or a bolt; the top spoke is the
+## crest. Marbles nearest the bottom move first. Changes `c`; returns [[ring, from, to], ...].
+static func settle_sand(c: PackedByteArray, rr: int, ss: int) -> Array:
+	var out := []
+	var half := ss / 2
+	for r in rr:
+		var base := r * ss
+		for side in [1, -1]:
+			var order := []
+			if side == 1:
+				for p in range(half - 1, 0, -1):
+					order.append(p)
+			else:
+				for p in range(half + 1, ss):
+					order.append(p)
+			for p in order:
+				var v := c[base + p]
+				if v == EMPTY or v == BOLT:
+					continue
+				var q: int = p
+				while q != half and c[base + q + side] == EMPTY:
+					q += side
+				if q != p:
+					c[base + q] = v
+					c[base + p] = EMPTY
+					out.append([r, p, q])
+	return out
 
 
 func pins_left() -> int:

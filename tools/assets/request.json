@@ -1,6 +1,24 @@
 {
-  "textures": ["marble_01", "dark_wood", "rosewood_veneer1", "fine_grained_wood", "metal_plate", "metal_plate_02", "velour_velvet", "herringbone_parquet", "leather_red_02"],
-  "hdris": ["ballroom", "reading_room", "brown_photostudio_02"],
+  "textures": [
+    "marble_01",
+    "dark_wood",
+    "rosewood_veneer1",
+    "fine_grained_wood",
+    "metal_plate",
+    "metal_plate_02",
+    "velour_velvet",
+    "herringbone_parquet",
+    "leather_red_02",
+    "sandstone_blocks_08",
+    "large_sandstone_blocks_01",
+    "sandstone_cracks"
+  ],
+  "hdris": [
+    "ballroom",
+    "reading_room",
+    "brown_photostudio_02",
+    "small_cave"
+  ],
   "res": "1k",
   "hdri_res": "1k"
 }

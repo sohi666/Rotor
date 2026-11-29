@@ -53,7 +53,7 @@ export function cellToChar(v: number): string {
 // Construction / serialization
 // ---------------------------------------------------------------------------
 
-export function fromDef(def: Pick<LevelDef, 'spokes' | 'rings' | 'links' | 'locks'>): GameState {
+export function fromDef(def: Pick<LevelDef, 'spokes' | 'rings' | 'links' | 'locks' | 'sand'>): GameState {
   const R = def.rings.length;
   const S = def.spokes;
   const cells = new Int8Array(R * S);
@@ -64,7 +64,7 @@ export function fromDef(def: Pick<LevelDef, 'spokes' | 'rings' | 'links' | 'lock
   const lockOrder = def.locks ?? [];
   let locked = 0;
   for (const r of lockOrder) locked |= 1 << r;
-  return { R, S, cells, locked, lockOrder, links: def.links ?? [] };
+  return { R, S, cells, locked, lockOrder, links: def.links ?? [], ...(def.sand ? { sand: true } : {}) };
 }
 
 export function ringsToStrings(state: GameState): string[] {
@@ -151,14 +151,22 @@ export function applyTurn(state: GameState, ring: number, d: number): TurnResult
     const base = m.ring * S;
     for (let p = 0; p < S; p++) cells[base + ((p + m.d) % S)] = state.cells[base + p];
   }
-  const cleared = findClears(cells, R, S);
+  const cleared: number[] = [];
   let keys = 0;
-  for (const p of cleared) {
-    for (let r = 0; r < R; r++) {
-      const i = r * S + p;
-      if (isKey(cells[i])) keys++;
-      cells[i] = EMPTY;
+  // clear; with sand, marbles then roll down and any new lines clear too (a cascade)
+  for (let wave = 0; wave < 16; wave++) {
+    const now = findClears(cells, R, S);
+    if (!now.length) break;
+    for (const p of now) {
+      cleared.push(p);
+      for (let r = 0; r < R; r++) {
+        const i = r * S + p;
+        if (isKey(cells[i])) keys++;
+        cells[i] = EMPTY;
+      }
     }
+    if (!state.sand) break;
+    settleSand(cells, R, S);
   }
   let locked = state.locked;
   const unlocked: number[] = [];
@@ -171,11 +179,43 @@ export function applyTurn(state: GameState, ring: number, d: number): TurnResult
     }
   }
   return {
-    state: { R, S, cells, locked, lockOrder: state.lockOrder, links: state.links },
+    state: { R, S, cells, locked, lockOrder: state.lockOrder, links: state.links, ...(state.sand ? { sand: true } : {}) },
     moved,
     cleared,
     unlocked,
   };
+}
+
+/**
+ * Cairo's sand: every marble rolls along its ring toward the bottom spoke (S/2) until the next
+ * slot is taken or is a bolt. The top spoke is the crest and stays put. Marbles nearest the bottom
+ * move first, so they stack. Ring pin counts never change, so the board stays winnable in principle.
+ * Returns the moves [ring, from, to]. Mirrored exactly by Rules.settle_sand (rules.gd).
+ */
+export function settleSand(cells: Int8Array, R: number, S: number): [number, number, number][] {
+  const out: [number, number, number][] = [];
+  const half = S / 2;
+  for (let r = 0; r < R; r++) {
+    const base = r * S;
+    // right side 1..half-1 rolls to higher p; left side half+1..S-1 rolls to lower p
+    for (const side of [1, -1]) {
+      const order: number[] = [];
+      if (side === 1) for (let p = half - 1; p >= 1; p--) order.push(p);
+      else for (let p = half + 1; p <= S - 1; p++) order.push(p);
+      for (const p of order) {
+        const v = cells[base + p];
+        if (v === EMPTY || v === BOLT) continue;
+        let q = p;
+        while (q !== half && cells[base + q + side] === EMPTY) q += side;
+        if (q !== p) {
+          cells[base + q] = v;
+          cells[base + p] = EMPTY;
+          out.push([r, p, q]);
+        }
+      }
+    }
+  }
+  return out;
 }
 
 export function pinsLeft(state: GameState): number {
@@ -237,7 +277,8 @@ export function canonicalKey(state: GameState): string {
     doubled.push(s + s);
   }
   let best = '';
-  for (let g = 0; g < S; g++) {
+  // a whole-board rotation is the same puzzle, except with sand (down is a fixed direction)
+  for (let g = 0; g < (state.sand ? 1 : S); g++) {
     let k = '';
     for (let r = 0; r < R; r++) k += doubled[r].substr(g, S);
     if (g === 0 || k < best) best = k;

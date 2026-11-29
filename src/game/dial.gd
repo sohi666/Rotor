@@ -290,6 +290,33 @@ func apply(res: Dictionary) -> Array:
 	return popped
 
 
+## Cairo's sand: roll marbles along their rings ([[ring, from spoke, to spoke], ...], in the
+## order Rules.settle_sand moved them), remapping the slots. Returns the longest roll in seconds.
+func roll(falls: Array) -> float:
+	var longest := 0.0
+	for f in falls:
+		var r: int = f[0]
+		var from: int = f[1]
+		var to: int = f[2]
+		var n: Node3D = _slot_of[r][from]
+		_slot_of[r][from] = null
+		_slot_of[r][to] = n
+		if not n:
+			continue
+		var a0 := float(posmod(from - int(_offset[r]), rules.S))
+		var steps := absi(to - from)
+		var a1 := a0 + float(to - from)
+		var dur := 0.12 + 0.07 * steps
+		longest = maxf(longest, dur)
+		var rad := hub + band * (r + 0.5)
+		var z := n.position.z
+		var tw := n.create_tween()
+		tw.tween_method(func(k: float):
+			var a := PI / 2.0 - TAU * k / rules.S
+			n.position = Vector3(cos(a) * rad, sin(a) * rad, z), a0, a1, dur).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	return longest
+
+
 func unlock_ring(r: int) -> void:
 	if not _locks.has(r):
 		return

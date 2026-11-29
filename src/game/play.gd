@@ -180,7 +180,23 @@ func turn(ring: int, n: int, group := []) -> void:
 	if not popped.is_empty():
 		busy = true
 		await get_tree().create_timer(0.16).timeout
-		_burst(popped, res["cleared"].size())
+		_burst(popped, res["burst"].size() / maxi(1, rules.R))
+		# Cairo's sand: the marbles roll down, and any new lines burst in turn (a cascade)
+		for st in res.get("steps", []):
+			await get_tree().create_timer(0.3).timeout
+			var t := dial.roll(st["falls"])
+			Sfx.play("ratchet", -10.0, 1.4)
+			Sfx.buzz("tick")
+			await get_tree().create_timer(t + 0.05).timeout
+			var more := []
+			for b in st["burst"]:
+				var mn: Node3D = dial._slot_of[b[0]][b[1]]
+				dial._slot_of[b[0]][b[1]] = null
+				if mn:
+					more.append([mn, b[2]])
+			if not more.is_empty():
+				Sfx.play("combo2")
+				_burst(more, st["burst"].size() / maxi(1, rules.R))
 		for r in res["unlocked"]:
 			dial.unlock_ring(r)
 			Sfx.play("key")

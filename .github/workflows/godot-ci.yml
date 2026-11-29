@@ -29,3 +29,5 @@ jobs:
         run: $GODOT_BIN --headless --script tests/test_hints.gd
       - name: Bonus rounds
         run: $GODOT_BIN --headless --script tests/test_bonus.gd
+      - name: Sand settles the same in the game and the level factory
+        run: $GODOT_BIN --headless --script tests/test_sand.gd

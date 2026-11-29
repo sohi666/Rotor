@@ -39,6 +39,8 @@ export interface LevelDef {
    */
   rings: string[];
   links?: Link[];
+  /** Cairo's sand (see GameState.sand). */
+  sand?: boolean;
   /** Rings that start locked; each cleared key unlocks the next ring in this list. */
   locks?: number[];
   /** Optimal number of turns (solver-verified). */
@@ -53,7 +55,7 @@ export interface LevelDef {
   difficulty: number;
 }
 
-export type Twist = 'basics' | 'bolt' | 'link' | 'wild' | 'counter' | 'lock';
+export type Twist = 'basics' | 'bolt' | 'link' | 'wild' | 'counter' | 'lock' | 'sand';
 
 export interface GameState {
   readonly R: number;
@@ -65,6 +67,8 @@ export interface GameState {
   /** Order in which locked rings are released by keys. */
   readonly lockOrder: readonly number[];
   readonly links: readonly Link[];
+  /** Cairo's sand: after a clear, marbles roll down their ring toward the bottom spoke. */
+  readonly sand?: boolean;
 }
 
 export interface TurnResult {
