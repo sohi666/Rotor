@@ -90,6 +90,7 @@ func toast(text: String) -> void:
 # ------------------------------------------------------------------------------------ worlds
 
 func _use_vault() -> void:
+	safe.stop()
 	if hall and is_instance_valid(hall):
 		hall.queue_free()
 		hall = null

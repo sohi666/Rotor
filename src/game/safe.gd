@@ -101,6 +101,18 @@ func start(v: Vault, seed: int, font: Font) -> void:
 	progress.emit(step, misses)
 
 
+## Leave the bonus round: take the safe's dial, knob and index marker off the door, so the next
+## lock is not built on top of them.
+func stop() -> void:
+	finished = true
+	_dragging = false
+	for n in [dial, _marker]:
+		if n and is_instance_valid(n):
+			n.queue_free()
+	dial = null
+	_marker = null
+
+
 static func make_combo(seed: int) -> Array:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = seed * 2654435761
