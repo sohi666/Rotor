@@ -52,4 +52,6 @@ jobs:
         with:
           name: levels-${{ needs.plan.outputs.wing }}-${{ matrix.slice.from }}
           path: tools/.levels-cache/
+          include-hidden-files: true   # the cache folder starts with a dot
+          if-no-files-found: error
           retention-days: 5
