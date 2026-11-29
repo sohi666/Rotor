@@ -626,8 +626,9 @@ func wing_open_card(w: String) -> void:
 	var name := T.s("wing_" + w)
 	card([label(T.s("wing_open_title"), 26, INK_SOFT, body_bold),
 		banner(str(Wings.get_data(w)["entrance"]), 300, 0.5, name, T.s("wing_" + w + "_sub")),
-		_body(T.s("wing_open_body_" + w))],
-		[button(T.s("keep_playing"), false, "wing_stay", null, 28), button(T.s("travel_to", name), true, "wing_go", w, 30, "chevron-right")], 0.5)
+		_body(T.s("wing_open_body_" + w)),
+		button(T.s("travel_to", name), true, "wing_go", w, 32, "chevron-right"),
+		button(T.s("keep_playing"), false, "wing_stay", null, 28)], [], 0.5)
 
 
 func treasure_card() -> void:

@@ -27,11 +27,16 @@ card (--card=KIND: a bonus offer). --replay plays a bonus at the replay share. H
 (llvmpipe), so --shot-at is wall-clock time, not game frames.
 
 ## Layout
-- Wings (`src/game/wings.gd`): Montréal, then Cairo (opens after Montréal level 50). Each has its
+- Wings (`src/game/wings.gd`): Montréal, Cairo (opens after Montréal 50), Kyoto (after Cairo 50). Each has its
   pictures, room look (Poly Haven slugs, HDRI, trim/slab metals), ring palette and hub enamel
   (Dial.palette/hub_enamel), music, treasure (Treasures.make: egg, scarab) and first-visit intro
   (SaveData "intros"). main.gd's WING is the current wing (SaveData "wing"); the home card's arrows
   switch wings (set_wing). Progress, stars and bonus keys are all prefixed by wing id.
+- Kyoto's paired rings are 1.0's links (driver -> follower, +1 same way, -1 geared): glowing chevrons
+  on both rings (jade same / gold geared, Dial._add_link). Hint repair plans undo strayed rings inner
+  first carrying each turn to linked partners (Play._restore). A wing that opens gets a card once
+  (SaveData "announced"); the first wing never does.
+- Runway pictures can carry made-up lettering (Kyoto's plaque was painted out): check before use.
 - Cairo's sand (`sand: true` levels): after a clear, every marble rolls along its ring toward the
   bottom spoke (S/2) until blocked; the top spoke is the crest; new lines cascade. Ring pin counts
   never change (marbles falling *between* rings would make boards unwinnable: every ring must empty

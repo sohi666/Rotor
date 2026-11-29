@@ -311,6 +311,8 @@ func _announce_wing(after: int) -> bool:
 	for w in Wings.ORDER:
 		if w == WING or w in done or not Wings.is_open(w) or not Levels.wing(w):
 			continue
+		if (Wings.get_data(w)["opens"] as Array).is_empty():
+			continue   # the first wing is never "new"
 		if w in SaveData.d.get("intros", []):
 			continue
 		done.append(w)

@@ -42,7 +42,15 @@
   - **Treasure:** the Scarab of Thebes.
   - **Mechanic, "sand":** after a clear, marbles roll down their own ring toward the bottom, and new lines cascade.
     - This replaces the proposal's "pins fall one ring inward". That version would make boards unwinnable, because every ring must empty together.
-- **Next:** Sohrab tests Cairo. After that: Kyoto (paired rings), 1.0 progress carry-over, and the Daily Lock.
+- **Build 2010:** coins burst from the vault after every bonus round, and a "new wing is open" card replaces a message that was easy to miss.
+- **Phase B, wing 3, Kyoto (build 2011):**
+  - **Opens:** after Cairo level 50.
+  - **Levels:** 100, plus a three-lock Grand Vault, all with paired rings. 1.0's links are shown as glowing chevrons: jade for the same direction, gold for gears.
+  - **Look:** cedar and tatami room, a black-lacquer door, gold and lacquer rings, and a jade hub.
+  - **Art and music:** Runway pictures (a storehouse door and a lacquered puzzle-box gate), with the made-up plaque lettering painted out, and a 60 s koto loop.
+  - **Treasure:** the Crane Fan of Kyoto.
+- **ElevenLabs credits:** nearly used up (Nov 29). Only one Kyoto take fitted, so later wings need a top-up or another music source.
+- **Next:** Sohrab tests Kyoto. Then the 1.0 progress carry-over and the Daily Lock, or the next wings (Prague, Venice, Cusco).
 
 ---
 
@@ -62,7 +70,7 @@ The player is a travelling locksmith who opens the world's legendary vaults. Eac
 |---|---|---|---|
 | 1. Montréal | Art Deco bank vault | brushed brass, steel, walnut | core rules and bolts (from 1.0) |
 | 2. Cairo | Tomb gate | sandstone, gold leaf, lapis | **Sand**: after a clear, marbles roll down their ring toward the bottom; new lines cascade (built Nov 29) |
-| 3. Kyoto | Puzzle-box cabinet | black lacquer, jade, cedar | **Paired rings**: two rings that only turn together (plus the 1.0 gears) |
+| 3. Kyoto | Puzzle-box cabinet | black lacquer, jade, cedar | **Paired rings**: turning one ring turns its partner, the same way or geared the other way (built Nov 29) |
 | 4. Prague | Astronomical clock | bronze, blue enamel, star map | **Clock pins**: move one notch after every turn, a predictable moving obstacle |
 | 5. Venice | Doge's treasury | marble, Murano glass | **Mirror pins**: copy the colour of the opposite spoke |
 | 6. Cusco | Inca sun gate | gold, obsidian | **Sun spoke**: one spoke only unlocks when it faces the sun at the top |

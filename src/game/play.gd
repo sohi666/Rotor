@@ -383,19 +383,14 @@ func _repair(k: int, left: int) -> Variant:
 	var plans := []
 	# merged: the path's next ring absorbs its own stray turn
 	var first: Array = rest[0]
-	var merged := []
-	for r in rules.R:
-		if off[r] != 0 and r != first[0]:
-			merged.append([r, posmod(-off[r], rules.S)])
-	var fd := posmod(first[1] - off[first[0]], rules.S)
+	var mr := _restore(off, int(first[0]))
+	var merged: Array = mr[0]
+	var fd := posmod(int(first[1]) - int(mr[1][first[0]]), rules.S)
 	if fd != 0:
 		merged.append([first[0], fd])
 	merged.append_array(rest.slice(1))
 	plans.append(merged)
-	var plain := []
-	for r in rules.R:
-		if off[r] != 0:
-			plain.append([r, posmod(-off[r], rules.S)])
+	var plain: Array = _restore(off)[0]
 	plain.append_array(rest)
 	plans.append(plain)
 	for plan in plans:
@@ -412,6 +407,21 @@ func _repair(k: int, left: int) -> Variant:
 			_plan_at = history.size()
 			return plan[0]
 	return null
+
+
+## Turns that put strayed rings back, inner ring first. A linked ring drags its partner along
+## (Kyoto), so each turn's effect on the others is carried forward. Returns [moves, offsets left].
+func _restore(off_in: Array, skip := -1) -> Array:
+	var off := off_in.duplicate()
+	var out := []
+	for r in rules.R:
+		if r == skip or int(off[r]) == 0:
+			continue
+		var d := posmod(-int(off[r]), rules.S)
+		out.append([r, d])
+		for g in rules.group_mult(r):
+			off[g[0]] = posmod(int(off[g[0]]) + d * int(g[1]), rules.S)
+	return [out, off]
 
 
 func _show_hint(ring: int, cw: bool) -> void:
