@@ -6,7 +6,7 @@
  * 1.0 players cleared 200 levels in a day, so 2.0 climbs faster: planning gaps from level 6,
  * turn budgets from level 11, a "lock master" every 10th level.
  */
-import { writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { generate, twistsOf, type GenSpec } from './engine/generator';
 import { hashString } from './engine/rng';
 
@@ -75,7 +75,30 @@ const FINALE: Spec[] = [
   { rings: 4, spokes: 8, colors: 4, pins: 4, bolts: 2, par: [7, 8], minGap: 2, budgetSlack: 2, maxStates: 800_000 },
 ];
 
+// Each level is cached by id + spec (tools/.levels-cache, not committed) so a long run can be
+// resumed or split: `npx tsx tools/gen_levels.ts --from=51 --to=100` fills part of the cache,
+// a plain run then assembles data/levels.json from it.
+const CACHE = 'tools/.levels-cache';
+const arg = (k: string) => process.argv.find((a) => a.startsWith(`--${k}=`))?.split('=')[1];
+const FROM = Number(arg('from') ?? 1);
+const TO = Number(arg('to') ?? 1e9);
+const PART = arg('from') !== undefined || arg('to') !== undefined;
+
 function build(spec: Spec, seedKey: string, id: string, n: number) {
+  mkdirSync(CACHE, { recursive: true });
+  const file = `${CACHE}/${id}.json`;
+  const sig = JSON.stringify(spec) + seedKey;
+  if (existsSync(file)) {
+    const c = JSON.parse(readFileSync(file, 'utf8'));
+    if (c.sig === sig) return c.level;
+  }
+  if (PART && (n < FROM || n > TO || id.includes('finale'))) return null;
+  const level = make(spec, seedKey, id, n);
+  writeFileSync(file, JSON.stringify({ sig, level }));
+  return level;
+}
+
+function make(spec: Spec, seedKey: string, id: string, n: number) {
   const t0 = Date.now();
   const c = generate(spec, hashString(seedKey));
   const budget = spec.budgetSlack ? c.def.par + spec.budgetSlack : 0;
@@ -95,5 +118,9 @@ const out = {
     finale: FINALE.map((s, i) => build(s, `${w.id}-finale-${i + 1}`, `${w.id}-finale-${i + 1}`, i + 1)),
   })),
 };
-writeFileSync('data/levels.json', JSON.stringify(out, null, 1) + '\n');
-process.stderr.write('wrote data/levels.json\n');
+if (PART) {
+  process.stderr.write(`cached levels ${FROM}-${TO}\n`);
+} else {
+  writeFileSync('data/levels.json', JSON.stringify(out, null, 1) + '\n');
+  process.stderr.write('wrote data/levels.json\n');
+}
