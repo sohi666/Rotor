@@ -105,6 +105,11 @@ func _ready() -> void:
 		"intro":
 			show_home()
 			ui.show_wing_intro()
+		"tester":
+			show_home()
+			ui.show_tester()
+			if opts.has("tester-unlock"):
+				_on_action("tester_unlock", null)
 		"card":
 			# the bonus offer card: --scene=card --card=spin|rush|pick|safe
 			show_home()
@@ -601,6 +606,22 @@ func _on_action(name: String, arg: Variant) -> void:
 				ui.show_wing_intro()
 				return
 			start_level(SaveData.unlocked(WING))
+		"tester_unlock":
+			# every wing open and every level playable (stars and treasures untouched)
+			for w in Wings.ORDER:
+				if Levels.wing(w):
+					SaveData.d["unlocked"][w] = maxi(SaveData.unlocked(w), Levels.count(w))
+			SaveData.save()
+			ui.close_card()
+			toast(T.s("tester_done"))
+			show_home()
+		"tester_rich":
+			SaveData.d["coins"] = int(SaveData.d["coins"]) + 1000
+			SaveData.d["hints"] = int(SaveData.d["hints"]) + 10
+			SaveData.d["undos"] = int(SaveData.d["undos"]) + 10
+			SaveData.save()
+			ui.update_coins()
+			toast(T.s("tester_done"))
 		"wing_go":
 			ui.close_card()
 			set_wing(str(arg))

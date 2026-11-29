@@ -935,8 +935,38 @@ func show_settings(slide := true) -> void:
 	lang.alignment = BoxContainer.ALIGNMENT_CENTER
 	rows.append(lang)
 	rows.append(_rule())
-	rows.append(label("Rotor %s · Consultation Behtoyi Inc." % ProjectSettings.get_setting("application/config/version"), 22, INK_SOFT))
+	# the version line: 7 quick taps open the tester tools (as in Cargo Swing)
+	var ver := Button.new()
+	ver.text = "Rotor %s · Consultation Behtoyi Inc." % ProjectSettings.get_setting("application/config/version")
+	ver.flat = true
+	ver.focus_mode = Control.FOCUS_NONE
+	ver.add_theme_font_override("font", body_font)
+	ver.add_theme_font_size_override("font_size", 22)
+	_colors(ver, INK_SOFT)
+	for k in ["normal", "hover", "pressed", "focus"]:
+		ver.add_theme_stylebox_override(k, StyleBoxEmpty.new())
+	ver.pressed.connect(func():
+		var now := Time.get_ticks_msec()
+		_ver_taps = _ver_taps + 1 if now - _ver_last < 700 else 1
+		_ver_last = now
+		if _ver_taps >= 7:
+			_ver_taps = 0
+			show_tester())
+	rows.append(ver)
 	card(rows, [button(T.s("close"), true, "close", null, 32, "x")], 0.45, slide)
+
+
+var _ver_taps := 0
+var _ver_last := 0
+
+
+## Tester tools (hidden behind 7 taps on the version line): open every wing and level, top up.
+func show_tester() -> void:
+	Sfx.play("key")
+	card([_title(T.s("tester_title"), 46), _body(T.s("tester_body")),
+		button(T.s("tester_unlock"), true, "tester_unlock", null, 28, "lock-keyhole"),
+		button(T.s("tester_rich"), false, "tester_rich", null, 28, "coins"),
+		button(T.s("close"), false, "close", null, 28, "x")], [], 0.5, false)
 
 
 func _row_icon(name: String) -> TextureRect:

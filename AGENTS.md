@@ -20,7 +20,9 @@ xvfb-run godot --path . --resolution 540x1170 -- --fresh --vault-open --scene=ha
 xvfb-run godot --path . --resolution 1024x1024 --script tools/render_icon.gd   # assets/icon.png
 git push -f origin HEAD:godot-release                # build: TestFlight + Play track from release.json
 ```
-Hooks also: --wing=ID (play that wing), --hall-focus=N.
+Hooks also: --wing=ID (play that wing), --hall-focus=N, --scene=tester.
+On a device: 7 quick taps on the version line in Settings open the tester tools (open every wing
+and level; +1000 coins, +10 hints, +10 undos).
 Scenes: home, play, map, safe, spin, rush, pick, finale, hall, settings, intro (the Montréal entrance),
 card (--card=KIND: a bonus offer). --replay plays a bonus at the replay share. Hooks: --level, --unlock, --autoplay=S,
 --misses=N, --lang=fr, --fresh (ignore the save), --vault-open. Renders in a sandbox run at ~2 fps
