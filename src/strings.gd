@@ -62,6 +62,11 @@ const EN := {
 	"need_coins": "Not enough coins",
 	"hint_cost": "Hint",
 	"stars_total": "%d stars",
+	"wing_enter": "Enter the vault",
+	"wing_intro": "Old Montréal, winter 1927. Behind the bronze doors of the bank on Rue Saint-Jacques waits a vault no locksmith has opened.",
+	"turn_right": "TURN RIGHT", "turn_left": "TURN LEFT",
+	"safe_steps": "Number %d of 3",
+	"version": "Version %s",
 }
 
 const FR := {
@@ -124,6 +129,11 @@ const FR := {
 	"need_coins": "Pas assez de pièces",
 	"hint_cost": "Indice",
 	"stars_total": "%d étoiles",
+	"wing_enter": "Entrer dans la chambre forte",
+	"wing_intro": "Vieux-Montréal, hiver 1927. Derrière les portes de bronze de la banque de la rue Saint-Jacques attend une chambre forte qu’aucun serrurier n’a ouverte.",
+	"turn_right": "TOURNEZ À DROITE", "turn_left": "TOURNEZ À GAUCHE",
+	"safe_steps": "Chiffre %d sur 3",
+	"version": "Version %s",
 }
 
 

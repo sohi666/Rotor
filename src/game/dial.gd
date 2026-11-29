@@ -1,15 +1,18 @@
 class_name Dial
 extends Node3D
-## The 3D lock: concentric brass rings turning around a hub, gems in the slots, steel bolts in
-## blocked slots, keyed gems set in gold, padlocked rings. It only draws and animates; the
+## The 3D lock: concentric brass rings turning around a hub, polished metal marbles in the slots,
+## steel bolts in blocked slots, keyed marbles set in gold crowns, padlocked rings. It only draws and animates; the
 ## rules live in Rules. Lies in the XY plane facing +Z, spoke 0 at the top, clockwise.
 
 signal turned(ring: int, d: int)
 
 const PIN_COLORS := [Color("#E5483B"), Color("#2F5FD0"), Color("#F2A93B"), Color("#3FA34D"), Color("#9B4DC9"), Color("#F07AA8")]
-## Each colour has its own cut, so colour is never the only cue (same order as PIN_COLORS):
-## round ruby, triangle sapphire, hexagon topaz, square emerald, rhombus amethyst, shield rose quartz.
-const CUTS := [[24, 1.0, 0.0], [3, 1.0, 0.0], [6, 1.0, 0.0], [4, 1.0, PI / 4.0], [4, 1.35, 0.0], [5, 1.0, 0.0]]
+## Each colour has its own inlaid symbol (1.0's set), so colour is never the only cue:
+## red circle, blue triangle, amber square, green diamond, purple plus, pink star.
+
+## Marble finishes: the pin colours tuned for coloured metal (amber goes lemon-gold so it stands
+## off the brass rings).
+const MARBLE_COLORS := [Color("#E8392C"), Color("#2A63E0"), Color("#F7CF3A"), Color("#2FB35A"), Color("#9A4FE0"), Color("#FF7FB8")]
 
 const RING_COLORS := [Color(0.88, 0.69, 0.38), Color(0.47, 0.36, 0.25), Color(0.86, 0.66, 0.36), Color(0.42, 0.34, 0.27)]
 
@@ -81,55 +84,65 @@ func _slot_pos(r: int, p: int) -> Vector3:
 	return Vector3(cos(a) * rad, sin(a) * rad, 0.095)
 
 
+## Marble radius for a ring: as big as the band and the spacing allow, never reaching the hub.
+## One size for every ring (as 1.0 did), so the inner marbles read as well as the outer ones.
+func marble_size(_r := 0) -> float:
+	var inner := hub + band * 0.5
+	var size := minf(minf(band * 0.43, TAU * inner / rules.S * 0.42), 0.12)
+	return minf(size, band * 0.5 - 0.012)
+
+
 func _make_cell(r: int, p: int, v: int) -> Node3D:
 	if v == Rules.EMPTY:
 		return null
 	var n := Node3D.new()
 	n.position = _slot_pos(r, p)
 	ring_nodes[r].add_child(n)
-	var size := minf(minf(band * 0.42, 0.13 * 8.0 / rules.S + 0.03), 0.105)
+	var size := marble_size(r)
 	if v == Rules.BOLT:
 		var m := MeshInstance3D.new()
 		m.mesh = Meshes.bolt(size * 0.95)
 		m.material_override = Mats.metal(Color(0.62, 0.64, 0.68), 0.32)
 		n.add_child(m)
 		return n
+	var ball := MeshInstance3D.new()
+	var sm := SphereMesh.new()
+	sm.radius = size
+	sm.height = size * 2.0
+	sm.radial_segments = 40
+	sm.rings = 20
+	ball.mesh = sm
+	ball.position.z = size * 0.32
+	n.add_child(ball)
 	if v == Rules.WILD:
-		var g := MeshInstance3D.new()
-		g.mesh = Meshes.gem(24, size, 0.45, 0.75, 0.55)
-		g.material_override = Mats.gem(Color(0.92, 0.95, 1.0), 0.45)
-		n.add_child(g)
-		_setting(n, size, Color(0.85, 0.87, 0.9))
+		ball.material_override = Mats.marble(Color(0.92, 0.92, 0.95), 5, size, true)
+		_socket(n, size, Color(0.85, 0.87, 0.9))
 		return n
 	var c := Rules.color_of(v)
-	var cut: Array = CUTS[c]
-	var gem := MeshInstance3D.new()
-	gem.mesh = Meshes.gem(cut[0], size, 0.42, 0.72, 0.55, cut[1], cut[2])
-	gem.material_override = Mats.gem(PIN_COLORS[c])
-	n.add_child(gem)
+	ball.material_override = Mats.marble(MARBLE_COLORS[c], c, size)
 	if Rules.is_key(v):
-		_setting(n, size * 1.12, Color(1.0, 0.82, 0.38), true)
+		_socket(n, size * 1.08, Color(1.0, 0.82, 0.38), true)
 	else:
-		_setting(n, size, Color(0.83, 0.66, 0.4))
+		_socket(n, size, RING_COLORS[r % RING_COLORS.size()].darkened(0.45))
 	return n
 
 
-## A metal collet the gem sits in; keyed gems get a raised gold crown setting with a key bow.
-func _setting(parent: Node3D, size: float, col: Color, key := false) -> void:
+## The cup a marble sits in; keyed marbles get a raised gold crown with six prongs.
+func _socket(parent: Node3D, size: float, col: Color, key := false) -> void:
 	var m := MeshInstance3D.new()
-	m.mesh = Meshes.ring(size * 0.98, size * (1.22 if key else 1.12), 0.035 if key else 0.022, 0.008, 32)
-	m.position.z = -0.012
-	m.material_override = Mats.metal(col, 0.2)
+	m.mesh = Meshes.ring(size * 0.86, size * (1.24 if key else 1.12), 0.05 if key else 0.03, 0.01, 40)
+	m.position.z = -0.004
+	m.material_override = Mats.metal(col, 0.22 if key else 0.4)
 	parent.add_child(m)
 	if key:
 		for i in 6:
 			var prong := MeshInstance3D.new()
-			var sm := SphereMesh.new()
-			sm.radius = size * 0.12
-			sm.height = size * 0.24
-			prong.mesh = sm
-			var a := TAU * i / 6.0
-			prong.position = Vector3(cos(a), sin(a), 0) * size * 1.1 + Vector3(0, 0, 0.03)
+			var pm := SphereMesh.new()
+			pm.radius = size * 0.14
+			pm.height = size * 0.28
+			prong.mesh = pm
+			var a := TAU * i / 6.0 + PI / 6.0
+			prong.position = Vector3(cos(a), sin(a), 0) * size * 1.02 + Vector3(0, 0, size * 0.5)
 			prong.material_override = Mats.metal(col, 0.15)
 			parent.add_child(prong)
 
@@ -161,34 +174,48 @@ func _add_lock(r: int) -> void:
 	_locks[r] = lock
 
 
+## A low hub that never rises above the rings (so the inner marbles stay in view): a knurled
+## brass collar around a green enamel face that shows the turns left in ivory numerals.
 func _build_hub() -> void:
-	var knob := MeshInstance3D.new()
-	var p := PackedVector2Array()
-	for i in 9:   # domed cap: catches the light from every side
-		var t := float(i) / 8.0
-		p.append(Vector2(0.001 + hub * 0.8 * sin(t * PI / 2.0), 0.12 + 0.1 * cos(t * PI / 2.0)))
-	p.append_array([Vector2(hub * 0.88, 0.1), Vector2(hub * 0.92, 0.05), Vector2(hub - 0.01, 0.03), Vector2(hub - 0.01, -0.05)])
+	var collar := MeshInstance3D.new()
+	var p := PackedVector2Array([Vector2(hub * 0.7, 0.088), Vector2(hub * 0.78, 0.095), Vector2(hub - 0.03, 0.088),
+		Vector2(hub - 0.018, 0.07), Vector2(hub - 0.018, -0.03)])
 	p.reverse()
-	knob.mesh = Meshes.lathe(p, 96, hub)
-	knob.material_override = Mats.brushed(Color(0.9, 0.72, 0.4), 0.16, 0.35)
-	add_child(knob)
-	# knurled grip: small teeth around the knob's rim
-	for i in 36:
-		var a := TAU * i / 36.0
+	collar.mesh = Meshes.lathe(p, 96, hub)
+	collar.material_override = Mats.brushed(Color(0.9, 0.72, 0.4), 0.18, 0.35)
+	add_child(collar)
+	for i in 48:   # knurled edge
+		var a := TAU * i / 48.0
 		var t := MeshInstance3D.new()
 		var bm := BoxMesh.new()
-		bm.size = Vector3(0.018, 0.03, 0.09)
+		bm.size = Vector3(0.012, 0.014, 0.05)
 		t.mesh = bm
-		t.position = Vector3(cos(a), sin(a), 0) * (hub * 0.9) + Vector3(0, 0, 0.09)
+		t.position = Vector3(cos(a), sin(a), 0) * (hub - 0.017) + Vector3(0, 0, 0.045)
 		t.rotation.z = a
-		t.material_override = Mats.metal(Color(0.78, 0.6, 0.32), 0.3)
+		t.material_override = Mats.metal(Color(0.62, 0.47, 0.24), 0.35)
 		add_child(t)
+	var face := MeshInstance3D.new()
+	var cm := CylinderMesh.new()
+	cm.top_radius = hub * 0.7
+	cm.bottom_radius = hub * 0.7
+	cm.height = 0.02
+	cm.radial_segments = 64
+	face.mesh = cm
+	face.rotation.x = PI / 2.0
+	face.position.z = 0.082
+	var enamel := StandardMaterial3D.new()
+	enamel.albedo_color = Color(0.09, 0.24, 0.19)
+	enamel.roughness = 0.12
+	enamel.clearcoat_enabled = true
+	enamel.clearcoat = 1.0
+	face.material_override = enamel
+	add_child(face)
 	hub_label = Label3D.new()
 	hub_label.font = _font
 	hub_label.font_size = 96
-	hub_label.pixel_size = 0.0021
-	hub_label.position = Vector3(0, -0.005, 0.235)
-	hub_label.modulate = Color(0.16, 0.1, 0.04)
+	hub_label.pixel_size = 0.0019
+	hub_label.position = Vector3(0, -0.004, 0.094)
+	hub_label.modulate = Color(0.98, 0.93, 0.8)
 	hub_label.outline_size = 0
 	hub_label.shaded = false
 	add_child(hub_label)

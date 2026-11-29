@@ -1,6 +1,6 @@
 extends Node
 ## Rotor 2.0 flow. Test hooks (after --):
-##   --scene=home|play|map|safe|finale|hall|settings  --level=N  --unlock=N (not saved)
+##   --scene=home|play|map|safe|finale|hall|settings|intro  --level=N  --unlock=N (not saved)
 ##   --autoplay=SECONDS (plays the stored solution / cracks the safe)  --misses=N (safe)
 ##   --shot=PATH --shot-at=SECONDS --quit-at=SECONDS  --lang=en|fr  --fresh (ignore the save)
 ##   --vault-open (pretend the Montréal vault is open: treasure in the hall)
@@ -76,6 +76,9 @@ func _ready() -> void:
 		"settings":
 			show_home()
 			ui.show_settings()
+		"intro":
+			show_home()
+			ui.show_wing_intro()
 		_:
 			show_home()
 
@@ -210,7 +213,10 @@ func start_safe() -> void:
 	safe.set_process_unhandled_input(true)
 	if play.dial and is_instance_valid(play.dial):
 		play.dial.queue_free()
-	safe.start(vault, int(SaveData.d["safes"]) + 7, load("res://assets/fonts/JosefinSans[wght].ttf"))
+	var numerals := FontVariation.new()
+	numerals.base_font = load("res://assets/fonts/JosefinSans[wght].ttf")
+	numerals.variation_opentype = {TextServerManager.get_primary_interface().name_to_tag("wght"): 600}
+	safe.start(vault, int(SaveData.d["safes"]) + 7, numerals)
 	ui.show_safe_hud()
 	_on_safe_progress(0, 0)
 	if opts.has("autoplay"):
@@ -220,9 +226,9 @@ func start_safe() -> void:
 func _on_safe_progress(step: int, misses: int) -> void:
 	ui.set_safe_lamps(step)
 	if step < 3:
-		ui.set_safe_prompt(T.s("safe_dir_right") if Safe.DIRS[step] > 0 else T.s("safe_dir_left"), misses)
+		ui.set_safe_prompt(Safe.DIRS[step], misses)
 	else:
-		ui.set_safe_prompt("", misses)
+		ui.set_safe_prompt(0, misses)
 
 
 var _safe_rewards := []
@@ -342,6 +348,15 @@ func _on_action(name: String, arg: Variant) -> void:
 			ui.close_card()
 			show_home()
 		"play":
+			if not SaveData.d.get("intro_seen", false):
+				ui.show_wing_intro()
+				return
+			start_level(SaveData.unlocked(WING))
+		"intro_done":
+			SaveData.d["intro_seen"] = true
+			SaveData.save()
+			Sfx.play("key")
+			await ui.fade_out(0.45)
 			start_level(SaveData.unlocked(WING))
 		"map":
 			show_map()
@@ -362,11 +377,12 @@ func _on_action(name: String, arg: Variant) -> void:
 			SaveData.save()
 			if arg == "music":
 				Sfx.music(true)
-			ui.show_settings()
 		"lang":
-			SaveData.d["settings"]["lang"] = "fr" if SaveData.setting("lang") == "en" else "en"
+			if SaveData.setting("lang") == str(arg):
+				return
+			SaveData.d["settings"]["lang"] = str(arg)
 			SaveData.save()
-			ui.show_settings()
+			ui.show_settings(false)
 		"undo":
 			if play.history.is_empty():
 				return

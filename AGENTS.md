@@ -14,7 +14,7 @@ xvfb-run godot --path . --resolution 540x1170 -- --fresh --vault-open --scene=ha
 xvfb-run godot --path . --resolution 1024x1024 --script tools/render_icon.gd   # assets/icon.png
 git push -f origin HEAD:godot-release                # build: TestFlight + Play track from release.json
 ```
-Scenes: home, play, map, safe, finale, hall, settings. Hooks: --level, --unlock, --autoplay=S,
+Scenes: home, play, map, safe, finale, hall, settings, intro (the Montréal entrance). Hooks: --level, --unlock, --autoplay=S,
 --misses=N, --lang=fr, --fresh (ignore the save), --vault-open. Renders in a sandbox run at ~2 fps
 (llvmpipe), so --shot-at is wall-clock time, not game frames.
 
@@ -23,16 +23,26 @@ Scenes: home, play, map, safe, finale, hall, settings. Hooks: --level, --unlock,
 - `src/game/vault.gd` the Montréal room (CC0 Poly Haven textures in assets/textures, HDRIs in
   assets/hdri; fetched on GitHub by .github/workflows/assets.yml from tools/assets/request.json).
   Door on a hinge, a wall with a real round opening, the interior and treasure plinth behind it.
-- `dial.gd` the 3D lock (lathe rings, gem cuts per colour, bolts, keyed gems, padlocks).
+- `dial.gd` the 3D lock (lathe rings, polished metal marbles with 1.0's inlaid symbols via
+  `Mats.marble`, bolts, keyed marbles in gold crowns, padlocks). The hub stays below the ring tops
+  so inner marbles are never hidden; one marble size for every ring.
 - `play.gd` input, turns, budget, undo, hint (rewinds to the stored solution's path).
-- `safe.gd` Safecracker (1.0 rules). `treasures.gd` the Mount Royal Egg. `hall.gd` Treasure Hall.
+- `safe.gd` Safecracker (1.0 rules); glowing arrows circle the dial the way to turn, and the HUD
+  shows a big TURN RIGHT / TURN LEFT plate (as 1.0's heading). `treasures.gd` the Mount Royal Egg. `hall.gd` Treasure Hall.
 - `fx.gd` particles (Cargo Swing's Burst). Effects in the vault use real meshes (gem shards, gold
   coins): textured billboards drew plain squares there on the Compatibility renderer.
-- `src/ui/ui.gd` every 2D screen. `strings.gd` English then French. `save_data.gd` user://rotor2.json.
+- `src/ui/ui.gd` every 2D screen. `deco.gd` the Art Deco kit drawn as SVG (DPITexture, sharp at any
+  density): brass medallions, ivory cards in brass frames, green enamel buttons, switches, chips.
+  `icons.gd` Lucide icons (ISC) embedded as SVG strings. FontVariation axes need the int tag
+  (`name_to_tag("wght")`); a string key is silently ignored.
+- `assets/art/` wing pictures made with Runway (Cargo Swing's video.yml on the dodo-planet repo,
+  plan tools/art/rotor_wings.json there): the Montréal entrance (home card, first-visit intro) and
+  banking hall (level map, Grand Vault card). `strings.gd` English then French. `save_data.gd` user://rotor2.json.
 
 ## Rules that must not regress
 - Every stored level wins in exactly par turns under rules.gd (CI).
-- Colour is never the only cue: each gem colour has its own cut.
+- Colour is never the only cue: each marble colour has its own inlaid symbol (circle, triangle,
+  square, diamond, plus, star, as in 1.0).
 - No lives, no timers, no shop, no ads in 2.0. Rewards are shown before they're given.
 - iPad stays supported (1.0 supported it; App Store updates can't drop a device family).
 - Signing: EAS credentials from 1.0 (scripts/ci/eas_credentials.mjs), never new keys.

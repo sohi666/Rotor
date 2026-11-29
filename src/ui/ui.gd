@@ -1,15 +1,20 @@
 class_name Ui
 extends CanvasLayer
 ## Every 2D screen, built in code. Emits signals only; main.gd decides what happens.
+## Look: polished brass medallions with engraved icons over the 3D scene, ivory enamel cards in a
+## brass frame, banker's-green enamel for secondary buttons (Deco builds them all from SVG).
 
 signal action(name: String, arg: Variant)
 
-const IVORY := Color(0.96, 0.91, 0.8)
-const IVORY_DIM := Color(0.8, 0.74, 0.64)
-const BRASS := Color(0.86, 0.68, 0.38)
+const IVORY := Color(0.98, 0.94, 0.84)
+const IVORY_DIM := Color(0.88, 0.82, 0.71)
+const BRASS := Color(0.95, 0.78, 0.45)
 const BRASS_DARK := Color(0.5, 0.37, 0.18)
-const INK := Color(0.12, 0.08, 0.04)
-const PANEL := Color(0.07, 0.055, 0.045, 0.9)
+const INK := Color("#2B1A0A")
+const INK_SOFT := Color("#5C4730")
+const TITLE := Color("#7A4F14")
+const ART_ENTRANCE := "res://assets/art/montreal_entrance.jpg"
+const ART_HALL := "res://assets/art/montreal_hall.jpg"
 
 var title_font: Font
 var body_font: FontVariation
@@ -21,16 +26,20 @@ var hud_sub: Label
 var hud_par: Label
 var hud_turns: Label
 var coin_label: Label
-var undo_btn: Button
-var hint_btn: Button
+var undo_badge: Label
+var hint_badge: Label
 var toast: PanelContainer
 var toast_label: Label
 var modal: Control
 var safe_hud: Control
 var safe_lamps: Array[Panel] = []
-var safe_prompt: Label
+var safe_plate: PanelContainer
+var safe_dir_icon: TextureRect
+var safe_dir_label: Label
 var safe_misses: Label
 var safe_insets := Vector4.ZERO
+var _safe_dir := 0
+var _spin: Tween
 
 
 func _ready() -> void:
@@ -38,10 +47,12 @@ func _ready() -> void:
 	var base: Font = load("res://assets/fonts/JosefinSans[wght].ttf")
 	body_font = FontVariation.new()
 	body_font.base_font = base
-	body_font.variation_opentype = {"wght": 500}
+	# variation axes take the OpenType tag as an int ("wght" as a string is silently ignored)
+	var wght := TextServerManager.get_primary_interface().name_to_tag("wght")
+	body_font.variation_opentype = {wght: 500}
 	body_bold = FontVariation.new()
 	body_bold.base_font = base
-	body_bold.variation_opentype = {"wght": 700}
+	body_bold.variation_opentype = {wght: 700}
 	root = Control.new()
 	root.set_anchors_preset(Control.PRESET_FULL_RECT)
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -55,7 +66,8 @@ func _ready() -> void:
 
 # --------------------------------------------------------------------------------------- kit
 
-func label(text: String, size := 30, color := IVORY, font: Font = null, align := HORIZONTAL_ALIGNMENT_CENTER) -> Label:
+## `shadow` for text drawn straight over the 3D scene.
+func label(text: String, size := 30, color := IVORY, font: Font = null, align := HORIZONTAL_ALIGNMENT_CENTER, shadow := false) -> Label:
 	var l := Label.new()
 	l.text = text
 	l.add_theme_font_override("font", font if font else body_font)
@@ -64,59 +76,59 @@ func label(text: String, size := 30, color := IVORY, font: Font = null, align :=
 	l.horizontal_alignment = align
 	# only long text wraps; short labels in rows would otherwise wrap letter by letter
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART if text.length() > 30 else TextServer.AUTOWRAP_OFF
+	if shadow:
+		l.add_theme_color_override("font_outline_color", Color(0.08, 0.05, 0.02, 0.85))
+		l.add_theme_constant_override("outline_size", maxi(4, size / 7))
+		l.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.45))
+		l.add_theme_constant_override("shadow_offset_y", 3)
 	return l
 
 
-func panel_style(bg := PANEL, border := BRASS, radius := 22, width := 2) -> StyleBoxFlat:
-	var s := StyleBoxFlat.new()
-	s.bg_color = bg
-	s.border_color = border
-	s.set_border_width_all(width)
-	s.set_corner_radius_all(radius)
-	s.content_margin_left = 28
-	s.content_margin_right = 28
-	s.content_margin_top = 22
-	s.content_margin_bottom = 22
-	s.shadow_color = Color(0, 0, 0, 0.45)
-	s.shadow_size = 14
-	return s
+func _colors(b: Button, c: Color) -> void:
+	for k in ["font_color", "font_pressed_color", "font_hover_color", "font_focus_color", "font_hover_pressed_color", "font_disabled_color"]:
+		b.add_theme_color_override(k, c)
+	for k in ["icon_normal_color", "icon_pressed_color", "icon_hover_color", "icon_focus_color", "icon_hover_pressed_color", "icon_disabled_color"]:
+		b.add_theme_color_override(k, Color.WHITE)
 
 
-func button(text: String, primary := true, act := "", arg: Variant = null, size := 34) -> Button:
+## Pill button: brass with dark ink (primary) or green enamel with ivory (secondary).
+func button(text: String, primary := true, act := "", arg: Variant = null, size := 32, icon := "") -> Button:
+	var b := Button.new()
+	b.text = text
+	b.focus_mode = Control.FOCUS_NONE
+	b.custom_minimum_size = Vector2(0, 92)
+	b.add_theme_font_override("font", body_bold)
+	b.add_theme_font_size_override("font_size", size)
+	var kind := "brass" if primary else "green"
+	b.add_theme_stylebox_override("normal", Deco.pill(kind))
+	b.add_theme_stylebox_override("hover", Deco.pill(kind))
+	b.add_theme_stylebox_override("pressed", Deco.pill(kind, true))
+	b.add_theme_stylebox_override("disabled", Deco.pill(kind, true))
+	b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+	var fc := INK if primary else IVORY
+	_colors(b, fc)
+	if icon != "":
+		b.icon = Icons.tex(icon, 38, fc, 2.4)
+		b.add_theme_constant_override("h_separation", 12)
+	if act != "":
+		b.pressed.connect(func(): _press(act, arg))
+	return b
+
+
+## Small ivory chip button (Skip, language choice).
+func chip_button(text: String, act: String, arg: Variant = null, selected := false) -> Button:
 	var b := Button.new()
 	b.text = text
 	b.focus_mode = Control.FOCUS_NONE
 	b.add_theme_font_override("font", body_bold)
-	b.add_theme_font_size_override("font_size", size)
-	var n := StyleBoxFlat.new()
-	n.set_corner_radius_all(40)
-	n.content_margin_left = 34
-	n.content_margin_right = 34
-	n.content_margin_top = 16
-	n.content_margin_bottom = 14
-	if primary:
-		n.bg_color = BRASS
-		n.border_color = Color(1.0, 0.88, 0.6)
-		n.set_border_width_all(2)
-		n.shadow_color = Color(0, 0, 0, 0.4)
-		n.shadow_size = 8
-		for k in ["font_color", "font_pressed_color", "font_hover_color", "font_focus_color", "font_hover_pressed_color", "font_disabled_color"]:
-			b.add_theme_color_override(k, INK)
-	else:
-		n.bg_color = Color(0.1, 0.08, 0.06, 0.85)
-		n.border_color = BRASS
-		n.set_border_width_all(2)
-		for k in ["font_color", "font_pressed_color", "font_hover_color", "font_focus_color", "font_hover_pressed_color", "font_disabled_color"]:
-			b.add_theme_color_override(k, IVORY)
-	var p := n.duplicate()
-	p.bg_color = n.bg_color.darkened(0.18)
-	b.add_theme_stylebox_override("normal", n)
-	b.add_theme_stylebox_override("hover", n)
-	b.add_theme_stylebox_override("pressed", p)
-	b.add_theme_stylebox_override("disabled", p)
+	b.add_theme_font_size_override("font_size", 26)
+	var st: StyleBox = Deco.chip("green" if selected else "ivory")
+	b.custom_minimum_size = Vector2(0, 54)
+	for k in ["normal", "hover", "pressed", "disabled"]:
+		b.add_theme_stylebox_override(k, st)
 	b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
-	if act != "":
-		b.pressed.connect(func(): _press(act, arg))
+	_colors(b, IVORY if selected else INK)
+	b.pressed.connect(func(): _press(act, arg))
 	return b
 
 
@@ -125,47 +137,90 @@ func _press(act: String, arg: Variant) -> void:
 	action.emit(act, arg)
 
 
-func icon_button(text: String, act: String, size := 44) -> Button:
-	var b := button(text, false, act, null, size)
-	var n: StyleBoxFlat = b.get_theme_stylebox("normal").duplicate()
-	n.set_corner_radius_all(48)
-	n.content_margin_left = 22
-	n.content_margin_right = 22
-	n.content_margin_top = 10
-	n.content_margin_bottom = 8
-	b.add_theme_stylebox_override("normal", n)
-	b.add_theme_stylebox_override("hover", n)
-	return b
+## Round brass medallion with an engraved icon, a caption under it and an optional count badge.
+func medal(icon: String, caption: String, act: String, d := 108, face := "brass") -> VBoxContainer:
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", 2)
+	box.alignment = BoxContainer.ALIGNMENT_CENTER
+	var b := Button.new()
+	b.custom_minimum_size = Vector2(d, d)
+	b.focus_mode = Control.FOCUS_NONE
+	for k in ["normal", "hover", "pressed", "disabled", "focus"]:
+		b.add_theme_stylebox_override(k, StyleBoxEmpty.new())
+	var bg := TextureRect.new()
+	bg.texture = Deco.medallion(d, face)
+	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	b.add_child(bg)
+	var ic := TextureRect.new()
+	ic.texture = Icons.tex(icon, int(d * 0.42), INK if face == "brass" else IVORY, 2.5)
+	ic.set_anchors_preset(Control.PRESET_FULL_RECT)
+	ic.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+	ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	b.add_child(ic)
+	b.button_down.connect(func():
+		bg.texture = Deco.medallion(d, face, true)
+		ic.position.y = 2)
+	b.button_up.connect(func():
+		bg.texture = Deco.medallion(d, face)
+		ic.position.y = 0)
+	b.pressed.connect(func(): _press(act, null))
+	b.name = "Medal"
+	box.add_child(b)
+	if caption != "":
+		box.add_child(label(caption, 24, IVORY, body_bold, HORIZONTAL_ALIGNMENT_CENTER, true))
+	return box
 
 
-## Three brass stars, filled up to `n`.
-func stars_row(n: int, size := 64) -> HBoxContainer:
+## A count badge on a medal's top-right; returns its label.
+func _badge(m: VBoxContainer, d: int) -> Label:
+	var p := PanelContainer.new()
+	p.add_theme_stylebox_override("panel", Deco.badge())
+	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var l := label("0", 26, IVORY, body_bold)
+	l.custom_minimum_size = Vector2(30, 0)
+	p.add_child(l)
+	var b: Control = m.get_node("Medal")
+	b.add_child(p)
+	p.position = Vector2(d - 44, -10)
+	return l
+
+
+## Three stars, filled up to `n`.
+func stars_row(n: int, size := 64, gap := 14) -> HBoxContainer:
 	var h := HBoxContainer.new()
 	h.alignment = BoxContainer.ALIGNMENT_CENTER
-	h.add_theme_constant_override("separation", 14)
+	h.add_theme_constant_override("separation", gap)
 	for i in 3:
-		var l := label("★", size, BRASS if i < n else Color(0.3, 0.25, 0.2), title_font)
-		h.add_child(l)
+		var t := TextureRect.new()
+		if i < n:
+			t.texture = Icons.tex("star", size, Color("#7A4F14"), 1.4, Color("#E3AE45"))
+		else:
+			t.texture = Icons.tex("star", size, Color("#B9A57E"), 1.4, Color("#E6DAC0"))
+		h.add_child(t)
 	return h
 
 
 func coin_chip() -> PanelContainer:
 	var p := PanelContainer.new()
-	var s := panel_style(Color(0.08, 0.06, 0.04, 0.8), BRASS_DARK, 30, 2)
-	s.content_margin_left = 18
-	s.content_margin_right = 20
-	s.content_margin_top = 8
-	s.content_margin_bottom = 6
-	s.shadow_size = 0
-	p.add_theme_stylebox_override("panel", s)
-	coin_label = label("● %d" % int(SaveData.d["coins"]), 30, BRASS, body_bold)
-	p.add_child(coin_label)
+	p.add_theme_stylebox_override("panel", Deco.chip())
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 8)
+	var ic := TextureRect.new()
+	ic.texture = Icons.tex("coins", 30, TITLE, 2.2)
+	ic.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+	h.add_child(ic)
+	coin_label = label(str(int(SaveData.d["coins"])), 28, INK, body_bold)
+	h.add_child(coin_label)
+	p.add_child(h)
 	return p
 
 
 func update_coins() -> void:
 	if coin_label and is_instance_valid(coin_label):
-		coin_label.text = "● %d" % int(SaveData.d["coins"])
+		coin_label.text = str(int(SaveData.d["coins"]))
 
 
 func clear() -> void:
@@ -175,14 +230,19 @@ func clear() -> void:
 	modal = null
 	safe_hud = null
 	toast = null
+	undo_badge = null
+	hint_badge = null
+	if _spin:
+		_spin.kill()
+		_spin = null
 
 
 ## Soft dark gradients at the top and bottom so text reads over the brass and wood.
-func scrims(parent: Control, top := 300.0, bottom := 300.0) -> void:
+func scrims(parent: Control, top := 300.0, bottom := 300.0, strength := 0.7) -> void:
 	for up in [true, false]:
 		var g := Gradient.new()
 		g.offsets = PackedFloat32Array([0.0, 1.0])
-		g.colors = PackedColorArray([Color(0, 0, 0, 0.78), Color(0, 0, 0, 0.0)])
+		g.colors = PackedColorArray([Color(0, 0, 0, strength), Color(0, 0, 0, 0.0)])
 		var t := GradientTexture2D.new()
 		t.gradient = g
 		t.fill_from = Vector2(0.5, 0.0 if up else 1.0)
@@ -192,6 +252,7 @@ func scrims(parent: Control, top := 300.0, bottom := 300.0) -> void:
 		var r := TextureRect.new()
 		r.texture = t
 		r.stretch_mode = TextureRect.STRETCH_SCALE
+		r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		r.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		r.set_anchors_preset(Control.PRESET_TOP_WIDE if up else Control.PRESET_BOTTOM_WIDE)
 		if up:
@@ -210,6 +271,98 @@ func _bottom_margin() -> float:
 	return 28.0 + safe_insets.w
 
 
+## A picture cropped to `aspect` (w/h) around a vertical focus point (0 top .. 1 bottom).
+func _crop(path: String, aspect: float, focus_y := 0.5) -> Texture2D:
+	var tex: Texture2D = load(path)
+	var w := float(tex.get_width())
+	var h := w / aspect
+	var y := clampf(tex.get_height() * focus_y - h * 0.5, 0.0, tex.get_height() - h)
+	var a := AtlasTexture.new()
+	a.atlas = tex
+	a.region = Rect2(0, y, w, h)
+	return a
+
+
+## A rounded picture banner with a shaded foot for the title over it.
+func banner(path: String, h: int, focus_y: float, title := "", sub := "") -> Control:
+	var clip := Panel.new()
+	clip.custom_minimum_size = Vector2(0, h)
+	var st := StyleBoxFlat.new()
+	st.bg_color = Color.WHITE
+	st.set_corner_radius_all(18)
+	clip.add_theme_stylebox_override("panel", st)
+	clip.clip_children = CanvasItem.CLIP_CHILDREN_ONLY
+	clip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var tr := TextureRect.new()
+	tr.texture = _crop(path, 580.0 / h, focus_y)
+	tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	tr.set_anchors_preset(Control.PRESET_FULL_RECT)
+	clip.add_child(tr)
+	if title != "":
+		var g := Gradient.new()
+		g.colors = PackedColorArray([Color(0, 0, 0, 0), Color(0, 0, 0, 0.72)])
+		var gt := GradientTexture2D.new()
+		gt.gradient = g
+		gt.fill_from = Vector2(0.5, 0.35)
+		gt.fill_to = Vector2(0.5, 1.0)
+		var shade := TextureRect.new()
+		shade.texture = gt
+		shade.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		shade.stretch_mode = TextureRect.STRETCH_SCALE
+		shade.set_anchors_preset(Control.PRESET_FULL_RECT)
+		clip.add_child(shade)
+		var v := VBoxContainer.new()
+		v.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+		v.offset_bottom = -14
+		v.grow_vertical = Control.GROW_DIRECTION_BEGIN
+		v.add_theme_constant_override("separation", 0)
+		v.add_child(label(title, 54, IVORY, title_font, HORIZONTAL_ALIGNMENT_CENTER, true))
+		if sub != "":
+			v.add_child(label(sub, 24, IVORY_DIM, body_bold, HORIZONTAL_ALIGNMENT_CENTER, true))
+		clip.add_child(v)
+	# brass hairline frame over the picture
+	var fr := Panel.new()
+	var fs := StyleBoxFlat.new()
+	fs.draw_center = false
+	fs.border_color = Color("#B8873C")
+	fs.set_border_width_all(3)
+	fs.set_corner_radius_all(18)
+	fr.add_theme_stylebox_override("panel", fs)
+	fr.set_anchors_preset(Control.PRESET_FULL_RECT)
+	fr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var holder := Control.new()
+	holder.custom_minimum_size = Vector2(0, h)
+	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	clip.set_anchors_preset(Control.PRESET_FULL_RECT)
+	holder.add_child(clip)
+	holder.add_child(fr)
+	return holder
+
+
+func _top_bar(parent: Control, left: Control, mid: Control, right: Control) -> void:
+	var top := HBoxContainer.new()
+	top.set_anchors_preset(Control.PRESET_TOP_WIDE)
+	top.offset_left = 22
+	top.offset_right = -22
+	top.offset_top = _top_margin()
+	top.add_theme_constant_override("separation", 12)
+	parent.add_child(top)
+	for c in [left, mid, right]:
+		if c == null:
+			var sp := Control.new()
+			sp.custom_minimum_size = Vector2(84, 0)
+			top.add_child(sp)
+		else:
+			top.add_child(c)
+	if mid:
+		mid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	if left:
+		left.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	if right:
+		right.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+
+
 # --------------------------------------------------------------------------------------- play HUD
 
 func show_hud(title: String, sub: String, par: int, budget: int, undos: int, hints: int) -> void:
@@ -218,24 +371,14 @@ func show_hud(title: String, sub: String, par: int, budget: int, undos: int, hin
 	hud.set_anchors_preset(Control.PRESET_FULL_RECT)
 	hud.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(hud)
-	scrims(hud, 330, 260)
-	var top := HBoxContainer.new()
-	top.set_anchors_preset(Control.PRESET_TOP_WIDE)
-	top.offset_left = 22
-	top.offset_right = -22
-	top.offset_top = _top_margin()
-	top.add_theme_constant_override("separation", 12)
-	hud.add_child(top)
-	top.add_child(icon_button("⌂", "home"))
+	scrims(hud, 330, 300)
 	var mid := VBoxContainer.new()
-	mid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	mid.add_theme_constant_override("separation", 0)
-	hud_title = label(title, 44, IVORY, title_font)
-	hud_sub = label(sub, 24, IVORY_DIM)
+	hud_title = label(title, 46, IVORY, title_font, HORIZONTAL_ALIGNMENT_CENTER, true)
+	hud_sub = label(sub, 24, IVORY_DIM, body_bold, HORIZONTAL_ALIGNMENT_CENTER, true)
 	mid.add_child(hud_title)
 	mid.add_child(hud_sub)
-	top.add_child(mid)
-	top.add_child(coin_chip())
+	_top_bar(hud, medal("house", "", "home", 84), mid, coin_chip())
 	var chips := HBoxContainer.new()
 	chips.set_anchors_preset(Control.PRESET_TOP_WIDE)
 	chips.offset_top = _top_margin() + 118
@@ -246,31 +389,33 @@ func show_hud(title: String, sub: String, par: int, budget: int, undos: int, hin
 	chips.add_child(hud_par.get_parent())
 	hud_turns = _chip("")
 	chips.add_child(hud_turns.get_parent())
+	_booster_bar(hud, false)
+	set_boosters(undos, hints)
+
+
+func _booster_bar(parent: Control, with_home: bool) -> void:
 	var bot := HBoxContainer.new()
 	bot.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
 	bot.offset_bottom = -_bottom_margin()
-	bot.offset_top = -_bottom_margin() - 96
+	bot.offset_top = -_bottom_margin() - 146
 	bot.alignment = BoxContainer.ALIGNMENT_CENTER
-	bot.add_theme_constant_override("separation", 18)
-	hud.add_child(bot)
-	undo_btn = button("", false, "undo", null, 30)
-	bot.add_child(undo_btn)
-	bot.add_child(button(T.s("restart"), false, "restart", null, 30))
-	hint_btn = button("", false, "hint", null, 30)
-	bot.add_child(hint_btn)
-	set_boosters(undos, hints)
+	bot.add_theme_constant_override("separation", 40 if not with_home else 26)
+	parent.add_child(bot)
+	if with_home:
+		bot.add_child(medal("house", T.s("home"), "home", 100))
+	var u := medal("undo-2", T.s("undo"), "undo", 108)
+	bot.add_child(u)
+	undo_badge = _badge(u, 108)
+	bot.add_child(medal("rotate-ccw", T.s("restart"), "restart", 108))
+	var h := medal("lightbulb", T.s("hint"), "hint", 108)
+	bot.add_child(h)
+	hint_badge = _badge(h, 108)
 
 
 func _chip(text: String) -> Label:
 	var p := PanelContainer.new()
-	var s := panel_style(Color(0.06, 0.05, 0.04, 0.72), BRASS_DARK, 24, 2)
-	s.content_margin_left = 20
-	s.content_margin_right = 20
-	s.content_margin_top = 6
-	s.content_margin_bottom = 4
-	s.shadow_size = 0
-	p.add_theme_stylebox_override("panel", s)
-	var l := label(text, 26, IVORY)
+	p.add_theme_stylebox_override("panel", Deco.chip())
+	var l := label(text, 26, INK, body_bold)
 	p.add_child(l)
 	return l
 
@@ -278,27 +423,34 @@ func _chip(text: String) -> Label:
 func set_turns(text: String, urgent := false) -> void:
 	if hud_turns:
 		hud_turns.text = text
-		hud_turns.add_theme_color_override("font_color", Color(1.0, 0.55, 0.4) if urgent else IVORY)
+		hud_turns.add_theme_color_override("font_color", IVORY if urgent else INK)
+		hud_turns.get_parent().add_theme_stylebox_override("panel", Deco.chip("red" if urgent else "ivory"))
 
 
 func set_boosters(undos: int, hints: int) -> void:
-	if undo_btn:
-		undo_btn.text = "%s · %d" % [T.s("undo"), undos]
-	if hint_btn:
-		hint_btn.text = "%s · %d" % [T.s("hint"), hints]
+	if undo_badge and is_instance_valid(undo_badge):
+		undo_badge.text = str(undos)
+	if hint_badge and is_instance_valid(hint_badge):
+		# no hints left: the badge shows the coin price instead
+		hint_badge.text = str(hints) if hints > 0 else "30●"
 
 
 func show_toast(text: String, secs := 5.0) -> void:
 	if toast and is_instance_valid(toast):
 		toast.queue_free()
 	toast = PanelContainer.new()
-	toast.add_theme_stylebox_override("panel", panel_style(Color(0.07, 0.055, 0.045, 0.92), BRASS, 20, 2))
+	var st: StyleBoxTexture = Deco.chip().duplicate()
+	st.content_margin_left = 30
+	st.content_margin_right = 30
+	st.content_margin_top = 14
+	st.content_margin_bottom = 16
+	toast.add_theme_stylebox_override("panel", st)
 	toast.set_anchors_preset(Control.PRESET_TOP_WIDE)
 	toast.offset_left = 40
 	toast.offset_right = -40
 	toast.offset_top = _top_margin() + 190
 	toast.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	toast_label = label(text, 28, IVORY)
+	toast_label = label(text, 28, INK, body_bold)
 	toast_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	toast.add_child(toast_label)
 	root.add_child(toast)
@@ -313,8 +465,8 @@ func show_toast(text: String, secs := 5.0) -> void:
 
 # --------------------------------------------------------------------------------------- cards
 
-## A card that rises from the bottom. `rows` are Controls; buttons go in a row at the end.
-func card(rows: Array, buttons: Array, dim := 0.45) -> Control:
+## An ivory card that rises from the bottom. `rows` are Controls; buttons go in a row at the end.
+func card(rows: Array, buttons: Array, dim := 0.45, slide := true) -> Control:
 	if modal and is_instance_valid(modal):
 		modal.queue_free()
 	modal = Control.new()
@@ -330,10 +482,10 @@ func card(rows: Array, buttons: Array, dim := 0.45) -> Control:
 	slider.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	modal.add_child(slider)
 	var p := PanelContainer.new()
-	p.add_theme_stylebox_override("panel", panel_style(Color(0.075, 0.06, 0.048, 0.96), BRASS, 30, 3))
+	p.add_theme_stylebox_override("panel", Deco.card())
 	p.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
-	p.offset_left = 30
-	p.offset_right = -30
+	p.offset_left = 26
+	p.offset_right = -26
 	p.offset_bottom = -_bottom_margin()
 	p.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	slider.add_child(p)
@@ -345,15 +497,17 @@ func card(rows: Array, buttons: Array, dim := 0.45) -> Control:
 	if not buttons.is_empty():
 		var h := HBoxContainer.new()
 		h.alignment = BoxContainer.ALIGNMENT_CENTER
-		h.add_theme_constant_override("separation", 18)
+		h.add_theme_constant_override("separation", 16)
 		for b in buttons:
+			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			h.add_child(b)
 		v.add_child(h)
-	slider.position.y = 600
-	var tw := slider.create_tween()
-	tw.tween_property(slider, "position:y", 0.0, 0.35).set_trans(Tween.TRANS_QUART).set_ease(Tween.EASE_OUT)
-	shade.modulate.a = 0.0
-	shade.create_tween().tween_property(shade, "modulate:a", 1.0, 0.3)
+	if slide:
+		slider.position.y = 600
+		var tw := slider.create_tween()
+		tw.tween_property(slider, "position:y", 0.0, 0.35).set_trans(Tween.TRANS_QUART).set_ease(Tween.EASE_OUT)
+		shade.modulate.a = 0.0
+		shade.create_tween().tween_property(shade, "modulate:a", 1.0, 0.3)
 	return modal
 
 
@@ -363,52 +517,49 @@ func close_card() -> void:
 	modal = null
 
 
+func _title(text: String, size := 52) -> Label:
+	return label(text, size, TITLE, title_font)
+
+
+func _body(text: String, size := 28) -> Label:
+	var l := label(text, size, INK_SOFT)
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	return l
+
+
 func win_card(stars: int, turns: int, par: int, coins: int, master: bool) -> void:
-	var rows := [label(T.s("master") if master else T.s("lock_open"), 52, BRASS, title_font), stars_row(stars, 78),
-		label(T.s("in_turns", [turns, par]), 28, IVORY_DIM)]
+	var rows := [_title(T.s("master") if master else T.s("lock_open")), stars_row(stars, 76), _body(T.s("in_turns", [turns, par]))]
 	if coins > 0:
-		rows.append(label(T.s("coins_won", coins), 34, BRASS, body_bold))
-	card(rows, [button(T.s("replay"), false, "replay"), button(T.s("next"), true, "next")], 0.25)
+		rows.append(label(T.s("coins_won", coins), 32, TITLE, body_bold))
+	card(rows, [button(T.s("replay"), false, "replay", null, 30, "rotate-ccw"), button(T.s("next"), true, "next", null, 32, "play")], 0.25)
 
 
 func out_card() -> void:
-	card([label(T.s("out_title"), 48, BRASS, title_font), label(T.s("out_body"), 28, IVORY_DIM)],
-		[button(T.s("home"), false, "home"), button(T.s("try_again"), true, "restart")])
+	card([_title(T.s("out_title"), 48), _body(T.s("out_body"))],
+		[button(T.s("home"), false, "home", null, 30, "house"), button(T.s("try_again"), true, "restart", null, 30, "rotate-ccw")])
 
 
 func bonus_card() -> void:
-	card([label(T.s("bonus_title"), 26, BRASS_DARK.lightened(0.3), body_bold), label(T.s("safe_title"), 54, BRASS, title_font),
-		label(T.s("bonus_safe"), 28, IVORY_DIM)],
-		[button(T.s("skip"), false, "bonus_skip"), button(T.s("play"), true, "bonus_play")])
+	card([label(T.s("bonus_title"), 26, INK_SOFT, body_bold), _title(T.s("safe_title"), 56), _body(T.s("bonus_safe"))],
+		[button(T.s("skip"), false, "bonus_skip", null, 30), button(T.s("play"), true, "bonus_play", null, 32, "play")])
 
 
 func finale_card() -> void:
-	card([label(T.s("finale_title"), 54, BRASS, title_font), label(T.s("finale_body"), 28, IVORY_DIM)],
-		[button(T.s("open_vault"), true, "finale_start")], 0.35)
+	card([banner(ART_HALL, 300, 0.47, T.s("finale_title")), _body(T.s("finale_body"))],
+		[button(T.s("open_vault"), true, "finale_start", null, 32, "lock-keyhole")], 0.35)
 
 
 func treasure_card() -> void:
-	card([label(T.s("treasure_found"), 26, BRASS_DARK.lightened(0.3), body_bold), label(T.s("egg_name"), 48, BRASS, title_font),
-		label(T.s("egg_desc"), 27, IVORY_DIM)],
-		[button(T.s("home"), false, "home"), button(T.s("hall"), true, "hall")], 0.15)
+	card([label(T.s("treasure_found"), 26, INK_SOFT, body_bold), _title(T.s("egg_name"), 46), _body(T.s("egg_desc"), 26)],
+		[button(T.s("home"), false, "home", null, 30, "house"), button(T.s("hall"), true, "hall", null, 30, "landmark")], 0.15)
 
 
 # --------------------------------------------------------------------------------------- home
 
 func show_home(level: int, stars: int, total: int, finale_open: bool) -> void:
 	clear()
-	scrims(root, 420, 520)
-	var top := HBoxContainer.new()
-	top.set_anchors_preset(Control.PRESET_TOP_WIDE)
-	top.offset_left = 26
-	top.offset_right = -26
-	top.offset_top = _top_margin()
-	root.add_child(top)
-	top.add_child(coin_chip())
-	var sp := Control.new()
-	sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	top.add_child(sp)
-	top.add_child(icon_button("⚙", "settings"))
+	scrims(root, 430, 300, 0.75)
+	_top_bar(root, coin_chip(), Control.new(), medal("settings", "", "settings", 84))
 	var title := label(T.s("title"), 150, BRASS, title_font)
 	title.set_anchors_preset(Control.PRESET_TOP_WIDE)
 	title.offset_top = _top_margin() + 70
@@ -416,126 +567,243 @@ func show_home(level: int, stars: int, total: int, finale_open: bool) -> void:
 	title.add_theme_constant_override("shadow_offset_y", 6)
 	title.add_theme_constant_override("shadow_outline_size", 12)
 	root.add_child(title)
-	var sub := label(T.s("subtitle"), 36, IVORY, body_bold)
+	var sub := label(T.s("subtitle"), 36, IVORY, body_bold, HORIZONTAL_ALIGNMENT_CENTER, true)
 	sub.set_anchors_preset(Control.PRESET_TOP_WIDE)
 	sub.offset_top = _top_margin() + 250
-	sub.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.8))
-	sub.add_theme_constant_override("shadow_outline_size", 10)
 	root.add_child(sub)
 	var p := PanelContainer.new()
-	p.add_theme_stylebox_override("panel", panel_style(Color(0.07, 0.055, 0.045, 0.9), BRASS, 30, 2))
+	p.add_theme_stylebox_override("panel", Deco.card())
 	p.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
-	p.offset_left = 34
-	p.offset_right = -34
+	p.offset_left = 26
+	p.offset_right = -26
 	p.offset_bottom = -_bottom_margin()
 	p.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	root.add_child(p)
 	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 14)
+	v.add_theme_constant_override("separation", 16)
 	p.add_child(v)
-	v.add_child(label(T.s("wing_montreal"), 50, BRASS, title_font))
-	v.add_child(label(T.s("wing_montreal_sub"), 26, IVORY_DIM))
-	v.add_child(label("★ %d / %d" % [stars, total * 3], 28, BRASS, body_bold))
-	var play := button("%s · %s" % [T.s("play"), T.s("level_n", mini(level, total))] if level <= total else T.s("levels"), true, "play" if level <= total else "map", null, 40)
+	v.add_child(banner(ART_ENTRANCE, 290, 0.5, T.s("wing_montreal"), T.s("wing_montreal_sub")))
+	var prog := HBoxContainer.new()
+	prog.alignment = BoxContainer.ALIGNMENT_CENTER
+	prog.add_theme_constant_override("separation", 10)
+	var st := TextureRect.new()
+	st.texture = Icons.tex("star", 34, Color("#7A4F14"), 1.5, Color("#E3AE45"))
+	st.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+	prog.add_child(st)
+	prog.add_child(label("%d / %d" % [stars, total * 3], 30, INK, body_bold))
+	v.add_child(prog)
+	var done := level > total
+	var play := button("%s · %s" % [T.s("play"), T.s("level_n", mini(level, total))] if not done else T.s("levels"), true,
+		"play" if not done else "map", null, 38, "play" if not done else "layout-grid")
 	v.add_child(play)
 	var h := HBoxContainer.new()
 	h.alignment = BoxContainer.ALIGNMENT_CENTER
-	h.add_theme_constant_override("separation", 16)
-	h.add_child(button(T.s("levels"), false, "map"))
-	h.add_child(button(T.s("hall"), false, "hall"))
+	h.add_theme_constant_override("separation", 14)
+	for b in [button(T.s("levels"), false, "map", null, 28, "layout-grid"), button(T.s("hall"), false, "hall", null, 28, "landmark")]:
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		h.add_child(b)
 	v.add_child(h)
+
+
+## The wing's entrance, shown the first time the player walks into Montréal: the bank's bronze
+## doors in the snow, a slow push towards them, one line of story and the way in.
+func show_wing_intro() -> void:
+	clear()
+	var pic := TextureRect.new()
+	pic.texture = load(ART_ENTRANCE)
+	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	pic.set_anchors_preset(Control.PRESET_FULL_RECT)
+	root.add_child(pic)
+	scrims(root, 260, 900, 0.85)
+	var v := VBoxContainer.new()
+	v.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+	v.offset_left = 44
+	v.offset_right = -44
+	v.offset_bottom = -_bottom_margin() - 12
+	v.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	v.add_theme_constant_override("separation", 14)
+	root.add_child(v)
+	v.add_child(label(T.s("wing_montreal"), 104, BRASS, title_font, HORIZONTAL_ALIGNMENT_CENTER, true))
+	v.add_child(label(T.s("wing_montreal_sub"), 32, IVORY, body_bold, HORIZONTAL_ALIGNMENT_CENTER, true))
+	var story := label(T.s("wing_intro"), 28, IVORY_DIM, body_font, HORIZONTAL_ALIGNMENT_CENTER, true)
+	story.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	v.add_child(story)
+	var sp := Control.new()
+	sp.custom_minimum_size = Vector2(0, 12)
+	v.add_child(sp)
+	v.add_child(button(T.s("wing_enter"), true, "intro_done", null, 36, "lock-keyhole"))
+	# slow push towards the doors, the text fading in under it
+	pic.pivot_offset = Vector2(360, 860)
+	var tw := pic.create_tween()
+	tw.tween_property(pic, "scale", Vector2.ONE * 1.12, 9.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	v.modulate.a = 0.0
+	var t2 := v.create_tween()
+	t2.tween_interval(0.6)
+	t2.tween_property(v, "modulate:a", 1.0, 0.9)
+	root.modulate.a = 0.0
+	root.create_tween().tween_property(root, "modulate:a", 1.0, 0.6)
+
+
+## Fade the whole UI layer out (the intro's exit).
+func fade_out(secs := 0.5) -> void:
+	var tw := root.create_tween()
+	tw.tween_property(root, "modulate:a", 0.0, secs)
+	await tw.finished
+	root.modulate.a = 1.0
 
 
 # --------------------------------------------------------------------------------------- level map
 
 func show_map(total: int, unlocked: int, stars: Dictionary, wing: String, finale_open: bool) -> void:
 	clear()
-	var bg := ColorRect.new()
-	bg.color = Color(0.03, 0.025, 0.02, 0.72)
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
-	root.add_child(bg)
-	var top := HBoxContainer.new()
-	top.set_anchors_preset(Control.PRESET_TOP_WIDE)
-	top.offset_left = 22
-	top.offset_right = -22
-	top.offset_top = _top_margin()
-	root.add_child(top)
-	top.add_child(icon_button("⌂", "home"))
-	var t := label(T.s("wing_montreal"), 52, BRASS, title_font)
-	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	top.add_child(t)
-	top.add_child(coin_chip())
+	var pic := TextureRect.new()
+	pic.texture = load(ART_HALL)
+	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	pic.set_anchors_preset(Control.PRESET_FULL_RECT)
+	root.add_child(pic)
+	var dim := ColorRect.new()
+	dim.color = Color(0.06, 0.04, 0.02, 0.5)
+	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
+	dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(dim)
+	scrims(root, 260, 200, 0.8)
+	var t := VBoxContainer.new()
+	t.add_theme_constant_override("separation", 0)
+	t.add_child(label(T.s("wing_montreal"), 54, BRASS, title_font, HORIZONTAL_ALIGNMENT_CENTER, true))
+	t.add_child(label(T.s("wing_montreal_sub"), 22, IVORY_DIM, body_bold, HORIZONTAL_ALIGNMENT_CENTER, true))
+	_top_bar(root, medal("house", "", "home", 84), t, coin_chip())
 	var scroll := ScrollContainer.new()
 	scroll.set_anchors_preset(Control.PRESET_FULL_RECT)
 	scroll.offset_top = _top_margin() + 130
 	scroll.offset_bottom = -_bottom_margin()
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	root.add_child(scroll)
+	var vb := VBoxContainer.new()
+	vb.add_theme_constant_override("separation", 30)
+	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(vb)
 	var grid := GridContainer.new()
 	grid.columns = 5
-	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	grid.add_theme_constant_override("h_separation", 18)
-	grid.add_theme_constant_override("v_separation", 22)
+	grid.add_theme_constant_override("h_separation", 14)
+	grid.add_theme_constant_override("v_separation", 14)
 	var center := CenterContainer.new()
 	center.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	center.add_child(grid)
-	scroll.add_child(center)
+	vb.add_child(center)
 	for n in range(1, total + 1):
-		var id := "%s-%03d" % [wing, n]
-		var b := Button.new()
-		b.custom_minimum_size = Vector2(112, 128)
-		b.focus_mode = Control.FOCUS_NONE
-		var st := StyleBoxFlat.new()
-		st.set_corner_radius_all(56)
-		var open := n <= unlocked
-		var done := stars.has(id)
-		st.bg_color = BRASS if done else (Color(0.18, 0.14, 0.1) if open else Color(0.1, 0.085, 0.07))
-		st.border_color = Color(1, 0.9, 0.6) if n == unlocked else (BRASS if open else Color(0.25, 0.2, 0.15))
-		st.set_border_width_all(4 if n == unlocked else 2)
-		b.add_theme_stylebox_override("normal", st)
-		b.add_theme_stylebox_override("hover", st)
-		b.add_theme_stylebox_override("pressed", st)
-		b.add_theme_stylebox_override("disabled", st)
-		b.text = "%d\n%s" % [n, "★".repeat(int(stars.get(id, 0)))] if open else "%d\n" % n
-		b.add_theme_font_override("font", body_bold)
-		b.add_theme_font_size_override("font_size", 32)
-		var fc := INK if done else (IVORY if open else Color(0.4, 0.35, 0.3))
-		for k in ["font_color", "font_hover_color", "font_pressed_color", "font_disabled_color"]:
-			b.add_theme_color_override(k, fc)
-		b.disabled = not open
-		if open:
-			b.pressed.connect(func(): _press("level", n))
-		grid.add_child(b)
+		grid.add_child(_tile(n, n <= unlocked, n == unlocked, int(stars.get("%s-%03d" % [wing, n], 0)), stars.has("%s-%03d" % [wing, n])))
 	# the Grand Vault after the last level
-	var fv := button(T.s("finale_title"), finale_open or unlocked > total, "finale", null, 30)
-	fv.disabled = unlocked <= total
+	var fv := button(T.s("finale_title"), true, "finale", null, 32, "lock-keyhole")
+	fv.disabled = unlocked <= total and not finale_open
+	if fv.disabled:
+		fv.modulate = Color(1, 1, 1, 0.55)
 	var fc2 := CenterContainer.new()
 	fc2.add_child(fv)
-	var vb := VBoxContainer.new()
-	vb.add_theme_constant_override("separation", 30)
-	center.remove_child(grid)
-	vb.add_child(grid)
 	vb.add_child(fc2)
-	center.add_child(vb)
+
+
+## A level medallion: brass when solved (with its stars), green enamel for the next one to play,
+## dimmed with a padlock when locked.
+func _tile(n: int, open: bool, current: bool, star_n: int, done: bool) -> Control:
+	var d := 104
+	var b := Button.new()
+	b.custom_minimum_size = Vector2(116, 150)
+	b.focus_mode = Control.FOCUS_NONE
+	for k in ["normal", "hover", "pressed", "disabled", "focus"]:
+		b.add_theme_stylebox_override(k, StyleBoxEmpty.new())
+	var face := "green" if current else "brass"
+	var m := TextureRect.new()
+	m.texture = Deco.medallion(d, face)
+	m.position = Vector2((116 - d) / 2.0, 0)
+	m.size = Vector2(d, d)
+	m.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	b.add_child(m)
+	if open:
+		var num := label(str(n), 38, IVORY if current else INK, body_bold)
+		num.position = m.position
+		num.size = Vector2(d, d)
+		num.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		num.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		b.add_child(num)
+		if done:
+			var sr := stars_row(star_n, 26, 1)
+			sr.position = Vector2(0, d + 4)
+			sr.size = Vector2(116, 30)
+			sr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			b.add_child(sr)
+		b.pressed.connect(func(): _press("level", n))
+		if current:
+			var tw := m.create_tween().set_loops()
+			m.pivot_offset = Vector2(d, d) / 2.0
+			tw.tween_property(m, "scale", Vector2.ONE * 1.06, 0.7).set_trans(Tween.TRANS_SINE)
+			tw.tween_property(m, "scale", Vector2.ONE, 0.7).set_trans(Tween.TRANS_SINE)
+	else:
+		m.modulate = Color(0.42, 0.38, 0.34, 0.9)
+		var lk := TextureRect.new()
+		lk.texture = Icons.tex("lock-keyhole", 40, Color("#3A2A16"), 2.4)
+		lk.position = m.position
+		lk.size = Vector2(d, d)
+		lk.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+		lk.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		b.add_child(lk)
+		b.disabled = true
+	return b
 
 
 # --------------------------------------------------------------------------------------- settings
 
-func show_settings() -> void:
-	var rows: Array = [label(T.s("settings"), 52, BRASS, title_font)]
-	for k in ["sound", "music", "haptics"]:
-		rows.append(_toggle_row(T.s(k), T.s("on") if SaveData.setting(k) else T.s("off"), "toggle", k))
-	rows.append(_toggle_row(T.s("language"), "English" if SaveData.setting("lang") == "en" else "Français", "lang", null))
-	rows.append(label("Rotor %s · Consultation Behtoyi Inc." % ProjectSettings.get_setting("application/config/version"), 22, IVORY_DIM))
-	card(rows, [button(T.s("close"), true, "close")])
+func show_settings(slide := true) -> void:
+	var rows: Array = [_title(T.s("settings"))]
+	for k in [["sound", "volume-2"], ["music", "music"], ["haptics", "vibrate"]]:
+		rows.append(_switch_row(k[1], T.s(k[0]), k[0]))
+	var lang := HBoxContainer.new()
+	lang.add_theme_constant_override("separation", 10)
+	lang.add_child(_row_icon("languages"))
+	var ll := label(T.s("language"), 30, INK, body_bold, HORIZONTAL_ALIGNMENT_LEFT)
+	ll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	lang.add_child(ll)
+	var en: bool = SaveData.setting("lang") == "en"
+	lang.add_child(chip_button("English", "lang", "en", en))
+	lang.add_child(chip_button("Français", "lang", "fr", not en))
+	lang.alignment = BoxContainer.ALIGNMENT_CENTER
+	rows.append(lang)
+	rows.append(_rule())
+	rows.append(label("Rotor %s · Consultation Behtoyi Inc." % ProjectSettings.get_setting("application/config/version"), 22, INK_SOFT))
+	card(rows, [button(T.s("close"), true, "close", null, 32, "x")], 0.45, slide)
 
 
-func _toggle_row(name: String, value: String, act: String, arg: Variant) -> HBoxContainer:
+func _row_icon(name: String) -> TextureRect:
+	var t := TextureRect.new()
+	t.texture = Icons.tex(name, 40, TITLE, 2.2)
+	t.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+	t.custom_minimum_size = Vector2(48, 60)
+	return t
+
+
+func _rule() -> ColorRect:
+	var r := ColorRect.new()
+	r.color = Color("#C99B4C")
+	r.custom_minimum_size = Vector2(0, 2)
+	return r
+
+
+func _switch_row(icon: String, name: String, key: String) -> HBoxContainer:
 	var h := HBoxContainer.new()
-	var l := label(name, 32, IVORY, null, HORIZONTAL_ALIGNMENT_LEFT)
+	h.add_theme_constant_override("separation", 10)
+	h.add_child(_row_icon(icon))
+	var l := label(name, 30, INK, body_bold, HORIZONTAL_ALIGNMENT_LEFT)
 	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	h.add_child(l)
-	h.add_child(button(value, false, act, arg, 28))
+	var sw := TextureButton.new()
+	sw.toggle_mode = true
+	sw.focus_mode = Control.FOCUS_NONE
+	sw.texture_normal = Deco.switch(false)
+	sw.texture_pressed = Deco.switch(true)
+	sw.button_pressed = bool(SaveData.setting(key))
+	sw.toggled.connect(func(_on: bool): _press("toggle", key))
+	h.add_child(sw)
 	return h
 
 
@@ -547,42 +815,57 @@ func show_safe_hud() -> void:
 	safe_hud.set_anchors_preset(Control.PRESET_FULL_RECT)
 	safe_hud.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(safe_hud)
-	scrims(safe_hud, 360, 260)
-	var top := HBoxContainer.new()
-	top.set_anchors_preset(Control.PRESET_TOP_WIDE)
-	top.offset_left = 22
-	top.offset_right = -22
-	top.offset_top = _top_margin()
-	safe_hud.add_child(top)
-	top.add_child(coin_chip())
+	scrims(safe_hud, 420, 280)
 	var mid := VBoxContainer.new()
-	mid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	mid.add_child(label(T.s("bonus_title"), 22, IVORY_DIM, body_bold))
-	mid.add_child(label(T.s("safe_title"), 46, BRASS, title_font))
-	top.add_child(mid)
-	top.add_child(button(T.s("skip"), false, "safe_skip", null, 26))
+	mid.add_theme_constant_override("separation", 0)
+	mid.add_child(label(T.s("bonus_title"), 22, IVORY_DIM, body_bold, HORIZONTAL_ALIGNMENT_CENTER, true))
+	mid.add_child(label(T.s("safe_title"), 46, BRASS, title_font, HORIZONTAL_ALIGNMENT_CENTER, true))
+	var skip := chip_button(T.s("skip"), "safe_skip")
+	_top_bar(safe_hud, coin_chip(), mid, skip)
 	var lamps := HBoxContainer.new()
 	lamps.set_anchors_preset(Control.PRESET_TOP_WIDE)
-	lamps.offset_top = _top_margin() + 140
+	lamps.offset_top = _top_margin() + 122
 	lamps.alignment = BoxContainer.ALIGNMENT_CENTER
 	lamps.add_theme_constant_override("separation", 26)
 	safe_hud.add_child(lamps)
 	safe_lamps.clear()
+	_safe_dir = 0
 	for i in 3:
 		var p := Panel.new()
-		p.custom_minimum_size = Vector2(48, 48)
+		p.custom_minimum_size = Vector2(44, 44)
 		lamps.add_child(p)
 		safe_lamps.append(p)
 	set_safe_lamps(0)
-	safe_prompt = label("", 44, IVORY, title_font)
-	safe_prompt.set_anchors_preset(Control.PRESET_TOP_WIDE)
-	safe_prompt.offset_top = _top_margin() + 205
-	safe_hud.add_child(safe_prompt)
-	var help := label(T.s("safe_help"), 28, IVORY_DIM)
+	# the turn direction: a big green enamel plate with a turning arrow (as 1.0's heading)
+	safe_plate = PanelContainer.new()
+	var ps: StyleBoxTexture = Deco.pill("green").duplicate()
+	ps.content_margin_left = 34
+	ps.content_margin_right = 40
+	ps.content_margin_top = 12
+	ps.content_margin_bottom = 18
+	safe_plate.add_theme_stylebox_override("panel", ps)
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 16)
+	h.alignment = BoxContainer.ALIGNMENT_CENTER
+	safe_dir_icon = TextureRect.new()
+	safe_dir_icon.custom_minimum_size = Vector2(64, 64)
+	safe_dir_icon.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+	safe_dir_icon.pivot_offset = Vector2(32, 32)
+	h.add_child(safe_dir_icon)
+	safe_dir_label = label("", 46, IVORY, title_font)
+	h.add_child(safe_dir_label)
+	safe_plate.add_child(h)
+	var pc := CenterContainer.new()
+	pc.set_anchors_preset(Control.PRESET_TOP_WIDE)
+	pc.offset_top = _top_margin() + 186
+	pc.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	pc.add_child(safe_plate)
+	safe_hud.add_child(pc)
+	var help := label(T.s("safe_help"), 30, IVORY, body_bold, HORIZONTAL_ALIGNMENT_CENTER, true)
 	help.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
 	help.offset_top = -_bottom_margin() - 110
 	safe_hud.add_child(help)
-	safe_misses = label(T.s("safe_misses", 0), 26, IVORY_DIM)
+	safe_misses = label(T.s("safe_misses", 0), 26, IVORY_DIM, body_font, HORIZONTAL_ALIGNMENT_CENTER, true)
 	safe_misses.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
 	safe_misses.offset_top = -_bottom_margin() - 60
 	safe_hud.add_child(safe_misses)
@@ -591,28 +874,45 @@ func show_safe_hud() -> void:
 func set_safe_lamps(done: int) -> void:
 	for i in safe_lamps.size():
 		var s := StyleBoxFlat.new()
-		s.set_corner_radius_all(24)
+		s.set_corner_radius_all(22)
 		s.bg_color = Color(0.45, 0.95, 0.55) if i < done else (Color(1.0, 0.78, 0.35) if i == done else Color(0.18, 0.15, 0.12))
 		s.border_color = BRASS
-		s.set_border_width_all(3)
+		s.set_border_width_all(4)
 		if i <= done:
 			s.shadow_color = s.bg_color
-			s.shadow_size = 10 if i < done else 6
+			s.shadow_size = 12 if i < done else 7
 		safe_lamps[i].add_theme_stylebox_override("panel", s)
 
 
-func set_safe_prompt(text: String, misses: int) -> void:
-	if safe_prompt:
-		safe_prompt.text = text
+## dir: +1 right (clockwise), -1 left, 0 = done (plate hidden).
+func set_safe_prompt(dir: int, misses: int) -> void:
 	if safe_misses:
 		safe_misses.text = T.s("safe_misses", misses)
+	if not safe_plate or not is_instance_valid(safe_plate):
+		return
+	safe_plate.visible = dir != 0
+	if dir == 0 or dir == _safe_dir:
+		_safe_dir = dir
+		return
+	_safe_dir = dir
+	safe_dir_label.text = T.s("turn_right") if dir > 0 else T.s("turn_left")
+	safe_dir_icon.texture = Icons.tex("rotate-cw" if dir > 0 else "rotate-ccw", 60, IVORY, 2.6)
+	if _spin:
+		_spin.kill()
+	safe_dir_icon.rotation = 0.0
+	_spin = safe_dir_icon.create_tween().set_loops()
+	_spin.tween_property(safe_dir_icon, "rotation", TAU * dir, 2.2).as_relative()
+	# a pop so the change of direction is noticed
+	safe_plate.pivot_offset = safe_plate.size / 2.0
+	safe_plate.scale = Vector2.ONE * 1.18
+	safe_plate.create_tween().tween_property(safe_plate, "scale", Vector2.ONE, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 
 func safe_prize_card(tier: String, rewards: Array) -> void:
-	var rows := [label(T.s("safe_" + tier), 54, BRASS, title_font)]
+	var rows := [_title(T.s("safe_" + tier), 54)]
 	for r in rewards:
-		rows.append(label(r, 32, IVORY, body_bold))
-	card(rows, [button(T.s("collect"), true, "safe_collect")], 0.2)
+		rows.append(label(r, 32, INK, body_bold))
+	card(rows, [button(T.s("collect"), true, "safe_collect", null, 32, "coins")], 0.2)
 
 
 # --------------------------------------------------------------------------------------- finale / hall
@@ -623,55 +923,33 @@ func show_finale_hud(k: int, budget: int) -> void:
 	hud.set_anchors_preset(Control.PRESET_FULL_RECT)
 	hud.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(hud)
-	scrims(hud, 300, 260)
+	scrims(hud, 300, 300)
 	var top := VBoxContainer.new()
 	top.set_anchors_preset(Control.PRESET_TOP_WIDE)
 	top.offset_top = _top_margin()
+	top.add_theme_constant_override("separation", 6)
 	hud.add_child(top)
-	top.add_child(label(T.s("finale_title"), 46, BRASS, title_font))
-	hud_sub = label(T.s("finale_lock", k), 30, IVORY, body_bold)
+	top.add_child(label(T.s("finale_title"), 46, BRASS, title_font, HORIZONTAL_ALIGNMENT_CENTER, true))
+	hud_sub = label(T.s("finale_lock", k), 30, IVORY, body_bold, HORIZONTAL_ALIGNMENT_CENTER, true)
 	top.add_child(hud_sub)
 	var chips := HBoxContainer.new()
 	chips.alignment = BoxContainer.ALIGNMENT_CENTER
 	top.add_child(chips)
 	hud_turns = _chip("")
 	chips.add_child(hud_turns.get_parent())
-	var bot := HBoxContainer.new()
-	bot.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
-	bot.offset_bottom = -_bottom_margin()
-	bot.offset_top = -_bottom_margin() - 96
-	bot.alignment = BoxContainer.ALIGNMENT_CENTER
-	bot.add_theme_constant_override("separation", 18)
-	hud.add_child(bot)
-	bot.add_child(icon_button("⌂", "home", 36))
-	undo_btn = button("", false, "undo", null, 30)
-	bot.add_child(undo_btn)
-	bot.add_child(button(T.s("restart"), false, "restart", null, 30))
-	hint_btn = button("", false, "hint", null, 30)
-	bot.add_child(hint_btn)
+	_booster_bar(hud, true)
 	set_boosters(int(SaveData.d["undos"]), int(SaveData.d["hints"]))
 
 
 func show_hall_hud(title: String, sub: String) -> void:
 	clear()
-	var top := HBoxContainer.new()
-	top.set_anchors_preset(Control.PRESET_TOP_WIDE)
-	top.offset_left = 22
-	top.offset_right = -22
-	top.offset_top = _top_margin()
-	root.add_child(top)
-	top.add_child(icon_button("⌂", "home"))
-	var t := label(T.s("hall_title"), 50, BRASS, title_font)
-	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	top.add_child(t)
-	var sp := Control.new()
-	sp.custom_minimum_size = Vector2(88, 0)
-	top.add_child(sp)
+	var t := label(T.s("hall_title"), 50, BRASS, title_font, HORIZONTAL_ALIGNMENT_CENTER, true)
+	_top_bar(root, medal("house", "", "home", 84), t, null)
 	var p := PanelContainer.new()
-	p.add_theme_stylebox_override("panel", panel_style(Color(0.06, 0.05, 0.04, 0.82), BRASS_DARK, 24, 2))
+	p.add_theme_stylebox_override("panel", Deco.card())
 	p.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
-	p.offset_left = 34
-	p.offset_right = -34
+	p.offset_left = 26
+	p.offset_right = -26
 	p.offset_bottom = -_bottom_margin()
 	p.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -679,10 +957,9 @@ func show_hall_hud(title: String, sub: String) -> void:
 	var v := VBoxContainer.new()
 	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	p.add_child(v)
-	hud_title = label(title, 42, BRASS, title_font)
-	hud_sub = label(sub, 26, IVORY_DIM)
+	hud_title = _title(title, 42)
+	hud_sub = _body(sub, 26)
 	hud_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	hud_sub.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	v.add_child(hud_title)
 	v.add_child(hud_sub)
 

@@ -23,6 +23,8 @@ var _moved := false
 var _dir := 0
 var _num := 0
 var _marker: MeshInstance3D
+var _arrows: Node3D
+var _arrow_dir := 0
 
 
 func start(v: Vault, seed: int, font: Font) -> void:
@@ -98,7 +100,57 @@ func start(v: Vault, seed: int, font: Font) -> void:
 	_marker.position = Vector3(0, 1.12, 0.07)
 	_marker.material_override = Mats.glow(Color(1.0, 0.82, 0.45), 1.8)
 	vault.dial_anchor.add_child(_marker)
+	_build_arrows()
 	progress.emit(step, misses)
+
+
+## Three glowing green arrows that circle the dial in the direction to turn now (1.0 drew an
+## arc arrow round its dial). They reverse when the next number needs the other way.
+func _build_arrows() -> void:
+	_arrows = Node3D.new()
+	_arrows.name = "Arrows"
+	vault.dial_anchor.add_child(_arrows)
+	var mat := StandardMaterial3D.new()
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.albedo_color = Color(0.5, 1.0, 0.68, 0.9)
+	mat.emission_enabled = true
+	mat.emission = Color(0.4, 1.0, 0.6)
+	mat.emission_energy_multiplier = 2.0
+	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	for i in 3:
+		var seg := Node3D.new()
+		seg.rotation.z = TAU * i / 3.0
+		_arrows.add_child(seg)
+		var arc := MeshInstance3D.new()
+		arc.mesh = Meshes.lathe(PackedVector2Array([Vector2(1.1, 0.12), Vector2(1.1, 0.15), Vector2(1.14, 0.15), Vector2(1.14, 0.12)]), 24, 1.0, deg_to_rad(42), deg_to_rad(4))
+		arc.material_override = mat
+		seg.add_child(arc)
+		var head := MeshInstance3D.new()
+		var pm := PrismMesh.new()
+		pm.size = Vector3(0.12, 0.1, 0.03)
+		head.mesh = pm
+		head.rotation.z = PI
+		head.position = Vector3(1.12, 0.03, 0.135)
+		head.material_override = mat
+		seg.add_child(head)
+	_arrow_dir = 0
+
+
+func _process(delta: float) -> void:
+	if not _arrows or not is_instance_valid(_arrows):
+		return
+	var d: int = DIRS[step] if step < 3 and not finished else 0
+	_arrows.visible = d != 0
+	if d == 0:
+		return
+	if d != _arrow_dir:
+		_arrow_dir = d
+		# clockwise arrows as built; mirrored for counter-clockwise
+		for seg in _arrows.get_children():
+			seg.scale.x = 1.0 if d > 0 else -1.0
+	_arrows.rotation.z -= d * delta * 1.1
 
 
 static func make_combo(seed: int) -> Array:

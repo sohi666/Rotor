@@ -126,6 +126,113 @@ static func gem(color: Color, glow := 0.45) -> StandardMaterial3D:
 	return m
 
 
+static var _marble: Shader
+
+
+## Polished metal marble in a pin colour, with the colour's symbol (1.0's set: circle, triangle,
+## square, diamond, plus, star) inlaid in ivory enamel on its face. The symbol stays upright on
+## screen while the ring turns. symbol -1 = none; wild = iridescent pearl with a gold star.
+static func marble(color: Color, symbol: int, radius: float, wild := false) -> ShaderMaterial:
+	var key := "marble|%s|%d|%s|%s" % [color, symbol, snappedf(radius, 0.001), wild]
+	if _cache.has(key):
+		return _cache[key]
+	if not _marble:
+		_marble = Shader.new()
+		_marble.code = """
+shader_type spatial;
+render_mode blend_mix, cull_back, diffuse_burley, specular_schlick_ggx;
+uniform vec4 base_color : source_color = vec4(0.9, 0.3, 0.25, 1.0);
+uniform vec4 inlay : source_color = vec4(0.97, 0.94, 0.86, 1.0);
+uniform int symbol = 0;
+uniform float radius = 0.08;
+uniform bool wild = false;
+uniform float glow = 0.0;
+varying vec3 lp;
+varying float ang;
+
+void vertex() {
+	lp = VERTEX;
+	ang = atan(MODEL_MATRIX[0].y, MODEL_MATRIX[0].x);
+}
+float sd_box(vec2 p, vec2 b) { vec2 d = abs(p) - b; return length(max(d, 0.0)) + min(max(d.x, d.y), 0.0); }
+float sd_tri(vec2 p, float r) {
+	const float k = sqrt(3.0);
+	p.x = abs(p.x) - r;
+	p.y = p.y + r / k;
+	if (p.x + k * p.y > 0.0) p = vec2(p.x - k * p.y, -k * p.x - p.y) / 2.0;
+	p.x -= clamp(p.x, -2.0 * r, 0.0);
+	return -length(p) * sign(p.y);
+}
+float sd_star(vec2 p, float r, float rf) {
+	const vec2 k1 = vec2(0.809016994375, -0.587785252292);
+	const vec2 k2 = vec2(-k1.x, k1.y);
+	p.x = abs(p.x);
+	p -= 2.0 * max(dot(k1, p), 0.0) * k1;
+	p -= 2.0 * max(dot(k2, p), 0.0) * k2;
+	p.x = abs(p.x);
+	p.y -= r;
+	vec2 ba = rf * vec2(-k1.y, k1.x) - vec2(0.0, 1.0);
+	float h = clamp(dot(p, ba) / dot(ba, ba), 0.0, r);
+	return length(p - ba * h) * sign(p.y * ba.x - p.x * ba.y);
+}
+float sym(vec2 p) {
+	if (symbol == 0) return length(p) - 0.37;
+	if (symbol == 1) return sd_tri(p + vec2(0.0, 0.08), 0.58);
+	if (symbol == 2) return sd_box(p, vec2(0.32)) - 0.03;
+	if (symbol == 3) { vec2 q = vec2(p.x + p.y, p.y - p.x) * 0.70710678; return sd_box(q, vec2(0.34)) - 0.01; }
+	if (symbol == 4) return min(sd_box(p, vec2(0.5, 0.14)), sd_box(p, vec2(0.14, 0.5))) - 0.01;
+	return sd_star(p + vec2(0.0, 0.03), 0.62, 0.45);
+}
+vec3 hue(float h) { return clamp(abs(fract(h + vec3(0.0, 2.0 / 3.0, 1.0 / 3.0)) * 6.0 - 3.0) - 1.0, 0.0, 1.0); }
+
+void fragment() {
+	float c = cos(ang), s = sin(ang);
+	vec2 q = vec2(c * lp.x - s * lp.y, s * lp.x + c * lp.y) / radius;
+	float front = lp.z / radius;
+	vec3 col = base_color.rgb;
+	float metal = 0.85;
+	float rough = 0.13;
+	if (wild) {
+		col = mix(vec3(0.93, 0.92, 0.95), hue(atan(q.y, q.x) / 6.2831 + front * 0.3), 0.35);
+		metal = 0.6;
+		rough = 0.1;
+	}
+	ALBEDO = col;
+	METALLIC = metal;
+	ROUGHNESS = rough;
+	SPECULAR = 0.7;
+	RIM = 0.35;
+	RIM_TINT = 0.6;
+	EMISSION = col * (0.1 + glow);
+	if (symbol >= 0 && front > 0.2) {
+		float d = sym(q);
+		float w = fwidth(d) * 0.75;
+		float body = 1.0 - smoothstep(-w, w, d);
+		float groove = (1.0 - smoothstep(-w, w, d - 0.06)) - body;
+		ALBEDO = mix(ALBEDO, col * 0.25, groove * 0.8);
+		ROUGHNESS = mix(ROUGHNESS, 0.45, groove);
+		ALBEDO = mix(ALBEDO, inlay.rgb, body);
+		METALLIC = mix(METALLIC, wild ? 1.0 : 0.0, body);
+		ROUGHNESS = mix(ROUGHNESS, 0.28, body);
+		EMISSION = mix(EMISSION, inlay.rgb * 0.12, body);
+	}
+}
+"""
+	var m := ShaderMaterial.new()
+	m.shader = _marble
+	m.set_shader_parameter("base_color", color)
+	m.set_shader_parameter("symbol", symbol)
+	m.set_shader_parameter("radius", radius)
+	m.set_shader_parameter("wild", wild)
+	# amber is light: its symbol is inked dark (as in 1.0); the pearl's star is gold
+	if wild:
+		m.set_shader_parameter("inlay", Color(0.95, 0.74, 0.32))
+	elif symbol == 2:
+		m.set_shader_parameter("inlay", Color(0.22, 0.13, 0.03))
+	_cache[key] = m
+	return m
+
+
 static func flat(color: Color, rough := 0.6) -> StandardMaterial3D:
 	var key := "flat|%s|%s" % [color, rough]
 	if _cache.has(key):
