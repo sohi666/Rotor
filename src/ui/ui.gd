@@ -40,6 +40,8 @@ var safe_misses: Label
 var safe_insets := Vector4.ZERO
 var _safe_dir := 0
 var _spin: Tween
+var _map_scroll: ScrollContainer
+var _tap_scroll := 0
 
 
 func _ready() -> void:
@@ -232,6 +234,7 @@ func clear() -> void:
 	toast = null
 	undo_badge = null
 	hint_badge = null
+	_map_scroll = null
 	if _spin:
 		_spin.kill()
 		_spin = null
@@ -680,15 +683,19 @@ func show_map(total: int, unlocked: int, stars: Dictionary, wing: String, finale
 	scroll.offset_bottom = -_bottom_margin()
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	root.add_child(scroll)
+	_map_scroll = scroll
 	var vb := VBoxContainer.new()
+	vb.mouse_filter = Control.MOUSE_FILTER_PASS
 	vb.add_theme_constant_override("separation", 30)
 	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.add_child(vb)
 	var grid := GridContainer.new()
+	grid.mouse_filter = Control.MOUSE_FILTER_PASS
 	grid.columns = 5
 	grid.add_theme_constant_override("h_separation", 14)
 	grid.add_theme_constant_override("v_separation", 14)
 	var center := CenterContainer.new()
+	center.mouse_filter = Control.MOUSE_FILTER_PASS
 	center.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	center.add_child(grid)
 	vb.add_child(center)
@@ -711,6 +718,8 @@ func _tile(n: int, open: bool, current: bool, star_n: int, done: bool) -> Contro
 	var b := Button.new()
 	b.custom_minimum_size = Vector2(116, 150)
 	b.focus_mode = Control.FOCUS_NONE
+	# let drags reach the ScrollContainer (a STOP button swallowed them: the map couldn't scroll)
+	b.mouse_filter = Control.MOUSE_FILTER_PASS
 	for k in ["normal", "hover", "pressed", "disabled", "focus"]:
 		b.add_theme_stylebox_override(k, StyleBoxEmpty.new())
 	var face := "green" if current else "brass"
@@ -733,7 +742,12 @@ func _tile(n: int, open: bool, current: bool, star_n: int, done: bool) -> Contro
 			sr.size = Vector2(116, 30)
 			sr.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			b.add_child(sr)
-		b.pressed.connect(func(): _press("level", n))
+		# a drag that started on a tile scrolls; only a tap opens the level
+		b.button_down.connect(func(): _tap_scroll = _map_scroll.scroll_vertical if _map_scroll else 0)
+		b.pressed.connect(func():
+			if _map_scroll and absi(_map_scroll.scroll_vertical - _tap_scroll) > 12:
+				return
+			_press("level", n))
 		if current:
 			var tw := m.create_tween().set_loops()
 			m.pivot_offset = Vector2(d, d) / 2.0
