@@ -30,6 +30,8 @@ jobs:
           for a, b in r["ranges"]:
               for s in range(a, b + 1, size):
                   slices.append({"from": s, "to": min(b, s + size - 1)})
+          if r.get("finale"):
+              slices.append({"from": 0, "to": 0})   # 0 = the wing's Grand Vault locks
           print("slices=" + json.dumps(slices))
           print("wing=" + r["wing"])
           PY
@@ -48,7 +50,12 @@ jobs:
         with:
           node-version: '22'
       - run: npm ci || npm install
-      - run: npx tsx tools/gen_levels.ts --wing=${{ needs.plan.outputs.wing }} --from=${{ matrix.slice.from }} --to=${{ matrix.slice.to }}
+      - run: |
+          if [ "${{ matrix.slice.from }}" = "0" ]; then
+            npx tsx tools/gen_levels.ts --wing=${{ needs.plan.outputs.wing }} --finale
+          else
+            npx tsx tools/gen_levels.ts --wing=${{ needs.plan.outputs.wing }} --from=${{ matrix.slice.from }} --to=${{ matrix.slice.to }}
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: levels-${{ needs.plan.outputs.wing }}-${{ matrix.slice.from }}

@@ -11,13 +11,17 @@
     "leather_red_02",
     "sandstone_blocks_08",
     "large_sandstone_blocks_01",
-    "sandstone_cracks"
+    "sandstone_cracks",
+    "japanese_cedar_planks",
+    "tatami_mat",
+    "lacquered_cherry_wood"
   ],
   "hdris": [
     "ballroom",
     "reading_room",
     "brown_photostudio_02",
-    "small_cave"
+    "small_cave",
+    "wooden_lounge"
   ],
   "res": "1k",
   "hdri_res": "1k"
