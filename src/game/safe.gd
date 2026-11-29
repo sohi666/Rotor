@@ -208,7 +208,8 @@ func _open() -> void:
 	Sfx.buzz("win")
 	vault.open_door(1.3)
 	await get_tree().create_timer(1.6).timeout
-	Fx.coin_shower(vault, Vector3(0, -0.3, -1.2), 60)
+	Fx.coin_shower(vault, Vector3(0, 0, 0.8), 60)   # bursting out towards the player
+	Fx.coin_shower(vault, Vector3(0, -0.3, -1.2), 30)
 	Sfx.play("win")
 	if tier() == "gold":
 		Sfx.play("jackpot")

@@ -135,8 +135,16 @@ func _score() -> void:
 		running = false
 		vault.open_door(1.2)
 		Sfx.play("safeopen")
-		await get_tree().create_timer(1.4).timeout
+		Sfx.buzz("win")
+		await get_tree().create_timer(1.6).timeout
+		# the coins pour out of the open vault, as after the Safecracker
+		# the coins burst out of the open vault towards the player
+		Fx.coin_shower(vault, Vector3(0, 0, 0.8), clampi(30 + total / 4, 40, 90))
+		Fx.coin_shower(vault, Vector3(0, -0.3, -1.2), 30)
 		Sfx.play("win")
+		if total >= Bonus.SPIN_JACKPOT:
+			Sfx.play("jackpot")
+		await get_tree().create_timer(0.8).timeout
 		finished_all.emit(total)
 	else:
 		_begin_spin()

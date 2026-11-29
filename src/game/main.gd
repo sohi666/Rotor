@@ -181,6 +181,7 @@ func show_home() -> void:
 	play.dial.set_hub_text("")
 	var total := Levels.count(WING)
 	ui.show_home(SaveData.unlocked(WING), SaveData.total_stars(WING), total, WING in SaveData.d["finales"])
+	_announce_wing(0)
 
 
 func show_map() -> void:
@@ -283,11 +284,9 @@ func _next_after_level() -> void:
 
 ## Where play goes after level n (and its bonus): the next level, or the Grand Vault after the last.
 func _continue_after(n: int) -> void:
-	# a wing that opens at this level: say so once
-	for w in Wings.ORDER:
-		var o: Array = Wings.get_data(w)["opens"]
-		if not o.is_empty() and o[0] == WING and int(o[1]) == n:
-			toast(T.s("wing_opened", T.s("wing_" + w)))
+	# a wing that opens at this level: a card with its entrance, once
+	if _announce_wing(n):
+		return
 	if n >= Levels.count(WING):
 		if not WING in SaveData.d["finales"]:
 			ui.finale_card()
@@ -295,6 +294,28 @@ func _continue_after(n: int) -> void:
 			show_map()
 		return
 	start_level(n + 1)
+
+
+var _stay_level := 0
+
+
+## Show the "new wing open" card for a wing that is open but was never announced (SaveData
+## "announced"). `after` = the level just finished (0 on the home screen). True if shown.
+func _announce_wing(after: int) -> bool:
+	var done: Array = SaveData.d.get("announced", [])
+	for w in Wings.ORDER:
+		if w == WING or w in done or not Wings.is_open(w) or not Levels.wing(w):
+			continue
+		if w in SaveData.d.get("intros", []):
+			continue
+		done.append(w)
+		SaveData.d["announced"] = done
+		SaveData.save()
+		_stay_level = after
+		Sfx.play("key")
+		ui.wing_open_card(w)
+		return true
+	return false
 
 
 # ------------------------------------------------------------------------------------ bonus rounds
@@ -364,6 +385,19 @@ func _on_rush_paid(coins: int, spokes: int, total: int) -> void:
 
 
 func _on_rush_over(total: int) -> void:
+	# the door swings open and the round's coins pour out, then the prize card
+	Sfx.play("safeopen")
+	Sfx.buzz("win")
+	vault.open_door(1.2)
+	await get_tree().create_timer(1.6).timeout
+	if mode != "bonus":
+		return
+	Fx.coin_shower(vault, Vector3(0, 0, 0.8), clampi(30 + total / 4, 40, 90))
+	Fx.coin_shower(vault, Vector3(0, -0.3, -1.2), 30)
+	Sfx.play("win")
+	await get_tree().create_timer(0.8).timeout
+	if mode != "bonus":
+		return
 	_bonus_prize(T.s("rush_title"), [maxi(total, 10), 0, 0])
 
 
@@ -560,6 +594,17 @@ func _on_action(name: String, arg: Variant) -> void:
 				ui.show_wing_intro()
 				return
 			start_level(SaveData.unlocked(WING))
+		"wing_go":
+			ui.close_card()
+			set_wing(str(arg))
+			show_home()
+			if not _intro_seen(WING):
+				ui.show_wing_intro()
+		"wing_stay":
+			ui.close_card()
+			if _stay_level > 0:
+				start_level(mini(_stay_level + 1, Levels.count(WING)))
+			_stay_level = 0
 		"wing_prev", "wing_next":
 			var j: int = Wings.index(WING) + (-1 if name == "wing_prev" else 1)
 			if j >= 0 and j < Wings.ORDER.size() and Levels.wing(Wings.ORDER[j]):

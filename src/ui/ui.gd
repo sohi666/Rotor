@@ -621,6 +621,15 @@ func finale_card() -> void:
 		[button(T.s("open_vault"), true, "finale_start", null, 32, "lock-keyhole")], 0.35)
 
 
+## A new wing has opened: its entrance, a line about it, travel there or keep playing here.
+func wing_open_card(w: String) -> void:
+	var name := T.s("wing_" + w)
+	card([label(T.s("wing_open_title"), 26, INK_SOFT, body_bold),
+		banner(str(Wings.get_data(w)["entrance"]), 300, 0.5, name, T.s("wing_" + w + "_sub")),
+		_body(T.s("wing_open_body_" + w))],
+		[button(T.s("keep_playing"), false, "wing_stay", null, 28), button(T.s("travel_to", name), true, "wing_go", w, 30, "chevron-right")], 0.5)
+
+
 func treasure_card() -> void:
 	card([label(T.s("treasure_found"), 26, INK_SOFT, body_bold), _title(T.s(str(Wings.get_data(wing)["treasure"]) + "_name"), 46), _body(T.s(str(Wings.get_data(wing)["treasure"]) + "_desc"), 26)],
 		[button(T.s("home"), false, "home", null, 30, "house"), button(T.s("hall"), true, "hall", null, 30, "landmark")], 0.15)
