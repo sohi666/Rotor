@@ -153,14 +153,27 @@ func _add_lock(r: int) -> void:
 	# and the ring itself goes dark like oxidised bronze
 	var mi: MeshInstance3D = ring_nodes[r].get_child(0)
 	mi.material_override = Mats.brushed(Color(0.38, 0.3, 0.22), 0.55, 0.3)
+	# in the gap between the top two slots (as 1.0 drew it), so a marble never sits on it; scaled
+	# to the gap, and above the marbles that pass under it while the ring turns
+	var rad := hub + band * (r + 0.5)
+	var a := _angle(0) - PI / rules.S
 	var lock := Node3D.new()
-	lock.position = Vector3(0, hub + band * (r + 0.5), 0.16)
+	lock.position = Vector3(cos(a) * rad, sin(a) * rad, 0.22)
+	lock.rotation.z = a - PI / 2.0
+	lock.scale = Vector3.ONE * clampf((TAU * rad / rules.S - 2.0 * marble_size()) / 0.13, 0.55, 1.0)
 	add_child(lock)
 	var body := MeshInstance3D.new()
 	var bm := BoxMesh.new()
 	bm.size = Vector3(0.11, 0.09, 0.04)
 	body.mesh = bm
-	body.material_override = Mats.metal(Color(0.95, 0.76, 0.35), 0.2)
+	var bmat := StandardMaterial3D.new()
+	bmat.albedo_color = Color(0.98, 0.8, 0.4)
+	bmat.metallic = 0.85
+	bmat.roughness = 0.25
+	bmat.emission_enabled = true
+	bmat.emission = Color(1.0, 0.75, 0.35)
+	bmat.emission_energy_multiplier = 0.35
+	body.material_override = bmat
 	lock.add_child(body)
 	var shackle := MeshInstance3D.new()
 	var tm := TorusMesh.new()
