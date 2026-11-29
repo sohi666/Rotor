@@ -25,3 +25,5 @@ jobs:
         run: timeout 10m "$GODOT_BIN" --headless --import --quit-after 2 >/dev/null 2>&1 || true
       - name: Replay every solution
         run: $GODOT_BIN --headless --script tests/test_rules.gd
+      - name: Hints lead to a win from any stray turn
+        run: $GODOT_BIN --headless --script tests/test_hints.gd

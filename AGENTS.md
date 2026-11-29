@@ -27,10 +27,13 @@ Scenes: home, play, map, safe, finale, hall, settings, intro (the Montréal entr
   `Mats.marble`, bolts, keyed marbles in gold crowns, padlocks). The hub stays below the ring tops
   so inner marbles are never hidden; one marble size for every ring.
 - `play.gd` input, turns, budget, undo, hint (rewinds to the stored solution's path).
-- `safe.gd` Safecracker (1.0 rules); glowing arrows circle the dial the way to turn, and the HUD
-  shows a big TURN RIGHT / TURN LEFT plate (as 1.0's heading). `treasures.gd` the Mount Royal Egg. `hall.gd` Treasure Hall.
+- `safe.gd` Safecracker (1.0 rules). The HUD shows a big TURN RIGHT / TURN LEFT plate (as 1.0's
+  heading); arrows around the dial were tried and dropped as distracting (Nov 29). `treasures.gd` the Mount Royal Egg. `hall.gd` Treasure Hall.
 - `fx.gd` particles (Cargo Swing's Burst). Effects in the vault use real meshes (gem shards, gold
   coins): textured billboards drew plain squares there on the Compatibility renderer.
+- Music: `assets/music/montreal.ogg` is an ElevenLabs jazz loop (Cargo Swing's audio.yml on the
+  dodo-planet repo, ids rotor_mtl_* in its tools/audio/plan.json; candidates on its audio-candidates
+  branch). tools/music/montreal.py (FluidR3) is the retired first track.
 - `src/ui/ui.gd` every 2D screen. `deco.gd` the Art Deco kit drawn as SVG (DPITexture, sharp at any
   density): brass medallions, ivory cards in brass frames, green enamel buttons, switches, chips.
   `icons.gd` Lucide icons (ISC) embedded as SVG strings. FontVariation axes need the int tag
@@ -41,8 +44,9 @@ Scenes: home, play, map, safe, finale, hall, settings, intro (the Montréal entr
 
 ## Rules that must not regress
 - Every stored level wins in exactly par turns under rules.gd (CI).
-- Colour is never the only cue: each marble colour has its own inlaid symbol (circle, triangle,
-  square, diamond, plus, star, as in 1.0).
+- Marbles are colours only by default (Sohrab's call, Nov 29). Settings > Colour symbols inlays 1.0's
+  symbols (circle, triangle, square, diamond, plus, star) for colour-blind players; keep it working.
+- Every hint leads to a win within the turns left from any single stray turn (tests/test_hints.gd).
 - No lives, no timers, no shop, no ads in 2.0. Rewards are shown before they're given.
 - iPad stays supported (1.0 supported it; App Store updates can't drop a device family).
 - Signing: EAS credentials from 1.0 (scripts/ci/eas_credentials.mjs), never new keys.

@@ -24,6 +24,8 @@ var _drag_total := 0.0
 var _drag_notch := 0
 var _hint_mat: ShaderMaterial
 var _hint_ring := -1
+var _plan := []           # repair plan the hints are following
+var _plan_at := 0
 
 
 func start(v: Vault, level: Dictionary, f: Font) -> void:
@@ -33,6 +35,7 @@ func start(v: Vault, level: Dictionary, f: Font) -> void:
 	rules = Rules.from_def(def)
 	turns = 0
 	history.clear()
+	_plan = []
 	finished = false
 	busy = false
 	if dial and is_instance_valid(dial):
@@ -224,29 +227,134 @@ func _on_path() -> int:
 	return k
 
 
-## Rewind to where play left the best path, then light up the next turn. Returns the hint text.
+## Light up the next turn from where the player is (1.0 searched from the current position too).
+## 1) still on the stored best path: its next turn. 2) strayed without clearing anything: turn
+## the strayed rings back, then follow the path (checked by simulation). 3) otherwise a bounded
+## breadth-first search on a worker thread. 4) only if none of that fits the turns left: rewind
+## to where the path was left, and say so. Returns the hint text ("" = no hint given).
 func hint() -> String:
 	if busy or finished:
 		return ""
-	var k := _on_path()
-	while history.size() > k:
-		var h: Dictionary = history.pop_back()
-		rules.restore(h["snap"])
-		turns -= 1
-	dial.build(rules, font)
-	_update_hub()
-	changed.emit()
+	busy = true
 	var sol: Array = def["solution"]
-	if k >= sol.size():
+	var k := _on_path()
+	var left := turns_left() if budget() > 0 else 99
+	var move: Variant = quick_move(left)
+	var rewound := 0
+	if move == null:
+		var depth := mini(left, int(def["par"]) + 4)
+		var b := rules.copy()
+		var out := []
+		var task := WorkerThreadPool.add_task(func(): out.append(b.solve_first(depth, 60000, 1500)))
+		while not WorkerThreadPool.is_task_completed(task):
+			await get_tree().process_frame
+		WorkerThreadPool.wait_for_task_completion(task)
+		if not out.is_empty() and out[0] is Array and not (out[0] as Array).is_empty():
+			move = out[0]
+	if move == null and k < sol.size():
+		rewound = history.size() - k
+		while history.size() > k:
+			var h: Dictionary = history.pop_back()
+			rules.restore(h["snap"])
+			turns -= 1
+		dial.build(rules, font)
+		_update_hub()
+		changed.emit()
+		move = [int(sol[k][0]), posmod(int(sol[k][1]), rules.S)]
+	busy = false
+	if move == null:
 		return ""
-	var ring := int(sol[k][0])
-	var d := posmod(int(sol[k][1]), rules.S)
+	var ring := int(move[0])
+	var d := posmod(int(move[1]), rules.S)
 	var cw := d <= rules.S / 2
 	var notches := d if cw else rules.S - d
 	_show_hint(ring, cw)
-	var key := "hint_cw" if cw else "hint_ccw"
-	return ("Turn the glowing ring %d notch%s clockwise" if cw else "Turn the glowing ring %d notch%s counter-clockwise") % [notches, "" if notches == 1 else "es"] if SaveData.setting("lang") != "fr" \
-		else ("Tournez la bague lumineuse de %d cran%s vers la droite" if cw else "Tournez la bague lumineuse de %d cran%s vers la gauche") % [notches, "" if notches == 1 else "s"]
+	var fr: bool = SaveData.setting("lang") == "fr"
+	var text := ("Tournez la bague lumineuse de %d cran%s vers la droite" if cw else "Tournez la bague lumineuse de %d cran%s vers la gauche") % [notches, "" if notches == 1 else "s"] if fr \
+		else ("Turn the glowing ring %d notch%s clockwise" if cw else "Turn the glowing ring %d notch%s counter-clockwise") % [notches, "" if notches == 1 else "es"]
+	if rewound > 0:
+		text = ("Retour de %d tour%s, là où le meilleur chemin a été quitté. " % [rewound, "" if rewound == 1 else "s"] if fr \
+			else "Went back %d turn%s, to where the best path was left. " % [rewound, "" if rewound == 1 else "s"]) + text
+	return text
+
+
+## The next turn without searching: the stored path, a repair plan made earlier that the player
+## has kept to, or a new repair plan (stored so it survives the clears it leads to). Or null.
+func quick_move(left: int) -> Variant:
+	var sol: Array = def["solution"]
+	var k := _on_path()
+	if k == history.size() and k < sol.size():
+		return [int(sol[k][0]), posmod(int(sol[k][1]), rules.S)]
+	if not _plan.is_empty() and _plan_at <= history.size():
+		var done := history.size() - _plan_at
+		var kept := done < _plan.size()
+		for i in done:
+			if not kept:
+				break
+			var m: Array = history[_plan_at + i]["move"]
+			kept = int(m[0]) == int(_plan[i][0]) and posmod(int(m[1]), rules.S) == int(_plan[i][1])
+		if kept:
+			return _plan[done]
+	_plan = []
+	return _repair(k, left)
+
+
+## Strayed from the best path at turn k without clearing anything since: the pins only moved
+## with their rings, so turning those rings back and then following the path still wins.
+## Returns the first move of the shortest such plan that fits `left` turns, or null.
+func _repair(k: int, left: int) -> Variant:
+	var sol: Array = def["solution"]
+	if k >= sol.size() or k >= history.size():
+		return null
+	var snap: Array = history[k]["snap"]
+	var pins_then := 0
+	for v in snap[0]:
+		if Rules.is_pin(v):
+			pins_then += 1
+	if pins_then != rules.pins_left() or int(snap[1]) != rules.locked:
+		return null
+	var off := []
+	off.resize(rules.R)
+	off.fill(0)
+	for i in range(k, history.size()):
+		var m: Array = history[i]["move"]
+		for g in rules.group_mult(int(m[0])):
+			off[g[0]] = posmod(off[g[0]] + int(m[1]) * int(g[1]), rules.S)
+	var rest := []
+	for i in range(k, sol.size()):
+		rest.append([int(sol[i][0]), posmod(int(sol[i][1]), rules.S)])
+	var plans := []
+	# merged: the path's next ring absorbs its own stray turn
+	var first: Array = rest[0]
+	var merged := []
+	for r in rules.R:
+		if off[r] != 0 and r != first[0]:
+			merged.append([r, posmod(-off[r], rules.S)])
+	var fd := posmod(first[1] - off[first[0]], rules.S)
+	if fd != 0:
+		merged.append([first[0], fd])
+	merged.append_array(rest.slice(1))
+	plans.append(merged)
+	var plain := []
+	for r in rules.R:
+		if off[r] != 0:
+			plain.append([r, posmod(-off[r], rules.S)])
+	plain.append_array(rest)
+	plans.append(plain)
+	for plan in plans:
+		if plan.is_empty() or plan.size() > left:
+			continue
+		var b := rules.copy()
+		var ok := true
+		for mv in plan:
+			if b.turn(int(mv[0]), int(mv[1])).is_empty():
+				ok = false
+				break
+		if ok and b.is_won():
+			_plan = plan
+			_plan_at = history.size()
+			return plan[0]
+	return null
 
 
 func _show_hint(ring: int, cw: bool) -> void:

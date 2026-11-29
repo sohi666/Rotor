@@ -212,6 +212,45 @@ func is_won() -> bool:
 	return pins_left() == 0
 
 
+## 1.0's hint solver (tools/engine/solver.ts): a layered breadth-first search for the fewest
+## turns from this position. Returns the first move [ring, d] of a shortest solution, [] when
+## already won, or null when none was found within max_depth turns / max_states / max_ms.
+func solve_first(max_depth: int, max_states := 20000, max_ms := 500) -> Variant:
+	if is_won():
+		return []
+	var t0 := Time.get_ticks_msec()
+	var seen := {_key(): true}
+	var layer := [[copy(), null]]
+	for depth in max_depth:
+		var next := []
+		for node in layer:
+			var b: Rules = node[0]
+			for ring in R:
+				if b.turn_group(ring, 1).is_empty():
+					continue
+				for d in range(1, S):
+					var c := b.copy()
+					c.turn(ring, d)
+					var k := c._key()
+					if seen.has(k):
+						continue
+					seen[k] = true
+					var first: Variant = node[1] if node[1] != null else [ring, d]
+					if c.is_won():
+						return first
+					next.append([c, first])
+			if seen.size() > max_states or Time.get_ticks_msec() - t0 > max_ms:
+				return null
+		layer = next
+		if layer.is_empty():
+			break
+	return null
+
+
+func _key() -> String:
+	return cells.hex_encode() + ":" + str(locked)
+
+
 ## Undo / restart support: the whole state is three values.
 func snapshot() -> Array:
 	return [cells.duplicate(), locked]

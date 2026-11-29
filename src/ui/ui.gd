@@ -756,8 +756,8 @@ func _tile(n: int, open: bool, current: bool, star_n: int, done: bool) -> Contro
 
 func show_settings(slide := true) -> void:
 	var rows: Array = [_title(T.s("settings"))]
-	for k in [["sound", "volume-2"], ["music", "music"], ["haptics", "vibrate"]]:
-		rows.append(_switch_row(k[1], T.s(k[0]), k[0]))
+	for k in [["sound", "volume-2", "sound"], ["music", "music", "music"], ["haptics", "vibrate", "haptics"], ["symbols", "eye", "color_symbols"]]:
+		rows.append(_switch_row(k[1], T.s(k[0]), k[2]))
 	var lang := HBoxContainer.new()
 	lang.add_theme_constant_override("separation", 10)
 	lang.add_child(_row_icon("languages"))

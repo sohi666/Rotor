@@ -147,6 +147,20 @@ func _tutorial(def: Dictionary) -> void:
 		toast(T.s("tut_2"))
 	elif n == 11:
 		toast(T.s("tut_bolt") + " " + T.s("tut_budget"))
+	else:
+		# first level with keys and padlocks, or with the pearl
+		for tw in ["lock", "wild"]:
+			if tw in def.get("twists", []) and not _seen_before(tw, n):
+				toast(T.s("tut_" + tw))
+				return
+
+
+## True if an earlier level of the wing already had this twist.
+func _seen_before(twist: String, n: int) -> bool:
+	for i in range(1, n):
+		if twist in Levels.level(WING, i).get("twists", []):
+			return true
+	return false
 
 
 func _on_changed() -> void:
@@ -401,17 +415,23 @@ func _on_action(name: String, arg: Variant) -> void:
 			else:
 				start_level(level)
 		"hint":
+			if play.busy or play.finished:
+				return
+			var paid := "hint"
 			if int(SaveData.d["hints"]) <= 0:
 				if int(SaveData.d["coins"]) < 30:
 					toast(T.s("need_coins"))
 					return
+				paid = "coins"
+			var text: String = await play.hint()
+			if text == "":
+				return
+			if paid == "coins":
 				SaveData.d["coins"] = int(SaveData.d["coins"]) - 30
 			else:
 				SaveData.d["hints"] = int(SaveData.d["hints"]) - 1
 			SaveData.save()
-			var text := play.hint()
-			if text != "":
-				toast(text)
+			toast(text)
 			ui.set_boosters(int(SaveData.d["undos"]), int(SaveData.d["hints"]))
 			ui.update_coins()
 		"next":

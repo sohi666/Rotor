@@ -119,7 +119,8 @@ func _make_cell(r: int, p: int, v: int) -> Node3D:
 		_socket(n, size, Color(0.85, 0.87, 0.9))
 		return n
 	var c := Rules.color_of(v)
-	ball.material_override = Mats.marble(MARBLE_COLORS[c], c, size)
+	# colours only by default; Settings > Colour symbols inlays 1.0's symbols
+	ball.material_override = Mats.marble(MARBLE_COLORS[c], c if SaveData.setting("color_symbols") else -1, size)
 	if Rules.is_key(v):
 		_socket(n, size * 1.08, Color(1.0, 0.82, 0.38), true)
 	else:

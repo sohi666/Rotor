@@ -21,7 +21,7 @@ static func defaults() -> Dictionary:
 		"bonus_done": [],                 # "montreal-005" etc: bonus already offered after that level
 		"finales": [],                    # wings whose vault is open
 		"treasures": [],                  # exhibits in the Treasure Hall
-		"settings": {"sound": true, "music": true, "haptics": true, "lang": "", "symbols": true},
+		"settings": {"sound": true, "music": true, "haptics": true, "lang": "", "color_symbols": false},
 		"intro_seen": false,
 	}
 

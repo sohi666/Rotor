@@ -12,7 +12,7 @@ dest_files=["res://.godot/imported/montreal.ogg-129150761a9489c24b7928c6467c5d15
 
 [params]
 
-loop=false
+loop=true
 loop_offset=0
 bpm=0
 beat_count=0
