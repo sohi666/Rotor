@@ -49,8 +49,8 @@ func _ready() -> void:
 			if Bonus.kind_for(n) != "":
 				SaveData.d["bonus_done"].append("%s-%03d" % [WING, n])
 	if opts.has("vault-open"):
-		SaveData.d["finales"] = [WING]
-		SaveData.d["treasures"] = [WING]
+		SaveData.d["finales"] = ["montreal", WING]
+		SaveData.d["treasures"] = ["montreal", WING]
 	font = load("res://assets/fonts/Limelight-Regular.ttf")
 	_apply_wing()
 	sfx = Sfx.new()
@@ -199,7 +199,7 @@ func start_level(n: int) -> void:
 	play.set_process_unhandled_input(true)
 	var def := Levels.level(WING, level)
 	play.start(vault, def, font)
-	ui.show_hud(T.s("level_n", level), T.s("wing_montreal"), int(def["par"]), int(def["budget"]), int(SaveData.d["undos"]), int(SaveData.d["hints"]))
+	ui.show_hud(T.s("level_n", level), T.s("wing_" + WING), int(def["par"]), int(def["budget"]), int(SaveData.d["undos"]), int(SaveData.d["hints"]))
 	_on_changed()
 	_tutorial(def)
 	if opts.has("autoplay") and mode == "play":
@@ -535,6 +535,8 @@ func show_hall() -> void:
 	hall.focus_changed.connect(_on_hall_focus)
 	ui.show_hall_hud("", "")
 	_on_hall_focus(0)
+	if opts.has("hall-focus"):
+		hall.go(int(opts["hall-focus"]))
 
 
 func _on_hall_focus(i: int) -> void:

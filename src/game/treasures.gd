@@ -161,20 +161,28 @@ static func scarab(scale := 1.0) -> Node3D:
 	root.add_child(_ellipsoid(Vector3(0.115, 0.27, 0.08) * s, lapis, Vector3(0.058 * s, -0.02 * s, 0.045 * s)))
 	root.add_child(_ellipsoid(Vector3(0.14, 0.09, 0.08) * s, gold, Vector3(0, 0.17 * s, 0.02 * s)))
 	root.add_child(_ellipsoid(Vector3(0.18, 0.05, 0.05) * s, gold, Vector3(0, 0.215 * s, 0.03 * s)))
-	# spread wings: three feather bands each side, longest at the back
+	# spread wings: a fan of feathers each side, lapis / turquoise / gold, gold coverts at the root
+	var root_mat := gold
 	for side in [-1.0, 1.0]:
-		var bands := [[0.5, 0.075, gold], [0.42, 0.06, turq], [0.34, 0.05, lapis]]
-		for k in bands.size():
-			var b: Array = bands[k]
-			var len: float = b[0] * s
-			var w := MeshInstance3D.new()
-			var bm := BoxMesh.new()
-			bm.size = Vector3(len, b[1] * s, 0.025 * s)
-			w.mesh = bm
-			w.material_override = b[2]
-			w.position = Vector3(side * (0.1 * s + len * 0.5), (0.02 - 0.065 * k) * s, (0.01 + 0.012 * k) * s)
-			w.rotation.z = side * deg_to_rad(10 - 6 * k)
-			root.add_child(w)
+		var wing := Node3D.new()
+		wing.position = Vector3(side * 0.09 * s, 0.03 * s, 0.0)
+		root.add_child(wing)
+		for k in 9:
+			var t := float(k) / 8.0
+			var ang := deg_to_rad(lerpf(28.0, -34.0, t))
+			var length := lerpf(0.44, 0.24, absf(t - 0.25) / 0.75) * s
+			var mats := [lapis, turq, gold]
+			var f := MeshInstance3D.new()
+			var fb := BoxMesh.new()
+			fb.size = Vector3(length, 0.05 * s, 0.022 * s)
+			f.mesh = fb
+			f.material_override = mats[k % 3]
+			f.position = Vector3(side * cos(ang) * length * 0.5, sin(ang) * length * 0.5, 0.004 * k * s)
+			f.rotation.z = side * ang if side > 0 else -ang
+			wing.add_child(f)
+		var cov := _ellipsoid(Vector3(0.16, 0.12, 0.05) * s, root_mat, Vector3(side * 0.06 * s, 0.0, 0.05 * s))
+		wing.add_child(cov)
+	for side in [-1.0, 1.0]:
 		# legs reaching up to the sun disc
 		var leg := MeshInstance3D.new()
 		var lc := CylinderMesh.new()

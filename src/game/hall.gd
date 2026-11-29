@@ -5,6 +5,9 @@ extends Node3D
 
 signal focus_changed(index: int)
 
+var _exhibits := {}
+var _t := 0.0
+
 const WINGS := ["montreal", "cairo", "kyoto", "prague", "venice", "cusco"]
 const SPACING := 2.4
 
@@ -102,9 +105,11 @@ func build(treasures: Array) -> void:
 		spot.shadow_enabled = true
 		add_child(spot)
 		if WINGS[i] in treasures:
-			var t := Treasures.make(str(Wings.get_data(WINGS[i])["treasure"]) if WINGS[i] in Wings.DATA else "egg", 1.0)
+			var kind: String = str(Wings.get_data(WINGS[i])["treasure"]) if WINGS[i] in Wings.DATA else "egg"
+			var t := Treasures.make(kind, 1.5 if kind == "scarab" else 1.0)
 			t.position = Vector3(x, 0.47, 0)
 			add_child(t)
+			_exhibits[i] = t
 			if i == 0:
 				_spin = t
 		else:
@@ -129,7 +134,12 @@ func build(treasures: Array) -> void:
 
 func _process(delta: float) -> void:
 	if _spin:
-		_spin.rotation.y += delta * 0.35
+		# round treasures turn; flat ones (the scarab) sway so they never show their edge
+		_t += delta
+		if _spin.name == "ScarabOfThebes":
+			_spin.rotation.y = sin(_t * 0.6) * 0.45
+		else:
+			_spin.rotation.y += delta * 0.35
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -146,6 +156,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func go(i: int) -> void:
 	index = clampi(i, 0, WINGS.size() - 1)
+	_spin = _exhibits.get(index)   # the exhibit in front of you turns slowly
 	var tw := create_tween()
 	tw.tween_property(camera, "position:x", index * SPACING, 0.5).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	focus_changed.emit(index)

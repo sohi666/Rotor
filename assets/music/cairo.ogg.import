@@ -2,12 +2,13 @@
 
 importer="oggvorbisstr"
 type="AudioStreamOggVorbis"
-path="res://.godot/imported/cairo.ogg-129150761a9489c24b7928c6467c5d15.oggvorbisstr"
+uid="uid://diqdc84a0pes0"
+path="res://.godot/imported/cairo.ogg-ecf4ecb22cac40ec1163c24d7482974a.oggvorbisstr"
 
 [deps]
 
 source_file="res://assets/music/cairo.ogg"
-dest_files=["res://.godot/imported/cairo.ogg-129150761a9489c24b7928c6467c5d15.oggvorbisstr"]
+dest_files=["res://.godot/imported/cairo.ogg-ecf4ecb22cac40ec1163c24d7482974a.oggvorbisstr"]
 
 [params]
 
