@@ -3,7 +3,7 @@ extends RefCounted
 ## The wings of the museum of vaults, in order: pictures, room look, dial colours, music, treasure,
 ## and what opens each one. Levels live in data/levels.json (tools/gen_levels.ts).
 
-const ORDER := ["montreal", "cairo"]
+const ORDER := ["montreal", "cairo", "kyoto"]
 
 const DATA := {
 	"montreal": {
@@ -33,6 +33,20 @@ const DATA := {
 		"hub": Color(0.1, 0.2, 0.52),
 		"treasure": "scarab",
 		"opens": ["montreal", 50],   # after Montréal level 50 is cleared
+	},
+	"kyoto": {
+		"entrance": "res://assets/art/kyoto_entrance.jpg",
+		"hall": "res://assets/art/kyoto_hall.jpg",
+		"music": "res://assets/music/kyoto.ogg",
+		"hdri": "res://assets/hdri/wooden_lounge.hdr",
+		"wall": ["japanese_cedar_planks", Vector2(2, 3), Color(0.62, 0.48, 0.38)],
+		"floor": ["tatami_mat", Vector2(3, 2), Color(0.9, 0.86, 0.7)],
+		"trim": Color(0.92, 0.74, 0.36),
+		"slab": Color(0.08, 0.07, 0.07),
+		"rings": [Color(0.9, 0.72, 0.38), Color(0.16, 0.12, 0.11), Color(0.88, 0.7, 0.36), Color(0.2, 0.14, 0.12)],
+		"hub": Color(0.13, 0.42, 0.3),
+		"treasure": "fan",
+		"opens": ["cairo", 50],
 	},
 }
 

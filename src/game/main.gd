@@ -210,14 +210,19 @@ func start_level(n: int) -> void:
 func _tutorial(def: Dictionary) -> void:
 	var n := int(def["n"])
 	if n == 1:
-		toast(T.s("tut_sand") if def.get("sand", false) else T.s("tut_1"))
+		if def.get("sand", false):
+			toast(T.s("tut_sand"))
+		elif "link" in def.get("twists", []):
+			toast(T.s("tut_link"))
+		else:
+			toast(T.s("tut_1"))
 	elif n == 2:
 		toast(T.s("tut_2"))
 	elif n == 11:
 		toast(T.s("tut_bolt") + " " + T.s("tut_budget"))
 	else:
 		# first level with keys and padlocks, or with the pearl
-		for tw in ["lock", "wild"]:
+		for tw in ["link", "counter", "lock", "wild"]:
 			if tw in def.get("twists", []) and not _seen_before(tw, n):
 				toast(T.s("tut_" + tw))
 				return

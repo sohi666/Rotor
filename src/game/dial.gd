@@ -75,7 +75,41 @@ func build(b: Rules, font: Font = null) -> void:
 		_slot_of.append(slots)
 		if b.is_locked(r):
 			_add_lock(r)
+	for l in b.links:
+		_add_link(int(l[0]), int(l[1]), int(l[2]))
 	_build_hub()
+
+
+## Linked rings (Kyoto; 1.0's links): glowing chevrons on both rings at the same angles, pointing
+## the way each moves when the driver turns clockwise. Jade = same way, gold = geared (opposite).
+## They ride on their rings, between the slots, so no marble ever covers them.
+func _add_link(driver: int, follower: int, dir: int) -> void:
+	var col := Color(0.35, 1.0, 0.62) if dir > 0 else Color(1.0, 0.72, 0.25)
+	var mat := StandardMaterial3D.new()
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.albedo_color = col
+	mat.emission_enabled = true
+	mat.emission = col
+	mat.emission_energy_multiplier = 1.6
+	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	for pair in [[driver, 1], [follower, dir]]:
+		var r: int = pair[0]
+		var way: int = pair[1]
+		var rad := hub + band * (r + 0.5)
+		var size := clampf(band * 0.34, 0.045, 0.08)
+		for k in 3:
+			var slot := 1 + k * rules.S / 3
+			var a := _angle(slot) - PI / rules.S
+			var m := MeshInstance3D.new()
+			var pm := PrismMesh.new()
+			pm.size = Vector3(size, size * 0.8, 0.012)
+			m.mesh = pm
+			m.material_override = mat
+			m.position = Vector3(cos(a) * rad, sin(a) * rad, 0.1)
+			# a prism points +Y; clockwise along the ring is (sin a, -cos a)
+			var tangent := Vector2(sin(a), -cos(a)) * way
+			m.rotation.z = atan2(tangent.y, tangent.x) - PI / 2.0
+			ring_nodes[r].add_child(m)
 
 
 func _angle(p: int) -> float:

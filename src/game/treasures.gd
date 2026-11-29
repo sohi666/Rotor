@@ -126,7 +126,11 @@ static func egg(scale := 1.0) -> Node3D:
 
 ## The treasure of a wing (Wings.DATA "treasure").
 static func make(kind: String, scale := 1.0) -> Node3D:
-	return scarab(scale) if kind == "scarab" else egg(scale)
+	if kind == "scarab":
+		return scarab(scale)
+	if kind == "fan":
+		return fan(scale)
+	return egg(scale)
 
 
 static func _ellipsoid(size: Vector3, mat: Material, pos: Vector3, rot := Vector3.ZERO) -> MeshInstance3D:
@@ -228,4 +232,96 @@ static func scarab(scale := 1.0) -> Node3D:
 	post.position.y = -0.2 * s
 	post.material_override = gold
 	root.add_child(post)
+	return root
+
+
+## Kyoto's treasure: a folding fan of gold leaf on black-lacquer ribs, with a jade rivet and
+## tassel and a red-lacquer sun, standing open on a small lacquered stand (faces the viewer).
+static func fan(scale := 1.0) -> Node3D:
+	var root := Node3D.new()
+	root.name = "CraneFan"
+	var s := scale
+	var gold := Mats.metal(Color(1.0, 0.82, 0.42), 0.22)
+	var lacquer := StandardMaterial3D.new()
+	lacquer.albedo_color = Color(0.04, 0.03, 0.03)
+	lacquer.roughness = 0.12
+	lacquer.clearcoat_enabled = true
+	lacquer.clearcoat = 1.0
+	var red := StandardMaterial3D.new()
+	red.albedo_color = Color(0.72, 0.08, 0.06)
+	red.roughness = 0.15
+	red.clearcoat_enabled = true
+	red.clearcoat = 1.0
+	var jade := enamel(Color(0.2, 0.62, 0.42))
+	var pivot := Vector3(0, -0.2 * s, 0)
+	var spread := deg_to_rad(150.0)
+	var ribs := 15
+	var inner := 0.12 * s
+	var outer := 0.48 * s
+	# gold leaf: one panel per gap between ribs, pleated (alternately tilted)
+	for i in ribs - 1:
+		var a0 := PI / 2.0 - spread / 2.0 + spread * i / (ribs - 1)
+		var a1 := PI / 2.0 - spread / 2.0 + spread * (i + 1) / (ribs - 1)
+		var am := (a0 + a1) / 2.0
+		var leaf := MeshInstance3D.new()
+		var bm := BoxMesh.new()
+		var w := 2.0 * outer * sin((a1 - a0) / 2.0)
+		bm.size = Vector3(w * 1.02, outer - inner, 0.006 * s)
+		leaf.mesh = bm
+		leaf.material_override = gold
+		var mid := (inner + outer) / 2.0
+		leaf.position = pivot + Vector3(cos(am) * mid, sin(am) * mid, 0.004 * s)
+		leaf.rotation.z = am - PI / 2.0
+		leaf.rotation.y = 0.18 if i % 2 == 0 else -0.18
+		root.add_child(leaf)
+	# the red sun on the leaf
+	var sun := MeshInstance3D.new()
+	var sc := CylinderMesh.new()
+	sc.top_radius = 0.075 * s
+	sc.bottom_radius = 0.075 * s
+	sc.height = 0.01 * s
+	sun.mesh = sc
+	sun.rotation.x = PI / 2.0
+	sun.position = pivot + Vector3(0.12 * s, 0.33 * s, 0.03 * s)
+	sun.material_override = red
+	root.add_child(sun)
+	# black-lacquer ribs from the rivet to the rim
+	for i in ribs:
+		var a := PI / 2.0 - spread / 2.0 + spread * i / (ribs - 1)
+		var rib := MeshInstance3D.new()
+		var rb := BoxMesh.new()
+		rb.size = Vector3(0.014 * s, outer + 0.02 * s, 0.012 * s)
+		rib.mesh = rb
+		rib.material_override = lacquer
+		rib.position = pivot + Vector3(cos(a), sin(a), 0) * (outer / 2.0) + Vector3(0, 0, 0.012 * s)
+		rib.rotation.z = a - PI / 2.0
+		root.add_child(rib)
+	# jade rivet and tassel
+	var rivet := MeshInstance3D.new()
+	var rc := CylinderMesh.new()
+	rc.top_radius = 0.03 * s
+	rc.bottom_radius = 0.03 * s
+	rc.height = 0.03 * s
+	rivet.mesh = rc
+	rivet.rotation.x = PI / 2.0
+	rivet.position = pivot + Vector3(0, 0, 0.02 * s)
+	rivet.material_override = jade
+	root.add_child(rivet)
+	var tassel := MeshInstance3D.new()
+	var tc := CylinderMesh.new()
+	tc.top_radius = 0.01 * s
+	tc.bottom_radius = 0.025 * s
+	tc.height = 0.12 * s
+	tassel.mesh = tc
+	tassel.position = pivot + Vector3(0, -0.08 * s, 0.02 * s)
+	tassel.material_override = jade
+	root.add_child(tassel)
+	# lacquered stand
+	var stand := MeshInstance3D.new()
+	var sb := BoxMesh.new()
+	sb.size = Vector3(0.36 * s, 0.05 * s, 0.14 * s)
+	stand.mesh = sb
+	stand.position = pivot + Vector3(0, -0.15 * s, 0)
+	stand.material_override = lacquer
+	root.add_child(stand)
 	return root

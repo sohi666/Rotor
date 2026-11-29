@@ -136,7 +136,7 @@ func _process(delta: float) -> void:
 	if _spin:
 		# round treasures turn; flat ones (the scarab) sway so they never show their edge
 		_t += delta
-		if _spin.name == "ScarabOfThebes":
+		if _spin.name in ["ScarabOfThebes", "CraneFan"]:
 			_spin.rotation.y = sin(_t * 0.6) * 0.45
 		else:
 			_spin.rotation.y += delta * 0.35
