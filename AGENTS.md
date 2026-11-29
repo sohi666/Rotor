@@ -7,6 +7,8 @@ Plan and phases: docs in the claude.ai project, rotor/GODOT_2.0_PROPOSAL.md.
 
 ```bash
 npx tsx tools/gen_levels.ts                          # data/levels.json from the 1.0 TS engine (tools/engine)
+npx tsx tools/gen_levels.ts --from=81 --to=100      # fill part of the per-level cache (5-ring levels take minutes)
+godot --headless --script tests/test_hints.gd        # hints win from every single stray turn
 godot --headless --script tests/test_rules.gd        # replays every stored solution through rules.gd
 xvfb-run godot --path . --resolution 540x1170 -- --fresh --scene=play --level=11 --shot=out.png --shot-at=2.5
 xvfb-run godot --path . --resolution 540x1170 -- --fresh --scene=finale --unlock=31 --autoplay=0.35 --shot=f.png --shot-at=19

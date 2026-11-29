@@ -70,9 +70,9 @@ function montreal(n: number): Spec {
 
 /** The finale door: three nested locks, each harder than the wing's last level. */
 const FINALE: Spec[] = [
-  { rings: 3, spokes: 8, colors: 3, pins: 4, bolts: 1, par: [5, 6], minGap: 2, budgetSlack: 3 },
-  { rings: 4, spokes: 8, colors: 3, pins: 3, bolts: 2, par: [6, 7], minGap: 2, budgetSlack: 3, maxStates: 600_000 },
-  { rings: 4, spokes: 8, colors: 4, pins: 4, bolts: 2, par: [7, 8], minGap: 2, budgetSlack: 2, maxStates: 800_000 },
+  { rings: 4, spokes: 8, colors: 4, pins: 4, bolts: 2, par: [7, 8], minGap: 2, budgetSlack: 3, maxStates: 900_000 },
+  { rings: 4, spokes: 8, colors: 4, pins: 4, bolts: 2, lock: true, par: [8, 9], minGap: 2, budgetSlack: 3, maxStates: 900_000 },
+  { rings: 5, spokes: 8, colors: 4, pins: 4, bolts: 2, par: [8, 9], minGap: 2, budgetSlack: 2, maxStates: 1_500_000 },
 ];
 
 // Each level is cached by id + spec (tools/.levels-cache, not committed) so a long run can be
