@@ -77,6 +77,13 @@
   - **Art:** Runway pictures of an Inca doorway in a Cusco lane and the sun-disc gate.
   - **Treasure:** the Sun Disc of Cusco.
   - **All six wings are now built:** 600 levels plus six Grand Vaults.
+- **Build 2019: the rest of Phase B.**
+  - **Two new bonus rounds**, so six rotate every 5 levels (Safecracker, Ring Rush, Golden Rush, Tumbler Pick, Puzzle Box, Orrery):
+    - **Puzzle Box** (Kyoto's himitsu-bako): the box lights its panels in a secret order and the player slides them in that order, over three layers of 4, 5 and 6 moves. A wrong panel rattles the box and the order is shown again.
+    - **Orrery** (Prague): one crank, dragged left or right, turns four planet rings through gears at different speeds. Line every planet up with the constellation; fewer crank turns earn a better tier.
+  - **1.0's rewards are back:** star chests (every 15 stars, a fixed cycle shown before opening, a golden key every fifth), the 7-day key (day 7 is a golden key, a missed day never resets it), and the Lockbox, now real 3D styles for the rings, marbles and hub (1.0's ids and prices). All of it carries over from 1.0. Older 2.0 saves start with exactly one chest ready, as 1.0 did.
+  - **Opt-in statistics** (GameAnalytics, Cargo Swing's module): a Law 25 consent card and a Settings switch. They stay hidden and off until GameAnalytics keys are added. Before that: publish the privacy-page update (drafted on the `privacy-2.0` branch of rotor-info) and update the App Store and Play privacy forms in Phase C.
+- **Music:** the API key's credit cap was raised to 120,000 (Nov 30). New takes for every wing: Montréal in the style of Cargo Swing's Montréal port track (piano, Rhodes, acoustic guitar, brushed beat), and Prague, Venice and Cusco in the style of the Cairo and Kyoto tracks Sohrab liked (a regional lead instrument over a soft groove). Sohrab picks one take per wing.
 - **Music:** Sohrab didn't like any of the Montréal jazz takes. A calm cinematic piano is queued for Montréal, and an astronomical-clock track for Prague. Both are waiting for the ElevenLabs key cap (60,000) to be raised; Prague uses Montréal's track until then.
 - **Next:** music for all wings once the ElevenLabs key cap is raised, then Phase C (store listing and release).
 
