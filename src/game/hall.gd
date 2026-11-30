@@ -106,7 +106,7 @@ func build(treasures: Array) -> void:
 		add_child(spot)
 		if WINGS[i] in treasures:
 			var kind: String = str(Wings.get_data(WINGS[i])["treasure"]) if WINGS[i] in Wings.DATA else "egg"
-			var t := Treasures.make(kind, {"scarab": 1.5, "fan": 1.7}.get(kind, 1.0))
+			var t := Treasures.make(kind, {"scarab": 1.5, "fan": 1.7, "astrolabe": 1.5}.get(kind, 1.0))
 			t.position = Vector3(x, 0.47, 0)
 			add_child(t)
 			_exhibits[i] = t
@@ -136,7 +136,7 @@ func _process(delta: float) -> void:
 	if _spin:
 		# round treasures turn; flat ones (the scarab) sway so they never show their edge
 		_t += delta
-		if _spin.name in ["ScarabOfThebes", "CraneFan"]:
+		if _spin.name in ["ScarabOfThebes", "CraneFan", "Astrolabe"]:
 			_spin.rotation.y = sin(_t * 0.6) * 0.45
 		else:
 			_spin.rotation.y += delta * 0.35

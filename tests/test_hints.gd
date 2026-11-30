@@ -11,6 +11,10 @@ func _init() -> void:
 	var no_plan := 0
 	for w in Levels.wings():
 		for def in w["levels"] + w["finale"]:
+			# Prague's clock marbles move on every turn, so a stray turn can't be undone by turning
+			# rings back: those levels' hints search (Play.hint) or rewind instead of a quick plan
+			if "clock" in def.get("twists", []):
+				continue
 			var sol: Array = def["solution"]
 			var budget := int(def.get("budget", 0))
 			var cap := budget if budget > 0 else int(def["par"]) + 6

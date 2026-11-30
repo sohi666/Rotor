@@ -130,6 +130,8 @@ static func make(kind: String, scale := 1.0) -> Node3D:
 		return scarab(scale)
 	if kind == "fan":
 		return fan(scale)
+	if kind == "astrolabe":
+		return astrolabe(scale)
 	return egg(scale)
 
 
@@ -324,4 +326,121 @@ static func fan(scale := 1.0) -> Node3D:
 	stand.position = pivot + Vector3(0, -0.15 * s, 0)
 	stand.material_override = lacquer
 	root.add_child(stand)
+	return root
+
+
+## Prague's treasure: an astrolabe standing upright: a gilded mater with a blue-enamel plate and
+## engraved circles, a pierced rete with star pointers, an alidade across, and the throne and
+## ring it hangs from, on a small gilt stand (faces the viewer).
+static func astrolabe(scale := 1.0) -> Node3D:
+	var root := Node3D.new()
+	root.name = "Astrolabe"
+	var s := scale
+	var gold := Mats.metal(Color(1.0, 0.8, 0.4), 0.2)
+	var dark := Mats.metal(Color(0.62, 0.47, 0.24), 0.35)
+	var blue := enamel(Color(0.08, 0.16, 0.5))
+	var c := Vector3(0, 0.05 * s, 0)
+	# mater (rim) and plate
+	var rim := MeshInstance3D.new()
+	rim.mesh = Meshes.ring(0.27 * s, 0.32 * s, 0.04 * s, 0.008 * s, 64)
+	rim.position = c
+	rim.material_override = gold
+	root.add_child(rim)
+	var plate := MeshInstance3D.new()
+	var pc := CylinderMesh.new()
+	pc.top_radius = 0.27 * s
+	pc.bottom_radius = 0.27 * s
+	pc.height = 0.02 * s
+	pc.radial_segments = 64
+	plate.mesh = pc
+	plate.rotation.x = PI / 2.0
+	plate.position = c
+	plate.material_override = blue
+	root.add_child(plate)
+	# engraved circles (almucantars) and the tropic rings
+	for k in 4:
+		var e := MeshInstance3D.new()
+		var rr := (0.07 + 0.05 * k) * s
+		e.mesh = Meshes.ring(rr, rr + 0.006 * s, 0.004 * s, 0.002 * s, 48)
+		e.position = c + Vector3(0, (0.02 * k - 0.02) * s, 0.012 * s)
+		e.material_override = gold
+		root.add_child(e)
+	# hour ticks on the rim
+	for k in 24:
+		var a := TAU * k / 24.0
+		var t := MeshInstance3D.new()
+		var tb := BoxMesh.new()
+		tb.size = Vector3(0.006 * s, (0.03 if k % 6 == 0 else 0.018) * s, 0.01 * s)
+		t.mesh = tb
+		t.position = c + Vector3(cos(a), sin(a), 0) * 0.29 * s + Vector3(0, 0, 0.025 * s)
+		t.rotation.z = a - PI / 2.0
+		t.material_override = dark
+		root.add_child(t)
+	# rete: an off-centre ecliptic ring with flame-shaped star pointers
+	var ecl := MeshInstance3D.new()
+	ecl.mesh = Meshes.ring(0.15 * s, 0.17 * s, 0.01 * s, 0.003 * s, 48)
+	ecl.position = c + Vector3(0, 0.06 * s, 0.03 * s)
+	ecl.material_override = gold
+	root.add_child(ecl)
+	for k in 7:
+		var a := TAU * k / 7.0 + 0.3
+		var star := MeshInstance3D.new()
+		var pm := PrismMesh.new()
+		pm.size = Vector3(0.03 * s, 0.07 * s, 0.008 * s)
+		star.mesh = pm
+		star.position = c + Vector3(cos(a), sin(a), 0) * 0.2 * s + Vector3(0, 0, 0.032 * s)
+		star.rotation.z = a - PI / 2.0
+		star.material_override = gold
+		root.add_child(star)
+	# alidade across the face, with a pin
+	var ali := MeshInstance3D.new()
+	var ab := BoxMesh.new()
+	ab.size = Vector3(0.6 * s, 0.025 * s, 0.01 * s)
+	ali.mesh = ab
+	ali.rotation.z = 0.5
+	ali.position = c + Vector3(0, 0, 0.042 * s)
+	ali.material_override = dark
+	root.add_child(ali)
+	var pin := MeshInstance3D.new()
+	var sp := SphereMesh.new()
+	sp.radius = 0.022 * s
+	sp.height = 0.044 * s
+	pin.mesh = sp
+	pin.position = c + Vector3(0, 0, 0.05 * s)
+	pin.material_override = gold
+	root.add_child(pin)
+	# throne and hanging ring on top
+	var throne := MeshInstance3D.new()
+	var thb := BoxMesh.new()
+	thb.size = Vector3(0.1 * s, 0.07 * s, 0.03 * s)
+	throne.mesh = thb
+	throne.position = c + Vector3(0, 0.34 * s, 0)
+	throne.material_override = gold
+	root.add_child(throne)
+	var ring := MeshInstance3D.new()
+	var tm := TorusMesh.new()
+	tm.inner_radius = 0.03 * s
+	tm.outer_radius = 0.042 * s
+	ring.mesh = tm
+	ring.rotation.x = PI / 2.0
+	ring.position = c + Vector3(0, 0.41 * s, 0)
+	ring.material_override = gold
+	root.add_child(ring)
+	# stand
+	var post := MeshInstance3D.new()
+	var pcy := CylinderMesh.new()
+	pcy.top_radius = 0.02 * s
+	pcy.bottom_radius = 0.03 * s
+	pcy.height = 0.08 * s
+	post.mesh = pcy
+	post.position = c + Vector3(0, -0.36 * s, 0)
+	post.material_override = gold
+	root.add_child(post)
+	var base := MeshInstance3D.new()
+	var bb := BoxMesh.new()
+	bb.size = Vector3(0.3 * s, 0.04 * s, 0.14 * s)
+	base.mesh = bb
+	base.position = c + Vector3(0, -0.41 * s, 0)
+	base.material_override = dark
+	root.add_child(base)
 	return root
