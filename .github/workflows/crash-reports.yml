@@ -1,0 +1,20 @@
+name: TestFlight crash reports
+# Push any commit to the crash-run branch to print the latest shared TestFlight crash reports
+# (crash type and stack only; see scripts/ci/crash_reports.mjs).
+on:
+  push:
+    branches: [crash-run]
+jobs:
+  crashes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - run: node scripts/ci/crash_reports.mjs
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          LIMIT: 6
