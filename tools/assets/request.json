@@ -18,7 +18,9 @@
     "stone_brick_wall_001",
     "monastery_stone_floor",
     "red_plaster_weathered",
-    "marble_mosaic_tiles"
+    "marble_mosaic_tiles",
+    "japanese_stone_wall",
+    "stone_pavers"
   ],
   "hdris": [
     "ballroom",
@@ -27,7 +29,8 @@
     "small_cave",
     "wooden_lounge",
     "church_meeting_room",
-    "mirrored_hall"
+    "mirrored_hall",
+    "sepulchral_chapel_rotunda"
   ],
   "res": "1k",
   "hdri_res": "1k"
