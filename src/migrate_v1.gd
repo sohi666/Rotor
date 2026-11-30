@@ -66,6 +66,21 @@ static func apply(p: Dictionary, d: Dictionary) -> Dictionary:
 		d["settings"]["lang"] = st["lang"]
 	if p.get("streak") is Dictionary:
 		d["streak"] = p["streak"]
+	# 1.0's star chests, 7-day key, golden keys and Lockbox styles (same ids)
+	if p.get("chests") is Dictionary:
+		d["chests"] = {"opened": int(p["chests"].get("opened", 0)), "starsSpent": int(p["chests"].get("starsSpent", 0))}
+	if p.get("keys") is Dictionary:
+		d["keys"] = {"day": clampi(int(p["keys"].get("day", 1)), 1, 7), "lastClaim": p["keys"].get("lastClaim")}
+	d["golden_keys"] = int(d.get("golden_keys", 0)) + maxi(0, int(p.get("goldenKeys", 0)))
+	if p.get("skins") is Dictionary:
+		var sk: Dictionary = d["skins"]
+		for id in p["skins"].get("owned", []):
+			if Rewards.SKINS.has(str(id)) and not str(id) in sk["owned"]:
+				sk["owned"].append(str(id))
+		for pair in [["dial", "dial"], ["pins", "marbles"], ["hub", "hub"]]:
+			var id := str(p["skins"].get(pair[0], ""))
+			if id in sk["owned"] and Rewards.SKINS[id]["kind"] == pair[1]:
+				sk[pair[1]] = id
 	# days already opened in 1.0 stay opened (no second reward for today)
 	var won := {}
 	for date in p.get("daily", {}):

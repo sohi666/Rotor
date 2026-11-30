@@ -25,7 +25,7 @@ static func defaults() -> Dictionary:
 		"intro_seen": false,
 		"daily": {},                      # "YYYY-MM-DD" -> {won, turns, par, clears}
 		"streak": {"current": 0, "best": 0, "lastDate": null},
-	}
+	}.merged(Rewards.defaults())
 
 
 static func load_data() -> void:
@@ -36,6 +36,12 @@ static func load_data() -> void:
 		if got is Dictionary:
 			for k in got:
 				d[k] = got[k]
+			if not got.has("chests"):
+				# saves from before star chests start with exactly one chest ready (as 1.0 did)
+				var n := 0
+				for k in d["stars"]:
+					n += int(d["stars"][k])
+				d["chests"] = {"opened": 0, "starsSpent": maxi(0, n - Rewards.CHEST_COST)}
 	if str(d["settings"].get("lang", "")) == "":
 		d["settings"]["lang"] = "fr" if OS.get_locale_language() == "fr" else "en"
 

@@ -19,6 +19,7 @@ const RING_COLORS := [Color(0.88, 0.69, 0.38), Color(0.47, 0.36, 0.25), Color(0.
 ## The wing's ring metals and hub enamel (Wings.DATA), set when the wing changes.
 static var palette: Array = RING_COLORS
 static var hub_enamel := Color(0.09, 0.24, 0.19)
+static var marble_colors: Array = MARBLE_COLORS   # Lockbox marble style (Rewards.marble_colors)
 
 var rules: Rules
 var outer := 1.0           # outer radius of the last ring
@@ -186,13 +187,13 @@ func _make_cell(r: int, p: int, v: int) -> Node3D:
 	if Rules.is_clock(v):
 		_clock_face(n, size)
 	# colours only by default; Settings > Colour symbols inlays 1.0's symbols
-	ball.material_override = Mats.marble(MARBLE_COLORS[c], c if SaveData.setting("color_symbols") else -1, size)
+	ball.material_override = Mats.marble(marble_colors[c], c if SaveData.setting("color_symbols") else -1, size)
 	if Rules.is_sun(v):
 		# Cusco: a gold sun crown; the stone glows when it faces the sun at the top (refresh_mirrors)
-		var sm2: ShaderMaterial = Mats.marble(MARBLE_COLORS[c].darkened(0.25), c if SaveData.setting("color_symbols") else -1, size).duplicate()
+		var sm2: ShaderMaterial = Mats.marble(marble_colors[c].darkened(0.25), c if SaveData.setting("color_symbols") else -1, size).duplicate()
 		ball.material_override = sm2
 		n.set_meta("sun", sm2)
-		n.set_meta("sun_color", MARBLE_COLORS[c])
+		n.set_meta("sun_color", marble_colors[c])
 		_sun_crown(n, size)
 		return n
 	if Rules.is_key(v):
@@ -509,7 +510,7 @@ func refresh_mirrors() -> void:
 			var c := Rules.mirror_color(rules.cells, rules.S, r, p)
 			var col := Color(0.74, 0.76, 0.8)
 			if c >= 0:
-				col = Color(0.85, 0.87, 0.9).lerp(MARBLE_COLORS[c], 0.72)
+				col = Color(0.85, 0.87, 0.9).lerp(marble_colors[c], 0.72)
 			elif c == -2:
 				col = Color(0.92, 0.92, 0.96)
 			mm.set_shader_parameter("base_color", col)

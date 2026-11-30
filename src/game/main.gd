@@ -58,6 +58,12 @@ func _ready() -> void:
 	if opts.has("vault-open"):
 		SaveData.d["finales"] = ["montreal", WING]
 		SaveData.d["treasures"] = ["montreal", WING]
+	if opts.has("skins"):   # renders: --skins=midnight,neon,obsidian (owned and worn)
+		for id in str(opts["skins"]).split(","):
+			if Rewards.SKINS.has(id):
+				if not id in SaveData.d["skins"]["owned"]:
+					SaveData.d["skins"]["owned"].append(id)
+				Rewards.equip(id)
 	font = load("res://assets/fonts/Limelight-Regular.ttf")
 	_apply_wing()
 	sfx = Sfx.new()
@@ -131,6 +137,9 @@ func _ready() -> void:
 			# the bonus offer card: --scene=card --card=spin|rush|pick|safe
 			show_home()
 			ui.bonus_card(opts.get("card", "spin"))
+		"chest", "key", "lockbox":
+			show_home()
+			_on_action({"chest": "chest", "key": "daily_key", "lockbox": "lockbox"}[opts["scene"]], null)
 		_:
 			show_home()
 
@@ -164,8 +173,10 @@ func set_wing(id: String) -> void:
 
 func _apply_wing() -> void:
 	var w := Wings.get_data(WING)
-	Dial.palette = w["rings"]
-	Dial.hub_enamel = w["hub"]
+	# the wing's own colours, unless a Lockbox style is equipped
+	Dial.palette = Rewards.ring_palette(w["rings"])
+	Dial.hub_enamel = Rewards.hub_color(w["hub"])
+	Dial.marble_colors = Rewards.marble_colors(Dial.MARBLE_COLORS)
 	if ui:
 		ui.wing = WING
 
@@ -767,6 +778,49 @@ func _on_action(name: String, arg: Variant) -> void:
 			ui.close_card()
 			if mode == "home":
 				show_home()
+		"card_close":
+			ui.close_card()
+		# star chest, 7-day key, Lockbox (Rewards): rewards are shown before they are given
+		"chest":
+			ui.chest_card()
+		"chest_open":
+			var r := Rewards.open_chest()
+			if not r.is_empty():
+				Sfx.play("jackpot")
+				Sfx.buzz("win")
+				ui.reward_card(T.s("chest_title"), Rewards.lines(r))
+		"daily_key":
+			ui.key_card()
+		"key_claim":
+			var day := Rewards.key_day()
+			var r := Rewards.claim_key()
+			if not r.is_empty():
+				Sfx.play("unlock")
+				Sfx.buzz("unlock")
+				ui.reward_card(T.s("key_day", day), Rewards.lines(r))
+		"reward_close":
+			Sfx.play("coin4")
+			ui.close_card()
+			show_home()
+		"lockbox":
+			ui.lockbox_card()
+		"skin":
+			var id := str(arg)
+			if Rewards.owns(id):
+				Rewards.equip(id)
+				_apply_wing()
+				show_home()
+				ui.lockbox_card()
+			else:
+				ui.skin_buy_card(id)
+		"skin_buy", "skin_key":
+			var ok := Rewards.buy(str(arg)) if name == "skin_buy" else Rewards.open_with_key(str(arg))
+			if ok:
+				Sfx.play("unlock")
+				Sfx.buzz("unlock")
+				_apply_wing()
+				show_home()
+			ui.lockbox_card()
 		"toggle":
 			SaveData.d["settings"][arg] = not SaveData.setting(arg)
 			SaveData.save()

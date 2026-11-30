@@ -690,7 +690,7 @@ func treasure_card() -> void:
 func show_home(level: int, stars: int, total: int, finale_open: bool) -> void:
 	clear()
 	scrims(root, 430, 300, 0.75)
-	_top_bar(root, coin_chip(), Control.new(), medal("settings", "", "settings", 84))
+	_top_bar(root, coin_chip(), _reward_medals(), medal("settings", "", "settings", 84))
 	var title := label(T.s("title"), 150, BRASS, title_font)
 	title.set_anchors_preset(Control.PRESET_TOP_WIDE)
 	title.offset_top = _top_margin() + 70
@@ -787,6 +787,143 @@ func show_home(level: int, stars: int, total: int, finale_open: bool) -> void:
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		h.add_child(b)
 	v.add_child(h)
+
+
+## Star chest, 7-day key and Lockbox, beside Settings on the home screen. A badge shows what is
+## waiting: chests ready, a key to claim today, golden keys in hand.
+func _reward_medals() -> Control:
+	var h := HBoxContainer.new()
+	h.alignment = BoxContainer.ALIGNMENT_END
+	h.add_theme_constant_override("separation", 10)
+	var chest := medal("gift", "", "chest", 84)
+	var ready := int(Rewards.chest_progress()["ready"])
+	if ready > 0:
+		_badge(chest, 84).text = str(ready)
+	var key := medal("key-round", "", "daily_key", 84)
+	if Rewards.can_claim_key():
+		_badge(key, 84).text = "!"
+	var box := medal("palette", "", "lockbox", 84)
+	var gk := int(SaveData.d.get("golden_keys", 0))
+	if gk > 0:
+		_badge(box, 84).text = str(gk)
+	for m in [chest, key, box]:
+		m.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+		h.add_child(m)
+	return h
+
+
+## The star chest: how far the bar is, and what the next chest holds (shown before it is opened).
+func chest_card() -> void:
+	var pr := Rewards.chest_progress()
+	var ready := int(pr["ready"])
+	var rows := [_title(T.s("chest_title"), 50), _body(T.s("chest_body", Rewards.CHEST_COST))]
+	var bar := ProgressBar.new()
+	bar.max_value = Rewards.CHEST_COST
+	bar.value = int(pr["have"])
+	bar.show_percentage = false
+	bar.custom_minimum_size = Vector2(0, 26)
+	var bg := StyleBoxFlat.new()
+	bg.bg_color = Color(0.2, 0.15, 0.1, 0.25)
+	bg.set_corner_radius_all(13)
+	var fg := StyleBoxFlat.new()
+	fg.bg_color = BRASS
+	fg.set_corner_radius_all(13)
+	bar.add_theme_stylebox_override("background", bg)
+	bar.add_theme_stylebox_override("fill", fg)
+	rows.append(bar)
+	rows.append(label(T.s("chest_ready", ready) if ready > 0 else T.s("chest_bar", [int(pr["have"]), Rewards.CHEST_COST]), 28, INK, body_bold, HORIZONTAL_ALIGNMENT_CENTER, true))
+	rows.append(_rule())
+	rows.append(label(T.s("chest_inside"), 24, INK_SOFT, body_bold, HORIZONTAL_ALIGNMENT_CENTER, true))
+	rows.append(label(" · ".join(Rewards.lines(Rewards.next_chest())), 32, TITLE, body_bold, HORIZONTAL_ALIGNMENT_CENTER, true))
+	var buttons := [button(T.s("close"), false, "card_close", null, 30)]
+	if ready > 0:
+		buttons.append(button(T.s("chest_open"), true, "chest_open", null, 32, "gift"))
+	card(rows, buttons)
+
+
+## The 7-day key: a row of seven days, today's highlighted; day 7 is a golden key.
+func key_card() -> void:
+	var day := Rewards.key_day()
+	var can := Rewards.can_claim_key()
+	var rows := [_title(T.s("key_title"), 50), _body(T.s("key_body"))]
+	var grid := GridContainer.new()
+	grid.columns = 4
+	grid.add_theme_constant_override("h_separation", 10)
+	grid.add_theme_constant_override("v_separation", 10)
+	for i in 7:
+		var p := PanelContainer.new()
+		var st := StyleBoxFlat.new()
+		var here := i + 1 == day
+		st.bg_color = BRASS if here and can else (Color(0.2, 0.15, 0.1, 0.12) if i + 1 >= day else Color(0.25, 0.55, 0.35, 0.25))
+		st.set_corner_radius_all(14)
+		st.content_margin_top = 8
+		st.content_margin_bottom = 8
+		p.add_theme_stylebox_override("panel", st)
+		p.custom_minimum_size = Vector2(148, 0)
+		var v := VBoxContainer.new()
+		v.add_theme_constant_override("separation", 0)
+		v.add_child(label(T.s("key_day", i + 1), 22, INK_SOFT, body_bold, HORIZONTAL_ALIGNMENT_CENTER))
+		v.add_child(label(" ".join(Rewards.lines(Rewards.KEY_DAYS[i])) if i < 6 else T.s("golden_key"), 22, INK, body_bold, HORIZONTAL_ALIGNMENT_CENTER, true))
+		p.add_child(v)
+		grid.add_child(p)
+	var c := CenterContainer.new()
+	c.add_child(grid)
+	rows.append(c)
+	var buttons := [button(T.s("close"), false, "card_close", null, 30)]
+	if can:
+		buttons.append(button(T.s("key_claim", day), true, "key_claim", null, 32, "key-round"))
+	else:
+		rows.append(label(T.s("key_tomorrow"), 26, INK_SOFT, body_bold, HORIZONTAL_ALIGNMENT_CENTER, true))
+	card(rows, buttons)
+
+
+## The Lockbox: dial, marble and hub styles. Tap a style to wear it, or to buy or open it.
+func lockbox_card() -> void:
+	var gk := int(SaveData.d.get("golden_keys", 0))
+	var rows := [_title(T.s("lockbox_title"), 50), _body(T.s("lockbox_body"))]
+	if gk > 0:
+		rows.append(label(T.s("golden_keys_n", gk), 26, TITLE, body_bold, HORIZONTAL_ALIGNMENT_CENTER, true))
+	for kind in Rewards.KINDS:
+		rows.append(label(T.s("lockbox_" + kind), 26, INK_SOFT, body_bold, HORIZONTAL_ALIGNMENT_CENTER))
+		var grid := GridContainer.new()
+		grid.columns = 2
+		grid.add_theme_constant_override("h_separation", 10)
+		grid.add_theme_constant_override("v_separation", 10)
+		for id in Rewards.ids_of(kind):
+			var text := T.s("skin_" + id)
+			if Rewards.equipped(kind) == id:
+				text += "  ✓"
+			elif not Rewards.owns(id):
+				text += " · ● %d" % int(Rewards.SKINS[id]["price"])
+			var b := button(text, Rewards.equipped(kind) == id, "skin", id, 24)
+			b.custom_minimum_size = Vector2(300, 0)
+			grid.add_child(b)
+		var c := CenterContainer.new()
+		c.add_child(grid)
+		rows.append(c)
+	card(rows, [button(T.s("close"), false, "card_close", null, 30)])
+
+
+## Buying or opening a style: price up front, with the golden key as the other way in.
+func skin_buy_card(id: String) -> void:
+	var price := int(Rewards.SKINS[id]["price"])
+	var rows := [_title(T.s("skin_" + id), 50), _body(T.s("skin_buy_body", [T.s("lockbox_" + str(Rewards.SKINS[id]["kind"])).to_lower(), price]))]
+	var buttons := [button(T.s("close"), false, "lockbox", null, 28)]
+	if int(SaveData.d.get("golden_keys", 0)) > 0:
+		buttons.append(button(T.s("use_golden_key"), false, "skin_key", id, 28, "key-round"))
+	if int(SaveData.d["coins"]) >= price:
+		buttons.append(button("● %d" % price, true, "skin_buy", id, 30, "coins"))
+	else:
+		rows.append(label(T.s("not_enough_coins"), 26, INK_SOFT, body_bold, HORIZONTAL_ALIGNMENT_CENTER, true))
+	card(rows, buttons)
+
+
+## A reward handed out (chest, key): what came, and a Collect button that only closes the card.
+func reward_card(title: String, lines: Array) -> void:
+	var rows := [_title(title, 54)]
+	for r in lines:
+		rows.append(label(r, 32, INK, body_bold, HORIZONTAL_ALIGNMENT_CENTER))
+	card(rows, [button(T.s("collect"), true, "reward_close", null, 32, "coins")])
 
 
 ## The wing's entrance, shown the first time the player walks into Montréal: the bank's bronze
