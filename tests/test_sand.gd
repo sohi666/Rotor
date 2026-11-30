@@ -34,6 +34,8 @@ func _ch(v: int) -> String:
 		return "#"
 	if v == Rules.WILD:
 		return "*"
+	if v == Rules.MIRROR:
+		return "@"
 	if Rules.is_clock(v):
 		return str(Rules.color_of(v) + 1)
 	var c := "abcdef"[Rules.color_of(v)]

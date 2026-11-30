@@ -2,6 +2,7 @@ import {
   BOLT,
   CLOCK_BASE,
   COLOR_BASE,
+  MIRROR,
   EMPTY,
   KEY_BASE,
   type GameState,
@@ -18,6 +19,7 @@ import {
 
 /** Colour index 0..5 of a coloured or keyed pin, -1 otherwise. */
 export function colorOf(v: number): number {
+  if (v === MIRROR) return -1;
   if (v >= CLOCK_BASE) return v - CLOCK_BASE;
   if (v >= KEY_BASE) return v - KEY_BASE;
   if (v >= COLOR_BASE) return v - COLOR_BASE;
@@ -33,10 +35,10 @@ export function isKey(v: number): boolean {
 }
 
 export function isClock(v: number): boolean {
-  return v >= CLOCK_BASE;
+  return v >= CLOCK_BASE && v < MIRROR;
 }
 
-const CHAR_TO_CELL: Record<string, number> = { '.': EMPTY, '#': BOLT, '*': WILD };
+const CHAR_TO_CELL: Record<string, number> = { '.': EMPTY, '#': BOLT, '*': WILD, '@': MIRROR };
 
 export function charToCell(ch: string): number {
   if (ch in CHAR_TO_CELL) return CHAR_TO_CELL[ch];
@@ -53,6 +55,7 @@ export function cellToChar(v: number): string {
   if (v === EMPTY) return '.';
   if (v === BOLT) return '#';
   if (v === WILD) return '*';
+  if (v === MIRROR) return '@';
   if (v >= CLOCK_BASE) return String(v - CLOCK_BASE + 1);
   if (v >= KEY_BASE) return String.fromCharCode(65 + v - KEY_BASE);
   return String.fromCharCode(97 + v - COLOR_BASE);
@@ -137,7 +140,17 @@ export function findClears(cells: Int8Array, R: number, S: number): number[] {
         break;
       }
       if (v === WILD) continue;
-      const c = colorOf(v);
+      let c = colorOf(v);
+      if (v === MIRROR) {
+        // Venice: the colour of the marble opposite on the same ring (a pearl there: matches any)
+        const o = cells[r * S + ((p + S / 2) % S)];
+        if (o === WILD) continue;
+        c = colorOf(o);
+        if (c < 0) {
+          ok = false;
+          break;
+        }
+      }
       if (color === -1) color = c;
       else if (c !== color) {
         ok = false;
@@ -286,7 +299,8 @@ export function mightBeSolvable(state: GameState): boolean {
     let n = 0;
     for (let p = 0; p < S; p++) {
       const v = cells[r * S + p];
-      if (v === WILD) {
+      if (v === WILD || v === MIRROR) {
+        // a mirror can take any colour that sits opposite it, so count it like a pearl here
         w++;
         n++;
       } else if (v >= COLOR_BASE) {
@@ -328,7 +342,7 @@ export function canonicalKey(state: GameState): string {
   return state.locked ? best + state.locked : best;
 }
 
-const KEY_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVW';
+const KEY_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWX';
 
 export function linksOf(state: GameState, ring: number): Link[] {
   return state.links.filter(([driver, follower]) => driver === ring || follower === ring);

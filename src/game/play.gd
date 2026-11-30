@@ -176,6 +176,7 @@ func turn(ring: int, n: int, group := []) -> void:
 	dial.settle(group, n)
 	Sfx.play("ratchet", -6.0)
 	var popped := dial.apply(res)
+	dial.refresh_mirrors()
 	_update_hub()
 	changed.emit()
 	var steps: Array = res.get("steps", [])

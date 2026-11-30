@@ -14,6 +14,8 @@ export interface GenSpec {
   link?: 'same' | 'counter';
   wilds?: number;
   lock?: boolean;
+  /** Venice: how many marbles are mirror marbles (on distinct rings). */
+  mirrors?: number;
   /** Prague: how many marbles are clock marbles (step one slot clockwise after every turn). */
   clock?: number;
   /** Cairo: marbles roll down their ring after a clear. */
@@ -58,6 +60,26 @@ function buildRings(spec: GenSpec, rng: Rng): { rings: string[]; links: Link[]; 
     if (!pinIdx.length) continue;
     const i = pinIdx[randInt(rng, 0, pinIdx.length - 1)];
     grid[r][i] = String(LETTERS.indexOf(grid[r][i]) + 1);
+  }
+  // Mirror marbles: every ring must keep the same colour mix (each clear takes one of a colour
+  // from every ring), so a mirror replaces one of two same-coloured marbles and is set opposite
+  // the other one, whose colour it then shows. Needs pins > colours (a repeated colour).
+  const mirrorRings = shuffle(rng, [...Array(R).keys()]).slice(0, Math.min(R, spec.mirrors ?? 0));
+  for (const r of mirrorRings) {
+    const g = grid[r];
+    const byColour = new Map<string, number[]>();
+    g.forEach((ch, i) => {
+      if (LETTERS.includes(ch)) byColour.set(ch, [...(byColour.get(ch) ?? []), i]);
+    });
+    const pairs = [...byColour.values()].filter((l) => l.length >= 2);
+    if (!pairs.length) continue;
+    const pair = pairs[randInt(rng, 0, pairs.length - 1)];
+    const anchor = pair[0];
+    const other = pair[1];
+    const opp = (anchor + S / 2) % S;
+    // move the second marble to the slot facing the first, then make it the mirror
+    [g[other], g[opp]] = [g[opp], g[other]];
+    g[opp] = '@';
   }
   const links: Link[] = [];
   if (spec.link) {
@@ -131,5 +153,6 @@ export function twistsOf(spec: GenSpec): Twist[] {
   if (spec.lock) t.push('lock');
   if (spec.sand) t.push('sand');
   if (spec.clock) t.push('clock');
+  if (spec.mirrors) t.push('mirror');
   return t;
 }

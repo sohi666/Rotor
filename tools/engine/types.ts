@@ -16,6 +16,8 @@ export const COLOR_BASE = 3;
 export const KEY_BASE = 9;
 /** Prague's clock marbles: CLOCK_BASE + colour; after every turn they step one slot clockwise. */
 export const CLOCK_BASE = 15;
+/** Venice's mirror marble: no colour of its own; it takes the colour of the marble opposite it on its ring. */
+export const MIRROR = 21;
 export const MAX_COLORS = 6;
 
 /**
@@ -57,7 +59,7 @@ export interface LevelDef {
   difficulty: number;
 }
 
-export type Twist = 'basics' | 'bolt' | 'link' | 'wild' | 'counter' | 'lock' | 'sand' | 'clock';
+export type Twist = 'basics' | 'bolt' | 'link' | 'wild' | 'counter' | 'lock' | 'sand' | 'clock' | 'mirror';
 
 export interface GameState {
   readonly R: number;

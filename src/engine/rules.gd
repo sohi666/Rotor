@@ -15,6 +15,7 @@ const WILD := 2
 const COLOR_BASE := 3
 const KEY_BASE := 9
 const CLOCK_BASE := 15   # Prague: clock marbles step one slot clockwise after every turn
+const MIRROR := 21       # Venice: no colour of its own; the colour of the marble opposite it
 
 var R := 0
 var S := 0
@@ -26,6 +27,8 @@ var sand := false       # Cairo: after a clear, marbles roll down their ring (se
 
 
 static func color_of(v: int) -> int:
+	if v == MIRROR:
+		return -1
 	if v >= CLOCK_BASE:
 		return v - CLOCK_BASE
 	if v >= KEY_BASE:
@@ -44,7 +47,16 @@ static func is_key(v: int) -> bool:
 
 
 static func is_clock(v: int) -> bool:
-	return v >= CLOCK_BASE
+	return v >= CLOCK_BASE and v < MIRROR
+
+
+## The colour a mirror marble at (ring, spoke) shows: that of the marble opposite it on its ring
+## (-1: none, -2: a pearl, which matches anything).
+static func mirror_color(c: PackedByteArray, ss: int, r: int, p: int) -> int:
+	var o := c[r * ss + (p + ss / 2) % ss]
+	if o == WILD:
+		return -2
+	return color_of(o)
 
 
 static func char_to_cell(ch: String) -> int:
@@ -55,6 +67,8 @@ static func char_to_cell(ch: String) -> int:
 			return BOLT
 		"*":
 			return WILD
+		"@":
+			return MIRROR
 	var c := ch.unicode_at(0)
 	if c >= 97 and c < 103:
 		return COLOR_BASE + c - 97
@@ -166,6 +180,13 @@ static func find_clears(c: PackedByteArray, rr: int, ss: int) -> Array:
 			if v == WILD:
 				continue
 			var col := color_of(v)
+			if v == MIRROR:
+				col = mirror_color(c, ss, r, p)
+				if col == -2:
+					continue
+				if col < 0:
+					ok = false
+					break
 			if color == -1:
 				color = col
 			elif col != color:

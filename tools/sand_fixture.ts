@@ -17,7 +17,7 @@ for (let k = 0; k < 400; k++) {
   const rings: string[] = [];
   for (let r = 0; r < R; r++) {
     let s = '';
-    for (let p = 0; p < S; p++) s += pick(['.', '.', 'a', 'b', 'c', 'a', 'b', '#', 'A', '*', '1', '2']);
+    for (let p = 0; p < S; p++) s += pick(['.', '.', 'a', 'b', 'c', 'a', 'b', '#', 'A', '*', '1', '2', '@']);
     rings.push(s);
   }
   const sand = rng() < 0.5;

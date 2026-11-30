@@ -77,6 +77,7 @@ func build(b: Rules, font: Font = null) -> void:
 			_add_lock(r)
 	for l in b.links:
 		_add_link(int(l[0]), int(l[1]), int(l[2]))
+	refresh_mirrors()
 	_build_hub()
 
 
@@ -152,6 +153,17 @@ func _make_cell(r: int, p: int, v: int) -> Node3D:
 	ball.mesh = sm
 	ball.position.z = size * 0.32
 	n.add_child(ball)
+	if v == Rules.MIRROR:
+		# Venice: chrome, tinted with the colour it copies (refresh_mirrors), with a silver bezel
+		var mm: ShaderMaterial = Mats.marble(Color(0.8, 0.82, 0.86), -1, size).duplicate()
+		ball.material_override = mm
+		n.set_meta("mirror", mm)
+		var bez := MeshInstance3D.new()
+		bez.mesh = Meshes.ring(size * 0.96, size * 1.26, 0.035, 0.01, 40)
+		bez.position.z = size * 0.3
+		bez.material_override = Mats.metal(Color(0.9, 0.92, 0.96), 0.08)
+		n.add_child(bez)
+		return n
 	if v == Rules.WILD:
 		ball.material_override = Mats.marble(Color(0.92, 0.92, 0.95), 5, size, true)
 		_socket(n, size, Color(0.85, 0.87, 0.9))
@@ -395,6 +407,27 @@ func roll(falls: Array) -> float:
 			var a := PI / 2.0 - TAU * k / rules.S
 			n.position = Vector3(cos(a) * rad, sin(a) * rad, z), a0, a1, dur).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	return longest
+
+
+## Venice: each mirror marble shows the colour of the marble opposite it on its ring (silver glass
+## when there is none). Call after anything moves or clears.
+func refresh_mirrors() -> void:
+	if not rules:
+		return
+	for r in rules.R:
+		for p in rules.S:
+			var n: Node3D = _slot_of[r][p]
+			if not n or not is_instance_valid(n) or not n.has_meta("mirror"):
+				continue
+			var mm: ShaderMaterial = n.get_meta("mirror")
+			var c := Rules.mirror_color(rules.cells, rules.S, r, p)
+			var col := Color(0.74, 0.76, 0.8)
+			if c >= 0:
+				col = Color(0.78, 0.8, 0.84).lerp(MARBLE_COLORS[c], 0.62)
+			elif c == -2:
+				col = Color(0.92, 0.92, 0.96)
+			mm.set_shader_parameter("base_color", col)
+			mm.set_shader_parameter("glow", 0.12 if c != -1 else 0.0)
 
 
 func unlock_ring(r: int) -> void:
