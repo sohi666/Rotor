@@ -55,7 +55,16 @@
   - **Carry-over:** on first launch, 2.0 reads 1.0's own save (an expo-sqlite file in the same app folder), so 1.0 doesn't need an update. 1.0 levels 1–100 become Montréal and 101–200 become Cairo, with their stars. Coins (plus a 200-coin thank-you), hints, undos, settings, the streak and Daily Lock days already won also carry over. A welcome card says what came along.
   - **Daily Lock:** 1.0's daily puzzles and rules, with a streak, coins once a day and a spoiler-free share text.
 - **ElevenLabs:** the account has credits (Creator plan, about 71k left). The API key's own cap of 60,000 blocked the Kyoto takes. Sohrab can raise that cap for the remaining wings' music.
-- **Next:** Prague, Venice and Cusco once music can be made, then Phase C (store listing and release).
+- **Build 2015: Prague, wing 4.**
+  - **Opens:** after Kyoto level 50.
+  - **Levels:** 100, plus a three-lock Grand Vault, all with clock marbles. After every turn, each clock marble steps one slot clockwise if that slot is free, and a line it completes clears.
+  - **Look:** a gothic stone room with bronze and blue-enamel rings.
+  - **Art:** Runway pictures of a snowy lane under the clock tower and the astronomical-dial gate.
+  - **Treasure:** the Astrolabe of Prague.
+  - **Also in this build:** Android backups of saved progress are on.
+  - **Hints:** on clock levels, Hint searches after a wrong turn and finds a move about 60% of the time within its time limit. Otherwise it rewinds to where the best path was left, and says so.
+- **Music:** Sohrab didn't like any of the Montréal jazz takes. A calm cinematic piano is queued for Montréal, and an astronomical-clock track for Prague. Both are waiting for the ElevenLabs key cap (60,000) to be raised; Prague uses Montréal's track until then.
+- **Next:** Venice and Cusco, then Phase C (store listing and release).
 
 ---
 
@@ -76,7 +85,7 @@ The player is a travelling locksmith who opens the world's legendary vaults. Eac
 | 1. Montréal | Art Deco bank vault | brushed brass, steel, walnut | core rules and bolts (from 1.0) |
 | 2. Cairo | Tomb gate | sandstone, gold leaf, lapis | **Sand**: after a clear, marbles roll down their ring toward the bottom; new lines cascade (built Nov 29) |
 | 3. Kyoto | Puzzle-box cabinet | black lacquer, jade, cedar | **Paired rings**: turning one ring turns its partner, the same way or geared the other way (built Nov 29) |
-| 4. Prague | Astronomical clock | bronze, blue enamel, star map | **Clock pins**: move one notch after every turn, a predictable moving obstacle |
+| 4. Prague | Astronomical clock | bronze, blue enamel, star map | **Clock marbles**: step one slot clockwise after every turn, if free (built Nov 29) |
 | 5. Venice | Doge's treasury | marble, Murano glass | **Mirror pins**: copy the colour of the opposite spoke |
 | 6. Cusco | Inca sun gate | gold, obsidian | **Sun spoke**: one spoke only unlocks when it faces the sun at the top |
 

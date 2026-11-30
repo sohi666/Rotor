@@ -14757,6 +14757,4728 @@
      ]
     }
    ]
+  },
+  {
+   "id": "prague",
+   "levels": [
+    {
+     "id": "prague-001",
+     "n": 1,
+     "spokes": 6,
+     "rings": [
+      "a...b.",
+      "...1.b"
+     ],
+     "par": 2,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       3
+      ]
+     ],
+     "difficulty": 2.8,
+     "budget": 0,
+     "twists": [
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-002",
+     "n": 2,
+     "spokes": 6,
+     "rings": [
+      "...ba.",
+      ".a2...",
+      "..b.a."
+     ],
+     "par": 3,
+     "solution": [
+      [
+       0,
+       3
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       0,
+       5
+      ]
+     ],
+     "difficulty": 4.3,
+     "budget": 0,
+     "twists": [
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-003",
+     "n": 3,
+     "spokes": 6,
+     "rings": [
+      ".ac.b.",
+      ".b.1.c",
+      ".cab.."
+     ],
+     "par": 3,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       2
+      ]
+     ],
+     "difficulty": 4.17,
+     "budget": 0,
+     "twists": [
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-004",
+     "n": 4,
+     "spokes": 6,
+     "rings": [
+      "b..a.c",
+      ".ba..c",
+      "1.c..b"
+     ],
+     "par": 4,
+     "solution": [
+      [
+       2,
+       3
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       1,
+       4
+      ]
+     ],
+     "difficulty": 6.37,
+     "budget": 0,
+     "twists": [
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-005",
+     "n": 5,
+     "spokes": 6,
+     "rings": [
+      "b.c..1",
+      "bc.a..",
+      "ab..c."
+     ],
+     "par": 4,
+     "solution": [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       1,
+       4
+      ]
+     ],
+     "difficulty": 5.57,
+     "budget": 0,
+     "twists": [
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-006",
+     "n": 6,
+     "spokes": 6,
+     "rings": [
+      "...cba",
+      "b.1.c.",
+      ".bac.."
+     ],
+     "par": 3,
+     "solution": [
+      [
+       1,
+       5
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       2
+      ]
+     ],
+     "difficulty": 6.17,
+     "budget": 0,
+     "twists": [
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-007",
+     "n": 7,
+     "spokes": 6,
+     "rings": [
+      ".a..cb",
+      "a.cb..",
+      "1c.b.."
+     ],
+     "par": 3,
+     "solution": [
+      [
+       0,
+       5
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       2,
+       1
+      ]
+     ],
+     "difficulty": 6.17,
+     "budget": 0,
+     "twists": [
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-008",
+     "n": 8,
+     "spokes": 6,
+     "rings": [
+      "cab...",
+      "...bca",
+      "1.b.c."
+     ],
+     "par": 3,
+     "solution": [
+      [
+       0,
+       4
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       1,
+       3
+      ]
+     ],
+     "difficulty": 6.03,
+     "budget": 0,
+     "twists": [
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-009",
+     "n": 9,
+     "spokes": 6,
+     "rings": [
+      ".a..c2",
+      "ca.b..",
+      "b..a.c"
+     ],
+     "par": 4,
+     "solution": [
+      [
+       2,
+       4
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       2,
+       4
+      ]
+     ],
+     "difficulty": 7.17,
+     "budget": 0,
+     "twists": [
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-010",
+     "n": 10,
+     "spokes": 6,
+     "rings": [
+      ".abc..",
+      ".3a.b.",
+      ".b..ac"
+     ],
+     "par": 5,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       2,
+       3
+      ]
+     ],
+     "difficulty": 6.83,
+     "budget": 0,
+     "master": true,
+     "twists": [
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-011",
+     "n": 11,
+     "spokes": 8,
+     "rings": [
+      ".b..a..c",
+      "....3ab.",
+      ".a..bc#."
+     ],
+     "par": 5,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       0,
+       3
+      ]
+     ],
+     "difficulty": 6.17,
+     "budget": 8,
+     "twists": [
+      "bolt",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-012",
+     "n": 12,
+     "spokes": 8,
+     "rings": [
+      ".ac....b",
+      "b.ca.#..",
+      "..a..3.b"
+     ],
+     "par": 4,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       6
+      ]
+     ],
+     "difficulty": 5.45,
+     "budget": 7,
+     "twists": [
+      "bolt",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-013",
+     "n": 13,
+     "spokes": 8,
+     "rings": [
+      ".a...b.3",
+      ".c.a.b#.",
+      ".ba.c..."
+     ],
+     "par": 4,
+     "solution": [
+      [
+       2,
+       4
+      ],
+      [
+       1,
+       7
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       4
+      ]
+     ],
+     "difficulty": 6.4,
+     "budget": 7,
+     "twists": [
+      "bolt",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-014",
+     "n": 14,
+     "spokes": 8,
+     "rings": [
+      "...cab..",
+      "..2.ac#.",
+      ".c...ba."
+     ],
+     "par": 4,
+     "solution": [
+      [
+       1,
+       2
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       2,
+       6
+      ]
+     ],
+     "difficulty": 6.31,
+     "budget": 7,
+     "twists": [
+      "bolt",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-015",
+     "n": 15,
+     "spokes": 8,
+     "rings": [
+      "c.a..b.#",
+      "a....bc.",
+      "1..b.c.."
+     ],
+     "par": 4,
+     "solution": [
+      [
+       0,
+       6
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       0,
+       6
+      ],
+      [
+       2,
+       7
+      ]
+     ],
+     "difficulty": 6.31,
+     "budget": 7,
+     "twists": [
+      "bolt",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-016",
+     "n": 16,
+     "spokes": 8,
+     "rings": [
+      ".c.ba...",
+      ".#c.a..b",
+      "2..c...a"
+     ],
+     "par": 4,
+     "solution": [
+      [
+       2,
+       5
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       6
+      ]
+     ],
+     "difficulty": 6.4,
+     "budget": 7,
+     "twists": [
+      "bolt",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-017",
+     "n": 17,
+     "spokes": 8,
+     "rings": [
+      "..ab..c.",
+      "..c.ab..",
+      ".1.c.b#."
+     ],
+     "par": 4,
+     "solution": [
+      [
+       0,
+       2
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       2,
+       5
+      ]
+     ],
+     "difficulty": 5.74,
+     "budget": 7,
+     "twists": [
+      "bolt",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-018",
+     "n": 18,
+     "spokes": 8,
+     "rings": [
+      "...b.ca.",
+      "3...b..a",
+      ".a.b.#.c"
+     ],
+     "par": 4,
+     "solution": [
+      [
+       1,
+       7
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       2,
+       6
+      ]
+     ],
+     "difficulty": 6.4,
+     "budget": 7,
+     "twists": [
+      "bolt",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-019",
+     "n": 19,
+     "spokes": 8,
+     "rings": [
+      "..a.c.b.",
+      ".3.ab..#",
+      "..c..ba."
+     ],
+     "par": 4,
+     "solution": [
+      [
+       0,
+       6
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       2,
+       6
+      ]
+     ],
+     "difficulty": 6.4,
+     "budget": 7,
+     "twists": [
+      "bolt",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-020",
+     "n": 20,
+     "spokes": 8,
+     "rings": [
+      "..3ab#..",
+      "..a..b.c",
+      ".c.b...a"
+     ],
+     "par": 5,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       2,
+       5
+      ]
+     ],
+     "difficulty": 6.55,
+     "budget": 7,
+     "master": true,
+     "twists": [
+      "bolt",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-021",
+     "n": 21,
+     "spokes": 8,
+     "rings": [
+      "ac.#.2a.",
+      "baa....3",
+      "cb..a..a"
+     ],
+     "par": 5,
+     "solution": [
+      [
+       0,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       2,
+       6
+      ]
+     ],
+     "difficulty": 8.15,
+     "budget": 8,
+     "twists": [
+      "bolt",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-022",
+     "n": 22,
+     "spokes": 8,
+     "rings": [
+      ".#a.ac.b",
+      "aa3.b...",
+      ".c2a...a"
+     ],
+     "par": 5,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       0,
+       7
+      ],
+      [
+       2,
+       4
+      ]
+     ],
+     "difficulty": 6.07,
+     "budget": 8,
+     "twists": [
+      "bolt",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-023",
+     "n": 23,
+     "spokes": 8,
+     "rings": [
+      "ca.a.b..",
+      ".3b.a..a",
+      "..a3#ab."
+     ],
+     "par": 5,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "difficulty": 8.53,
+     "budget": 8,
+     "twists": [
+      "bolt",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-024",
+     "n": 24,
+     "spokes": 8,
+     "rings": [
+      "c.a.a.#b",
+      "...ac.2a",
+      "1ac..b.."
+     ],
+     "par": 5,
+     "solution": [
+      [
+       0,
+       5
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       0,
+       3
+      ]
+     ],
+     "difficulty": 8.53,
+     "budget": 8,
+     "twists": [
+      "bolt",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-025",
+     "n": 25,
+     "spokes": 8,
+     "rings": [
+      "#.1.abc.",
+      "baa..c..",
+      ".b..ca.1"
+     ],
+     "par": 5,
+     "solution": [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       0,
+       6
+      ],
+      [
+       1,
+       2
+      ]
+     ],
+     "difficulty": 8.53,
+     "budget": 8,
+     "twists": [
+      "bolt",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-026",
+     "n": 26,
+     "spokes": 8,
+     "rings": [
+      "a2a...c.",
+      "..ac.ba.",
+      "b.#..1ac"
+     ],
+     "par": 5,
+     "solution": [
+      [
+       0,
+       4
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       0,
+       3
+      ]
+     ],
+     "difficulty": 8.01,
+     "budget": 8,
+     "twists": [
+      "bolt",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-027",
+     "n": 27,
+     "spokes": 8,
+     "rings": [
+      "2.ca.a..",
+      "..ba.3.a",
+      ".aabc.#."
+     ],
+     "par": 5,
+     "solution": [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       2,
+       3
+      ]
+     ],
+     "difficulty": 7.54,
+     "budget": 8,
+     "twists": [
+      "bolt",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-028",
+     "n": 28,
+     "spokes": 8,
+     "rings": [
+      ".a..1b.c",
+      "b.ac...1",
+      "...aca#b"
+     ],
+     "par": 5,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       0,
+       3
+      ]
+     ],
+     "difficulty": 7.67,
+     "budget": 8,
+     "twists": [
+      "bolt",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-029",
+     "n": 29,
+     "spokes": 8,
+     "rings": [
+      "..a..1cb",
+      "...1c#ba",
+      "abc...a."
+     ],
+     "par": 5,
+     "solution": [
+      [
+       0,
+       4
+      ],
+      [
+       1,
+       7
+      ],
+      [
+       1,
+       7
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       1,
+       7
+      ]
+     ],
+     "difficulty": 8.53,
+     "budget": 8,
+     "twists": [
+      "bolt",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-030",
+     "n": 30,
+     "spokes": 8,
+     "rings": [
+      "a.cb..1.",
+      ".a.a.c.b",
+      "..a.2a#c"
+     ],
+     "par": 6,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       7
+      ]
+     ],
+     "difficulty": 6.69,
+     "budget": 8,
+     "master": true,
+     "twists": [
+      "bolt",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-031",
+     "n": 31,
+     "spokes": 8,
+     "rings": [
+      "a....bac",
+      "3...a#ab",
+      "a..ba.c.",
+      "..a.a3b."
+     ],
+     "par": 6,
+     "solution": [
+      [
+       0,
+       6
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "difficulty": 11.33,
+     "budget": 9,
+     "twists": [
+      "bolt",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-032",
+     "n": 32,
+     "spokes": 8,
+     "rings": [
+      ".b.a.3a.",
+      "..baa..c",
+      "...3aba.",
+      "ba.a#.c."
+     ],
+     "par": 6,
+     "solution": [
+      [
+       1,
+       3
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       4
+      ]
+     ],
+     "difficulty": 12.06,
+     "budget": 9,
+     "twists": [
+      "bolt",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-033",
+     "n": 33,
+     "spokes": 8,
+     "rings": [
+      "..ab.ca.",
+      ".b.c.a.1",
+      "..#1.bca",
+      "b..a.ca."
+     ],
+     "par": 6,
+     "solution": [
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "difficulty": 10.39,
+     "budget": 9,
+     "twists": [
+      "bolt",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-034",
+     "n": 34,
+     "spokes": 8,
+     "rings": [
+      ".a.c.#2a",
+      ".ab..ac.",
+      "2..ca.a.",
+      "...a.bca"
+     ],
+     "par": 7,
+     "solution": [
+      [
+       0,
+       3
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       0,
+       6
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       7
+      ]
+     ],
+     "difficulty": 11.17,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-035",
+     "n": 35,
+     "spokes": 8,
+     "rings": [
+      "ba..a..3",
+      "1..a#c.b",
+      "...aba.c",
+      "bc....aa"
+     ],
+     "par": 7,
+     "solution": [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       3,
+       6
+      ]
+     ],
+     "difficulty": 12.13,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-036",
+     "n": 36,
+     "spokes": 8,
+     "rings": [
+      "b1....ca",
+      "a.a...cb",
+      "a1.c.b..",
+      "aa#..b.c"
+     ],
+     "par": 6,
+     "solution": [
+      [
+       0,
+       5
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       1,
+       7
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       1
+      ]
+     ],
+     "difficulty": 10.39,
+     "budget": 9,
+     "twists": [
+      "bolt",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-037",
+     "n": 37,
+     "spokes": 8,
+     "rings": [
+      ".b1a...c",
+      "b.a..ac#",
+      "a..1.c.b",
+      "ac..b..a"
+     ],
+     "par": 6,
+     "solution": [
+      [
+       0,
+       5
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       3,
+       7
+      ]
+     ],
+     "difficulty": 12.71,
+     "budget": 9,
+     "twists": [
+      "bolt",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-038",
+     "n": 38,
+     "spokes": 8,
+     "rings": [
+      "bac...1.",
+      "b.ac..a.",
+      "2..c.a.a",
+      "aa..b#.c"
+     ],
+     "par": 6,
+     "solution": [
+      [
+       3,
+       4
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       3,
+       3
+      ]
+     ],
+     "difficulty": 10.53,
+     "budget": 9,
+     "twists": [
+      "bolt",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-039",
+     "n": 39,
+     "spokes": 8,
+     "rings": [
+      "..aac2..",
+      "2.a#c.a.",
+      "..a.bac.",
+      "b..a.c.a"
+     ],
+     "par": 6,
+     "solution": [
+      [
+       3,
+       3
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       3,
+       5
+      ]
+     ],
+     "difficulty": 10.46,
+     "budget": 9,
+     "twists": [
+      "bolt",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-040",
+     "n": 40,
+     "spokes": 8,
+     "rings": [
+      "..a.bac.",
+      "..a.a#bc",
+      "b.a3...a",
+      "b.3..a.a"
+     ],
+     "par": 7,
+     "solution": [
+      [
+       0,
+       4
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       7
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       1,
+       4
+      ]
+     ],
+     "difficulty": 10.6,
+     "budget": 9,
+     "master": true,
+     "twists": [
+      "bolt",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-041",
+     "n": 41,
+     "spokes": 8,
+     "rings": [
+      "bcd..#a.",
+      "c.db.1..",
+      "b...c.ad",
+      "2dac...."
+     ],
+     "par": 6,
+     "solution": [
+      [
+       3,
+       4
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       5
+      ]
+     ],
+     "difficulty": 12.13,
+     "budget": 9,
+     "twists": [
+      "bolt",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-042",
+     "n": 42,
+     "spokes": 8,
+     "rings": [
+      ".a.2d.#c",
+      ".4.b..ac",
+      "cd..ba..",
+      "..dc.ab."
+     ],
+     "par": 7,
+     "solution": [
+      [
+       0,
+       4
+      ],
+      [
+       1,
+       7
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       5
+      ]
+     ],
+     "difficulty": 11.46,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-043",
+     "n": 43,
+     "spokes": 8,
+     "rings": [
+      "..c..2da",
+      "dc.a..2.",
+      ".dbca...",
+      "da.b#c.."
+     ],
+     "par": 7,
+     "solution": [
+      [
+       0,
+       2
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       7
+      ]
+     ],
+     "difficulty": 11.46,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-044",
+     "n": 44,
+     "spokes": 8,
+     "rings": [
+      "b.dc..a.",
+      ".dc..ba.",
+      "..dca.2.",
+      "4#c.a.b."
+     ],
+     "par": 7,
+     "solution": [
+      [
+       0,
+       6
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       7
+      ]
+     ],
+     "difficulty": 11.76,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-045",
+     "n": 45,
+     "spokes": 8,
+     "rings": [
+      "d.c...2a",
+      "..c.b1.d",
+      ".#dabc..",
+      "..ca.d.b"
+     ],
+     "par": 7,
+     "solution": [
+      [
+       2,
+       5
+      ],
+      [
+       0,
+       7
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       2,
+       3
+      ]
+     ],
+     "difficulty": 11.53,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-046",
+     "n": 46,
+     "spokes": 8,
+     "rings": [
+      "#.dba.c.",
+      "a...#cbd",
+      "db...c1.",
+      "1d..c.b."
+     ],
+     "par": 7,
+     "solution": [
+      [
+       0,
+       3
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       0,
+       7
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       2,
+       6
+      ]
+     ],
+     "difficulty": 11.46,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-047",
+     "n": 47,
+     "spokes": 8,
+     "rings": [
+      "b..dc..a",
+      "#c.dab..",
+      "4b.ca...",
+      ".ad3#..b"
+     ],
+     "par": 6,
+     "solution": [
+      [
+       0,
+       5
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       1,
+       5
+      ]
+     ],
+     "difficulty": 10.46,
+     "budget": 9,
+     "twists": [
+      "bolt",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-048",
+     "n": 48,
+     "spokes": 8,
+     "rings": [
+      "a#.d.c.2",
+      "c...bad.",
+      "c1.b...d",
+      ".b#.da.c"
+     ],
+     "par": 7,
+     "solution": [
+      [
+       0,
+       3
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "difficulty": 11.46,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-049",
+     "n": 49,
+     "spokes": 8,
+     "rings": [
+      "#.2.c.da",
+      "a..#d.bc",
+      ".3a..bd.",
+      "c.a.d.b."
+     ],
+     "par": 7,
+     "solution": [
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       7
+      ]
+     ],
+     "difficulty": 11.46,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-050",
+     "n": 50,
+     "spokes": 8,
+     "rings": [
+      ".cb.a.d.",
+      "..3d.ba.",
+      ".a#d.cb.",
+      ".c4a..#b"
+     ],
+     "par": 7,
+     "solution": [
+      [
+       0,
+       5
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       3
+      ]
+     ],
+     "difficulty": 11.46,
+     "budget": 9,
+     "master": true,
+     "twists": [
+      "bolt",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-051",
+     "n": 51,
+     "spokes": 8,
+     "rings": [
+      "2.d.a.c.",
+      "b.d...ca",
+      "c..bd1.#",
+      ".#..cbda"
+     ],
+     "par": 6,
+     "solution": [
+      [
+       0,
+       3
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       3,
+       7
+      ],
+      [
+       1,
+       7
+      ],
+      [
+       3,
+       6
+      ]
+     ],
+     "difficulty": 11.26,
+     "budget": 9,
+     "twists": [
+      "bolt",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-052",
+     "n": 52,
+     "spokes": 8,
+     "rings": [
+      "cd1b....",
+      ".3adb#..",
+      ".cad#..b",
+      "acd..b.."
+     ],
+     "par": 7,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       0,
+       6
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       1,
+       3
+      ]
+     ],
+     "difficulty": 11.46,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-053",
+     "n": 53,
+     "spokes": 8,
+     "rings": [
+      "a2....dc",
+      "c.d1#b..",
+      "c.d..ba#",
+      "....dacb"
+     ],
+     "par": 6,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       0,
+       7
+      ],
+      [
+       2,
+       5
+      ]
+     ],
+     "difficulty": 10.46,
+     "budget": 9,
+     "twists": [
+      "bolt",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-054",
+     "n": 54,
+     "spokes": 8,
+     "rings": [
+      "...3dba.",
+      ".d3ab...",
+      "c..#a.db",
+      "c..a#b.d"
+     ],
+     "par": 7,
+     "solution": [
+      [
+       0,
+       5
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       3,
+       6
+      ]
+     ],
+     "difficulty": 11.31,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-055",
+     "n": 55,
+     "spokes": 8,
+     "rings": [
+      ".ab..cd.",
+      ".ab.d.c#",
+      "d.2a..c.",
+      "2.d#..ca"
+     ],
+     "par": 7,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       3,
+       7
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       3
+      ]
+     ],
+     "difficulty": 11.46,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-056",
+     "n": 56,
+     "spokes": 8,
+     "rings": [
+      ".bcd#.1.",
+      "..c.ad.b",
+      "acd...b.",
+      "..a#3bd."
+     ],
+     "par": 7,
+     "solution": [
+      [
+       1,
+       4
+      ],
+      [
+       3,
+       6
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       1,
+       6
+      ]
+     ],
+     "difficulty": 12.26,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-057",
+     "n": 57,
+     "spokes": 8,
+     "rings": [
+      "d.#3.a.b",
+      "a.d.c..b",
+      "..dbac..",
+      "#.2da.c."
+     ],
+     "par": 7,
+     "solution": [
+      [
+       0,
+       2
+      ],
+      [
+       3,
+       7
+      ],
+      [
+       0,
+       7
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       3,
+       6
+      ],
+      [
+       0,
+       3
+      ]
+     ],
+     "difficulty": 12.26,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-058",
+     "n": 58,
+     "spokes": 8,
+     "rings": [
+      "b.ca..d.",
+      "d.#ca..b",
+      "d.#1c.b.",
+      "...1cb.d"
+     ],
+     "par": 6,
+     "solution": [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       1,
+       7
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       1,
+       7
+      ]
+     ],
+     "difficulty": 11.26,
+     "budget": 9,
+     "twists": [
+      "bolt",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-059",
+     "n": 59,
+     "spokes": 8,
+     "rings": [
+      "cad....b",
+      ".cd2#a..",
+      "a.c.#.db",
+      "...dca.2"
+     ],
+     "par": 7,
+     "solution": [
+      [
+       1,
+       4
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       7
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       5
+      ]
+     ],
+     "difficulty": 11.39,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-060",
+     "n": 60,
+     "spokes": 8,
+     "rings": [
+      "b..a3d..",
+      "b.c#da..",
+      ".b.ad.3#",
+      "a..dcb.."
+     ],
+     "par": 8,
+     "solution": [
+      [
+       0,
+       7
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       7
+      ]
+     ],
+     "difficulty": 13.26,
+     "budget": 10,
+     "master": true,
+     "twists": [
+      "bolt",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-061",
+     "n": 61,
+     "spokes": 8,
+     "rings": [
+      "..ca2.#D",
+      "..dc#b.a",
+      "d..ca.b.",
+      ".3.ba..d"
+     ],
+     "locks": [
+      1
+     ],
+     "par": 8,
+     "solution": [
+      [
+       0,
+       3
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       3,
+       5
+      ]
+     ],
+     "difficulty": 15.13,
+     "budget": 11,
+     "twists": [
+      "bolt",
+      "lock",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-062",
+     "n": 62,
+     "spokes": 8,
+     "rings": [
+      "cda...#b",
+      ".4c..b.a",
+      "ca#.b..4",
+      "abd..c.."
+     ],
+     "par": 7,
+     "solution": [
+      [
+       1,
+       6
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       7
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       3,
+       3
+      ]
+     ],
+     "difficulty": 11.46,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-063",
+     "n": 63,
+     "spokes": 8,
+     "rings": [
+      ".d...a3b",
+      ".c.b.1.d",
+      "c.db#a..",
+      "ac..b#.d"
+     ],
+     "par": 7,
+     "solution": [
+      [
+       0,
+       6
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "difficulty": 12.99,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-064",
+     "n": 64,
+     "spokes": 8,
+     "rings": [
+      "d2..c.a.",
+      "...dcba#",
+      "..Acb.d#",
+      ".d..3ab."
+     ],
+     "locks": [
+      3
+     ],
+     "par": 8,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       0,
+       6
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       3,
+       6
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "difficulty": 15.23,
+     "budget": 11,
+     "twists": [
+      "bolt",
+      "lock",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-065",
+     "n": 65,
+     "spokes": 8,
+     "rings": [
+      ".bcd.1..",
+      ".#.bda.c",
+      "..bc.ad#",
+      ".dc..2a."
+     ],
+     "par": 8,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       6
+      ],
+      [
+       1,
+       3
+      ]
+     ],
+     "difficulty": 12.11,
+     "budget": 11,
+     "twists": [
+      "bolt",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-066",
+     "n": 66,
+     "spokes": 8,
+     "rings": [
+      ".c.2.ad.",
+      "c#a.b.d.",
+      "..cbda..",
+      "c.#..2ad"
+     ],
+     "par": 8,
+     "solution": [
+      [
+       0,
+       7
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       7
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       6
+      ]
+     ],
+     "difficulty": 12.17,
+     "budget": 11,
+     "twists": [
+      "bolt",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-067",
+     "n": 67,
+     "spokes": 8,
+     "rings": [
+      ".b.1.dc#",
+      ".a.db#.c",
+      "ba..c..d",
+      "...a.Db3"
+     ],
+     "locks": [
+      0
+     ],
+     "par": 7,
+     "solution": [
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       7
+      ],
+      [
+       2,
+       4
+      ]
+     ],
+     "difficulty": 14.61,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "lock",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-068",
+     "n": 68,
+     "spokes": 8,
+     "rings": [
+      "4ab.c..#",
+      "..da.c.b",
+      "abd.c...",
+      "a3bd#..."
+     ],
+     "par": 8,
+     "solution": [
+      [
+       0,
+       2
+      ],
+      [
+       3,
+       7
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       7
+      ]
+     ],
+     "difficulty": 12.03,
+     "budget": 11,
+     "twists": [
+      "bolt",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-069",
+     "n": 69,
+     "spokes": 8,
+     "rings": [
+      ".dc.1b#.",
+      "#.c.ba.d",
+      "ad.2c...",
+      "...cad.b"
+     ],
+     "par": 8,
+     "solution": [
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       0,
+       6
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       6
+      ]
+     ],
+     "difficulty": 12.17,
+     "budget": 11,
+     "twists": [
+      "bolt",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-070",
+     "n": 70,
+     "spokes": 8,
+     "rings": [
+      "4baC....",
+      "ab#.c..d",
+      "..a..bcd",
+      "..#cbd1."
+     ],
+     "locks": [
+      1
+     ],
+     "par": 9,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       3,
+       6
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       7
+      ]
+     ],
+     "difficulty": 14.44,
+     "budget": 11,
+     "master": true,
+     "twists": [
+      "bolt",
+      "lock",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-071",
+     "n": 71,
+     "spokes": 8,
+     "rings": [
+      "c.4ba...",
+      ".bac#..d",
+      ".4abc...",
+      "a4.b.c#."
+     ],
+     "par": 7,
+     "solution": [
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       7
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       1,
+       5
+      ]
+     ],
+     "difficulty": 11.53,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-072",
+     "n": 72,
+     "spokes": 8,
+     "rings": [
+      "...db1#c",
+      ".bd.c1..",
+      "..ad2c#.",
+      ".b..a.dc"
+     ],
+     "par": 7,
+     "solution": [
+      [
+       0,
+       5
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       0,
+       7
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       3,
+       7
+      ]
+     ],
+     "difficulty": 12.11,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-073",
+     "n": 73,
+     "spokes": 8,
+     "rings": [
+      "4c.#.ab.",
+      "2d.a...c",
+      "aD.3.#b.",
+      "..bcd.a."
+     ],
+     "locks": [
+      3
+     ],
+     "par": 8,
+     "solution": [
+      [
+       0,
+       4
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       7
+      ]
+     ],
+     "difficulty": 12.92,
+     "budget": 11,
+     "twists": [
+      "bolt",
+      "lock",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-074",
+     "n": 74,
+     "spokes": 8,
+     "rings": [
+      ".abc.d..",
+      "#b.4.a.c",
+      "..#ba.c4",
+      ".1.dc..b"
+     ],
+     "par": 8,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       3,
+       6
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       2,
+       4
+      ]
+     ],
+     "difficulty": 10.81,
+     "budget": 11,
+     "twists": [
+      "bolt",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-075",
+     "n": 75,
+     "spokes": 8,
+     "rings": [
+      "ad..#.3b",
+      "..d3ba..",
+      "d.c..b.a",
+      "ab..c#.4"
+     ],
+     "par": 8,
+     "solution": [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       1,
+       4
+      ]
+     ],
+     "difficulty": 12.99,
+     "budget": 11,
+     "twists": [
+      "bolt",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-076",
+     "n": 76,
+     "spokes": 8,
+     "rings": [
+      "..abcd..",
+      "1dc.B...",
+      "c#.a4.b.",
+      "..a#bc.4"
+     ],
+     "locks": [
+      0
+     ],
+     "par": 8,
+     "solution": [
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       3,
+       7
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "difficulty": 13.21,
+     "budget": 11,
+     "twists": [
+      "bolt",
+      "lock",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-077",
+     "n": 77,
+     "spokes": 8,
+     "rings": [
+      ".#.c.d1b",
+      "b.c.1.d.",
+      "..a.#3db",
+      "b...a.cd"
+     ],
+     "par": 8,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       3,
+       7
+      ],
+      [
+       0,
+       7
+      ],
+      [
+       1,
+       7
+      ],
+      [
+       0,
+       6
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       3,
+       3
+      ]
+     ],
+     "difficulty": 12.46,
+     "budget": 11,
+     "twists": [
+      "bolt",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-078",
+     "n": 78,
+     "spokes": 8,
+     "rings": [
+      ".d#2a..c",
+      "a.d.c..b",
+      "dc..#1b.",
+      "a.c.b..4"
+     ],
+     "par": 8,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       1,
+       7
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       7
+      ]
+     ],
+     "difficulty": 11.31,
+     "budget": 11,
+     "twists": [
+      "bolt",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-079",
+     "n": 79,
+     "spokes": 8,
+     "rings": [
+      "dab3....",
+      "cb.#..Ad",
+      "b..#.c4a",
+      "..1cb..d"
+     ],
+     "locks": [
+      2
+     ],
+     "par": 8,
+     "solution": [
+      [
+       0,
+       6
+      ],
+      [
+       1,
+       7
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       6
+      ],
+      [
+       1,
+       7
+      ],
+      [
+       2,
+       3
+      ]
+     ],
+     "difficulty": 15.23,
+     "budget": 11,
+     "twists": [
+      "bolt",
+      "lock",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-080",
+     "n": 80,
+     "spokes": 8,
+     "rings": [
+      "b.c.#.da",
+      "#d.b..c1",
+      "c...a.d2",
+      ".d.1.c.b"
+     ],
+     "par": 8,
+     "solution": [
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       7
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       1,
+       5
+      ]
+     ],
+     "difficulty": 11.46,
+     "budget": 10,
+     "master": true,
+     "twists": [
+      "bolt",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-081",
+     "n": 81,
+     "spokes": 8,
+     "rings": [
+      "db...c1#",
+      "c#.d..ab",
+      "...bd1.c",
+      "...d2.ac"
+     ],
+     "par": 7,
+     "solution": [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       7
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       3,
+       7
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       0,
+       6
+      ]
+     ],
+     "difficulty": 11.39,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-082",
+     "n": 82,
+     "spokes": 8,
+     "rings": [
+      "*c4....b",
+      ".#ab.4c.",
+      "1....dbc",
+      "aC.b#d.."
+     ],
+     "locks": [
+      0
+     ],
+     "par": 7,
+     "solution": [
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       3,
+       6
+      ]
+     ],
+     "difficulty": 13.01,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "wild",
+      "lock",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-083",
+     "n": 83,
+     "spokes": 8,
+     "rings": [
+      "d..b.c.1",
+      "4.#cb..a",
+      "1b...cd.",
+      "d.c#a.b."
+     ],
+     "par": 7,
+     "solution": [
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       0,
+       6
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       3,
+       2
+      ]
+     ],
+     "difficulty": 11.24,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-084",
+     "n": 84,
+     "spokes": 8,
+     "rings": [
+      "2..d.c.a",
+      "d.b...ca",
+      "d.ca..#2",
+      "cd..1#b."
+     ],
+     "par": 8,
+     "solution": [
+      [
+       0,
+       5
+      ],
+      [
+       3,
+       7
+      ],
+      [
+       0,
+       7
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       3,
+       3
+      ]
+     ],
+     "difficulty": 12.97,
+     "budget": 11,
+     "twists": [
+      "bolt",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-085",
+     "n": 85,
+     "spokes": 8,
+     "rings": [
+      "2A....dc",
+      "cb..da.#",
+      ".#da3.b.",
+      "b..a.c.4"
+     ],
+     "locks": [
+      1
+     ],
+     "par": 8,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       3,
+       6
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       0,
+       6
+      ]
+     ],
+     "difficulty": 12.31,
+     "budget": 11,
+     "twists": [
+      "bolt",
+      "lock",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-086",
+     "n": 86,
+     "spokes": 8,
+     "rings": [
+      ".b.c4.a.",
+      "d*..b.a.",
+      "4#b..a.c",
+      ".3d.b.#a"
+     ],
+     "par": 7,
+     "solution": [
+      [
+       0,
+       3
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "difficulty": 12.04,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "wild",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-087",
+     "n": 87,
+     "spokes": 8,
+     "rings": [
+      "cb.d.a..",
+      "..ab.3.d",
+      "d..#.1cb",
+      "..2.a#cd"
+     ],
+     "par": 7,
+     "solution": [
+      [
+       0,
+       6
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       1,
+       7
+      ],
+      [
+       3,
+       5
+      ]
+     ],
+     "difficulty": 11.53,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-088",
+     "n": 88,
+     "spokes": 8,
+     "rings": [
+      "..#bad.c",
+      "c.d1b...",
+      ".c2d..#A",
+      ".3.ad..b"
+     ],
+     "locks": [
+      0
+     ],
+     "par": 8,
+     "solution": [
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       3,
+       3
+      ]
+     ],
+     "difficulty": 15.32,
+     "budget": 11,
+     "twists": [
+      "bolt",
+      "lock",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-089",
+     "n": 89,
+     "spokes": 8,
+     "rings": [
+      ".a...cd2",
+      "..cd2..a",
+      ".b..ac#d",
+      ".#dcb..1"
+     ],
+     "par": 7,
+     "solution": [
+      [
+       1,
+       3
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       1,
+       7
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       3,
+       5
+      ]
+     ],
+     "difficulty": 11.46,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-090",
+     "n": 90,
+     "spokes": 8,
+     "rings": [
+      "1.b...cd",
+      "c.ad.#.b",
+      "#..cab.4",
+      "b4.*...a"
+     ],
+     "par": 8,
+     "solution": [
+      [
+       0,
+       5
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       7
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       1,
+       4
+      ]
+     ],
+     "difficulty": 15.51,
+     "budget": 10,
+     "master": true,
+     "twists": [
+      "bolt",
+      "wild",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-091",
+     "n": 91,
+     "spokes": 8,
+     "rings": [
+      "2...dca.",
+      "b.d...a3",
+      "c#.a.b.d",
+      ".Cd.a2.#"
+     ],
+     "locks": [
+      2
+     ],
+     "par": 7,
+     "solution": [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       3,
+       7
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       0,
+       6
+      ],
+      [
+       3,
+       6
+      ],
+      [
+       3,
+       2
+      ]
+     ],
+     "difficulty": 14.32,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "lock",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-092",
+     "n": 92,
+     "spokes": 8,
+     "rings": [
+      "db...3.a",
+      "c.a.b.d.",
+      "b1#c...d",
+      "d#cb1..."
+     ],
+     "par": 8,
+     "solution": [
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       7
+      ]
+     ],
+     "difficulty": 12.46,
+     "budget": 11,
+     "twists": [
+      "bolt",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-093",
+     "n": 93,
+     "spokes": 8,
+     "rings": [
+      ".a.4b#c.",
+      "4.a..#cb",
+      "..ba.dc.",
+      "3..d.ab."
+     ],
+     "par": 7,
+     "solution": [
+      [
+       3,
+       5
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       2,
+       6
+      ]
+     ],
+     "difficulty": 12.26,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-094",
+     "n": 94,
+     "spokes": 8,
+     "rings": [
+      ".adb.#3.",
+      "#a.2.c.d",
+      "B.*c.1..",
+      ".b.c.d.a"
+     ],
+     "locks": [
+      1
+     ],
+     "par": 7,
+     "solution": [
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       0,
+       7
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "difficulty": 14.61,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "wild",
+      "lock",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-095",
+     "n": 95,
+     "spokes": 8,
+     "rings": [
+      "cd2....a",
+      "b.d.#c1.",
+      ".#..bca4",
+      "...cbd.a"
+     ],
+     "par": 7,
+     "solution": [
+      [
+       2,
+       1
+      ],
+      [
+       1,
+       7
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       7
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       3,
+       2
+      ]
+     ],
+     "difficulty": 12.33,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-096",
+     "n": 96,
+     "spokes": 8,
+     "rings": [
+      ".b..1d.c",
+      "a..db.#c",
+      "#1.c..db",
+      "d2.a..c."
+     ],
+     "par": 8,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       3,
+       6
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       3,
+       7
+      ],
+      [
+       0,
+       6
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "difficulty": 11.6,
+     "budget": 11,
+     "twists": [
+      "bolt",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-097",
+     "n": 97,
+     "spokes": 8,
+     "rings": [
+      ".Ad.c..b",
+      "c.#.b.4a",
+      "..d..1cb",
+      "a..d#.2c"
+     ],
+     "locks": [
+      1
+     ],
+     "par": 8,
+     "solution": [
+      [
+       0,
+       6
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       7
+      ],
+      [
+       0,
+       6
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       0,
+       6
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       1,
+       6
+      ]
+     ],
+     "difficulty": 15.51,
+     "budget": 11,
+     "twists": [
+      "bolt",
+      "lock",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-098",
+     "n": 98,
+     "spokes": 8,
+     "rings": [
+      "3#...dba",
+      "a..cd2..",
+      "...cad.*",
+      "#.d..3ba"
+     ],
+     "par": 7,
+     "solution": [
+      [
+       1,
+       1
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       0,
+       6
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       2,
+       4
+      ]
+     ],
+     "difficulty": 14.66,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "wild",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-099",
+     "n": 99,
+     "spokes": 8,
+     "rings": [
+      "..c.a#bd",
+      "bd....3a",
+      "d.2a.c..",
+      "3.b#a..d"
+     ],
+     "par": 8,
+     "solution": [
+      [
+       0,
+       4
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       4
+      ]
+     ],
+     "difficulty": 12.17,
+     "budget": 11,
+     "twists": [
+      "bolt",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-100",
+     "n": 100,
+     "spokes": 8,
+     "rings": [
+      ".A.c..4b",
+      "ca...2d#",
+      "d.#2.ac.",
+      "..c.d.ba"
+     ],
+     "locks": [
+      2
+     ],
+     "par": 8,
+     "solution": [
+      [
+       0,
+       4
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       3,
+       6
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       2,
+       2
+      ]
+     ],
+     "difficulty": 15.51,
+     "budget": 10,
+     "master": true,
+     "twists": [
+      "bolt",
+      "lock",
+      "clock"
+     ]
+    }
+   ],
+   "finale": [
+    {
+     "id": "prague-finale-1",
+     "n": 1,
+     "spokes": 8,
+     "rings": [
+      "c..b..ad",
+      "#..bd.3a",
+      "b..cda..",
+      ".#.ba.4c"
+     ],
+     "par": 8,
+     "solution": [
+      [
+       2,
+       3
+      ],
+      [
+       0,
+       6
+      ],
+      [
+       3,
+       7
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       3,
+       5
+      ]
+     ],
+     "difficulty": 12.53,
+     "budget": 11,
+     "twists": [
+      "bolt",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-finale-2",
+     "n": 2,
+     "spokes": 8,
+     "rings": [
+      "a3bd#...",
+      "4.a..bc.",
+      "#.d.2.ca",
+      "adCb...."
+     ],
+     "locks": [
+      0
+     ],
+     "par": 8,
+     "solution": [
+      [
+       1,
+       6
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       1,
+       2
+      ]
+     ],
+     "difficulty": 15.61,
+     "budget": 11,
+     "twists": [
+      "bolt",
+      "lock",
+      "clock"
+     ]
+    },
+    {
+     "id": "prague-finale-3",
+     "n": 3,
+     "spokes": 8,
+     "rings": [
+      "*..a3b#.",
+      "b..dc.#a",
+      "..bd.a3.",
+      "b1c....d"
+     ],
+     "par": 8,
+     "solution": [
+      [
+       0,
+       3
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       3,
+       6
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       0,
+       7
+      ],
+      [
+       2,
+       6
+      ]
+     ],
+     "difficulty": 15.51,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "wild",
+      "clock"
+     ]
+    }
+   ]
   }
  ]
 }

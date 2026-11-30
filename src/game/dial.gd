@@ -171,26 +171,37 @@ func _make_cell(r: int, p: int, v: int) -> Node3D:
 ## Prague's clock marble: a brass bezel round its waist and a dark clock hand on top, pointing
 ## clockwise (the way it steps after every turn).
 func _clock_face(parent: Node3D, size: float) -> void:
+	var gold := StandardMaterial3D.new()
+	gold.albedo_color = Color(1.0, 0.8, 0.4)
+	gold.metallic = 0.9
+	gold.roughness = 0.18
+	gold.emission_enabled = true
+	gold.emission = Color(1.0, 0.75, 0.35)
+	gold.emission_energy_multiplier = 0.45
 	var bezel := MeshInstance3D.new()
-	bezel.mesh = Meshes.ring(size * 0.98, size * 1.16, 0.03, 0.008, 40)
+	bezel.mesh = Meshes.ring(size * 0.96, size * 1.3, 0.04, 0.01, 40)
 	bezel.position.z = size * 0.3
-	bezel.material_override = Mats.metal(Color(0.95, 0.76, 0.38), 0.18)
+	bezel.material_override = gold
 	parent.add_child(bezel)
-	var hand := MeshInstance3D.new()
-	var bm := BoxMesh.new()
-	bm.size = Vector3(size * 0.16, size * 0.78, size * 0.06)
-	hand.mesh = bm
-	hand.material_override = Mats.metal(Color(0.08, 0.07, 0.06), 0.3)
-	hand.rotation.z = -PI / 3.0
-	hand.position = Vector3(sin(PI / 3.0), cos(PI / 3.0), 0) * size * 0.36 + Vector3(0, 0, size * 1.3)
-	parent.add_child(hand)
+	# hour and minute hands on the marble's face (pointing to 2 and 12: "time moves on")
+	var ink := Mats.metal(Color(0.05, 0.04, 0.035), 0.35)
+	for h in [[PI / 3.0, 0.62, 0.2], [0.0, 0.88, 0.14]]:
+		var hand := MeshInstance3D.new()
+		var bm := BoxMesh.new()
+		bm.size = Vector3(size * float(h[2]), size * float(h[1]), size * 0.05)
+		hand.mesh = bm
+		hand.material_override = ink
+		var a: float = h[0]
+		hand.rotation.z = -a
+		hand.position = Vector3(sin(a), cos(a), 0) * size * float(h[1]) * 0.5 + Vector3(0, 0, size * 1.36)
+		parent.add_child(hand)
 	var cap := MeshInstance3D.new()
 	var sm := SphereMesh.new()
-	sm.radius = size * 0.13
-	sm.height = size * 0.26
+	sm.radius = size * 0.14
+	sm.height = size * 0.28
 	cap.mesh = sm
-	cap.position.z = size * 1.32
-	cap.material_override = Mats.metal(Color(0.95, 0.76, 0.38), 0.15)
+	cap.position.z = size * 1.38
+	cap.material_override = gold
 	parent.add_child(cap)
 
 

@@ -38,11 +38,17 @@ card (--card=KIND: a bonus offer). --replay plays a bonus at the replay share. H
   `src/sqlite_lite.gd` reads it (pages, overflow, WAL). 1.0 levels 1-100 -> Montréal, 101-200 -> Cairo,
   with stars, coins (+200 gift), boosters, settings and streak; a welcome card says what came.
   Hook: --v1-db=PATH. Nothing in 1.0 needs an update for this.
-- Wings (`src/game/wings.gd`): Montréal, Cairo (opens after Montréal 50), Kyoto (after Cairo 50). Each has its
+- Wings (`src/game/wings.gd`): Montréal, Cairo (opens after Montréal 50), Kyoto (after Cairo 50),
+  Prague (after Kyoto 50). Each has its
   pictures, room look (Poly Haven slugs, HDRI, trim/slab metals), ring palette and hub enamel
   (Dial.palette/hub_enamel), music, treasure (Treasures.make: egg, scarab) and first-visit intro
   (SaveData "intros"). main.gd's WING is the current wing (SaveData "wing"); the home card's arrows
   switch wings (set_wing). Progress, stars and bonus keys are all prefixed by wing id.
+- Prague's clock marbles (cells CLOCK_BASE 15+, digits '1'-'6' in level strings): after every turn,
+  and after its clears, each steps one slot clockwise if that slot was empty before the step (no
+  chaining); a line it completes clears. tools/engine clockStep = Rules.clock_step (test_sand covers
+  both). Play runs follow-up steps after every turn. Hints on clock levels search or rewind (a stray
+  turn can't be undone by turning rings back), so test_hints skips them.
 - Kyoto's paired rings are 1.0's links (driver -> follower, +1 same way, -1 geared): glowing chevrons
   on both rings (jade same / gold geared, Dial._add_link). Hint repair plans undo strayed rings inner
   first carrying each turn to linked partners (Play._restore). A wing that opens gets a card once
