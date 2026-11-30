@@ -16,7 +16,9 @@
     "tatami_mat",
     "lacquered_cherry_wood",
     "stone_brick_wall_001",
-    "monastery_stone_floor"
+    "monastery_stone_floor",
+    "red_plaster_weathered",
+    "marble_mosaic_tiles"
   ],
   "hdris": [
     "ballroom",
@@ -24,7 +26,8 @@
     "brown_photostudio_02",
     "small_cave",
     "wooden_lounge",
-    "church_meeting_room"
+    "church_meeting_room",
+    "mirrored_hall"
   ],
   "res": "1k",
   "hdri_res": "1k"

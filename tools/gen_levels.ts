@@ -221,6 +221,62 @@ const PRAGUE_FINALE: Spec[] = [
   { rings: 4, spokes: 8, colors: 4, pins: 4, bolts: 2, clock: 3, wilds: 1, par: [8, 9], minGap: 2, budgetSlack: 2, maxStates: 900_000 },
 ];
 
+/**
+ * Wing 5, Venice: mirror marbles on every level. A mirror shows the colour of the marble across its
+ * ring (any colour if that is the pearl) and matches as that colour; once that marble is gone the
+ * mirror is dead glass, so it has to be cleared first. Each mirror starts across from a twin of
+ * the same colour (generator), so a ring needs more marbles than colours.
+ * One mirror, bolts from 11, two mirrors from 21, four rings from 31, four colours from 41, keys and
+ * padlocks from 61, three mirrors from 71, the pearl from 81.
+ */
+function venice(n: number): Spec {
+  const master = n % 10 === 0;
+  const mirrors = n > 70 ? 3 : n > 20 ? 2 : 1;
+  if (n === 1) return { rings: 2, spokes: 6, colors: 2, pins: 3, par: [2, 3], mirrors: 1 };
+  if (n === 2) return { rings: 3, spokes: 6, colors: 2, pins: 3, par: [2, 3], mirrors: 1 };
+  if (n <= 10)
+    return { rings: 3, spokes: 6, colors: n <= 5 ? 2 : 3, pins: n <= 5 ? 3 : 4, par: master ? [5, 6] : [3, 4], minGap: n >= 6 ? 1 : undefined, master, mirrors };
+  if (n <= 30)
+    return {
+      rings: 3,
+      spokes: 8,
+      colors: 3,
+      pins: 4,
+      bolts: 1,
+      par: master ? [6, 7] : n <= 20 ? [4, 5] : [5, 6],
+      minGap: 2,
+      budgetSlack: master ? 2 : 3,
+      master,
+      maxStates: 400_000,
+      mirrors,
+    };
+  const lock = n > 60 && n % 3 === 1;
+  const wilds = n > 80 && n % 4 === 2 ? 1 : 0;
+  const hard = n > 60;
+  const colors = n <= 40 ? 3 : 4;
+  return {
+    rings: 4,
+    spokes: 8,
+    colors,
+    pins: colors + 1,
+    bolts: 1,
+    lock,
+    wilds,
+    mirrors,
+    par: master ? (hard ? [8, 9] : [7, 8]) : hard ? [7, 8] : [6, 7],
+    minGap: 2,
+    budgetSlack: master ? 2 : 3,
+    master,
+    maxStates: 900_000,
+  };
+}
+
+const VENICE_FINALE: Spec[] = [
+  { rings: 4, spokes: 8, colors: 4, pins: 5, bolts: 1, mirrors: 2, par: [7, 8], minGap: 2, budgetSlack: 3, maxStates: 900_000 },
+  { rings: 4, spokes: 8, colors: 4, pins: 5, bolts: 1, mirrors: 3, lock: true, par: [8, 9], minGap: 2, budgetSlack: 3, maxStates: 900_000 },
+  { rings: 4, spokes: 8, colors: 4, pins: 5, bolts: 1, mirrors: 3, wilds: 1, par: [8, 9], minGap: 2, budgetSlack: 2, maxStates: 900_000 },
+];
+
 /** The finale door: three nested locks, each harder than the wing's last level. */
 const FINALE: Spec[] = [
   { rings: 4, spokes: 8, colors: 4, pins: 4, bolts: 2, par: [7, 8], minGap: 2, budgetSlack: 3, maxStates: 900_000 },
@@ -270,6 +326,7 @@ const WINGS = [
   { id: 'cairo', levels: 100, spec: cairo, finale: CAIRO_FINALE },
   { id: 'kyoto', levels: 100, spec: kyoto, finale: KYOTO_FINALE },
   { id: 'prague', levels: 100, spec: prague, finale: PRAGUE_FINALE },
+  { id: 'venice', levels: 100, spec: venice, finale: VENICE_FINALE },
 ];
 
 const out = {
