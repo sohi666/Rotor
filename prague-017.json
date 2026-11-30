@@ -1,0 +1,1 @@
+{"sig":"{\"rings\":3,\"spokes\":8,\"colors\":3,\"pins\":3,\"bolts\":1,\"par\":[4,5],\"minGap\":2,\"budgetSlack\":3,\"master\":false,\"maxStates\":400000,\"clock\":1}prague-17","level":{"id":"prague-017","n":17,"spokes":8,"rings":["..ab..c.","..c.ab..",".1.c.b#."],"par":4,"solution":[[0,2],[2,2],[0,2],[2,5]],"difficulty":5.74,"budget":7,"twists":["bolt","clock"]}}

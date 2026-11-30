@@ -1,0 +1,1 @@
+{"sig":"{\"rings\":3,\"spokes\":6,\"colors\":3,\"pins\":3,\"par\":[3,4],\"master\":false,\"clock\":1}prague-3","level":{"id":"prague-003","n":3,"spokes":6,"rings":[".ac.b.",".b.1.c",".cab.."],"par":3,"solution":[[0,1],[1,4],[2,2]],"difficulty":4.17,"budget":0,"twists":["clock"]}}

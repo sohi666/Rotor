@@ -1,0 +1,1 @@
+{"sig":"{\"rings\":3,\"spokes\":6,\"colors\":3,\"pins\":3,\"par\":[3,4],\"minGap\":1,\"master\":false,\"link\":\"same\"}kyoto-8","level":{"id":"kyoto-008","n":8,"spokes":6,"rings":["abc...","a.c.b.","..ac.b"],"links":[[1,2,1]],"par":3,"solution":[[2,4],[2,1],[0,3]],"difficulty":6.97,"budget":0,"twists":["link"]}}

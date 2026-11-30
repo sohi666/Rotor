@@ -1,0 +1,1 @@
+{"sig":"{\"rings\":3,\"spokes\":8,\"colors\":3,\"pins\":4,\"bolts\":1,\"par\":[5,6],\"minGap\":2,\"budgetSlack\":3,\"master\":false,\"maxStates\":400000,\"clock\":2}prague-25","level":{"id":"prague-025","n":25,"spokes":8,"rings":["#.1.abc.","baa..c..",".b..ca.1"],"par":5,"solution":[[0,2],[1,3],[2,4],[0,6],[1,2]],"difficulty":8.53,"budget":8,"twists":["bolt","clock"]}}

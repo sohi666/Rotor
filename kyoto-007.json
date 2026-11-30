@@ -1,0 +1,1 @@
+{"sig":"{\"rings\":3,\"spokes\":6,\"colors\":3,\"pins\":3,\"par\":[3,4],\"minGap\":1,\"master\":false,\"link\":\"same\"}kyoto-7","level":{"id":"kyoto-007","n":7,"spokes":6,"rings":["a...cb","b.c.a.","ab.c.."],"links":[[1,2,1]],"par":4,"solution":[[0,1],[2,5],[0,3],[2,5]],"difficulty":7.3,"budget":0,"twists":["link"]}}

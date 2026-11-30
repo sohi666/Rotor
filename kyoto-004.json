@@ -1,0 +1,1 @@
+{"sig":"{\"rings\":3,\"spokes\":6,\"colors\":3,\"pins\":3,\"par\":[3,4],\"master\":false,\"link\":\"same\"}kyoto-4","level":{"id":"kyoto-004","n":4,"spokes":6,"rings":["ac...b","b.c..a","..b.ca"],"links":[[0,1,1]],"par":4,"solution":[[0,3],[1,5],[0,2],[1,2]],"difficulty":6.5,"budget":0,"twists":["link"]}}

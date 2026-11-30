@@ -1,0 +1,1 @@
+{"sig":"{\"rings\":3,\"spokes\":8,\"colors\":3,\"pins\":4,\"bolts\":1,\"par\":[5,6],\"minGap\":2,\"budgetSlack\":3,\"master\":false,\"maxStates\":400000,\"clock\":2}prague-24","level":{"id":"prague-024","n":24,"spokes":8,"rings":["c.a.a.#b","...ac.2a","1ac..b.."],"par":5,"solution":[[0,5],[2,7],[1,5],[0,4],[0,3]],"difficulty":8.53,"budget":8,"twists":["bolt","clock"]}}

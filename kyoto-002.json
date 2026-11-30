@@ -1,0 +1,1 @@
+{"sig":"{\"rings\":3,\"spokes\":6,\"colors\":2,\"pins\":2,\"par\":[2,3],\"link\":\"same\"}kyoto-2","level":{"id":"kyoto-002","n":2,"spokes":6,"rings":["...b.a","..a.b.",".a.b.."],"links":[[0,1,1]],"par":3,"solution":[[1,5],[0,2],[1,4]],"difficulty":5.37,"budget":0,"twists":["link"]}}

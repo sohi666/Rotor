@@ -1,0 +1,1 @@
+{"sig":"{\"rings\":3,\"spokes\":6,\"colors\":3,\"pins\":3,\"par\":[3,4],\"minGap\":1,\"master\":false,\"link\":\"same\"}kyoto-6","level":{"id":"kyoto-006","n":6,"spokes":6,"rings":[".bc..a","c..b.a",".bac.."],"links":[[1,2,1]],"par":4,"solution":[[2,3],[0,4],[0,4],[2,5]],"difficulty":7.17,"budget":0,"twists":["link"]}}

@@ -1,0 +1,1 @@
+{"sig":"{\"rings\":3,\"spokes\":8,\"colors\":3,\"pins\":4,\"bolts\":1,\"par\":[5,6],\"minGap\":2,\"budgetSlack\":3,\"master\":false,\"maxStates\":400000,\"clock\":2}prague-23","level":{"id":"prague-023","n":23,"spokes":8,"rings":["ca.a.b..",".3b.a..a","..a3#ab."],"par":5,"solution":[[0,1],[1,4],[1,2],[0,1],[0,1]],"difficulty":8.53,"budget":8,"twists":["bolt","clock"]}}
