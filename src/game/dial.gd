@@ -77,6 +77,10 @@ func build(b: Rules, font: Font = null) -> void:
 			_add_lock(r)
 	for l in b.links:
 		_add_link(int(l[0]), int(l[1]), int(l[2]))
+	for v in b.cells:
+		if Rules.is_sun(v):
+			_add_sun_mark()
+			break
 	refresh_mirrors()
 	_build_hub()
 
@@ -183,11 +187,73 @@ func _make_cell(r: int, p: int, v: int) -> Node3D:
 		_clock_face(n, size)
 	# colours only by default; Settings > Colour symbols inlays 1.0's symbols
 	ball.material_override = Mats.marble(MARBLE_COLORS[c], c if SaveData.setting("color_symbols") else -1, size)
+	if Rules.is_sun(v):
+		# Cusco: a gold sun crown; the stone glows when it faces the sun at the top (refresh_mirrors)
+		var sm2: ShaderMaterial = Mats.marble(MARBLE_COLORS[c].darkened(0.25), c if SaveData.setting("color_symbols") else -1, size).duplicate()
+		ball.material_override = sm2
+		n.set_meta("sun", sm2)
+		n.set_meta("sun_color", MARBLE_COLORS[c])
+		_sun_crown(n, size)
+		return n
 	if Rules.is_key(v):
 		_socket(n, size * 1.08, Color(1.0, 0.82, 0.38), true)
 	else:
 		_socket(n, size, palette[r % palette.size()].darkened(0.45))
 	return n
+
+
+## Cusco's sun stone: a ring of twelve gold rays round its waist.
+func _sun_crown(parent: Node3D, size: float) -> void:
+	var gold := Mats.metal(Color(1.0, 0.8, 0.36), 0.15)
+	var disc := MeshInstance3D.new()
+	disc.mesh = Meshes.ring(size * 0.94, size * 1.12, 0.04, 0.01, 40)
+	disc.position.z = size * 0.3
+	disc.material_override = gold
+	parent.add_child(disc)
+	for k in 12:
+		var a := TAU * k / 12.0
+		var ray := MeshInstance3D.new()
+		var pm := PrismMesh.new()
+		var long := k % 2 == 0
+		pm.size = Vector3(size * 0.2, size * (0.34 if long else 0.22), 0.03)
+		ray.mesh = pm
+		var rr := size * (1.12 + (0.17 if long else 0.11))
+		ray.position = Vector3(cos(a) * rr, sin(a) * rr, size * 0.3)
+		ray.rotation.z = a - PI / 2.0
+		ray.material_override = gold
+		parent.add_child(ray)
+
+
+## Cusco: the sun at the top of the dial (spoke 0), where sun stones count.
+func _add_sun_mark() -> void:
+	var root := Node3D.new()
+	root.name = "SunMark"
+	var a := _angle(0)
+	var rr := outer + 0.075
+	root.position = Vector3(cos(a) * rr, sin(a) * rr, 0.08)
+	add_child(root)
+	var gold := Mats.glow(Color(1.0, 0.78, 0.3), 2.2)
+	var disc := MeshInstance3D.new()
+	var cm := CylinderMesh.new()
+	cm.top_radius = 0.045
+	cm.bottom_radius = 0.045
+	cm.height = 0.01
+	cm.radial_segments = 32
+	disc.mesh = cm
+	disc.rotation.x = PI / 2.0
+	disc.material_override = gold
+	root.add_child(disc)
+	for k in 12:
+		var t := TAU * k / 12.0
+		var ray := MeshInstance3D.new()
+		var pm := PrismMesh.new()
+		pm.size = Vector3(0.02, 0.035 if k % 2 == 0 else 0.024, 0.008)
+		ray.mesh = pm
+		var r2 := 0.045 + (0.026 if k % 2 == 0 else 0.02)
+		ray.position = Vector3(cos(t) * r2, sin(t) * r2, 0)
+		ray.rotation.z = t - PI / 2.0
+		ray.material_override = gold
+		root.add_child(ray)
 
 
 ## Prague's clock marble: a brass bezel round its waist and a dark clock hand on top, pointing
@@ -427,7 +493,16 @@ func refresh_mirrors() -> void:
 	for r in rules.R:
 		for p in rules.S:
 			var n: Node3D = _slot_of[r][p]
-			if not n or not is_instance_valid(n) or not n.has_meta("mirror"):
+			if not n or not is_instance_valid(n):
+				continue
+			if n.has_meta("sun"):
+				# Cusco: a sun stone lights up at the top, where it counts
+				var sm: ShaderMaterial = n.get_meta("sun")
+				var sc: Color = n.get_meta("sun_color")
+				sm.set_shader_parameter("base_color", sc if p == 0 else sc.darkened(0.3))
+				sm.set_shader_parameter("glow", 0.55 if p == 0 else 0.0)
+				continue
+			if not n.has_meta("mirror"):
 				continue
 			var mm: ShaderMaterial = n.get_meta("mirror")
 			var c := Rules.mirror_color(rules.cells, rules.S, r, p)

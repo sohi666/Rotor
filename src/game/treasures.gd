@@ -134,6 +134,8 @@ static func make(kind: String, scale := 1.0) -> Node3D:
 		return astrolabe(scale)
 	if kind == "chandelier":
 		return chandelier(scale)
+	if kind == "sundisc":
+		return sundisc(scale)
 	return egg(scale)
 
 
@@ -573,3 +575,91 @@ static func _glass(color: Color, glow := 0.2) -> StandardMaterial3D:
 	m.clearcoat = 1.0
 	m.clearcoat_roughness = 0.01
 	return m
+
+
+## Cusco's treasure: the sun disc of the Coricancha: a hammered gold disc with a raised boss, a
+## turquoise ring, and a crown of rays (straight and wavy, alternating), upright on a stone base.
+static func sundisc(scale := 1.0) -> Node3D:
+	var root := Node3D.new()
+	root.name = "SunDisc"
+	var s := scale
+	var gold := Mats.brushed(Color(1.0, 0.76, 0.3), 0.22, 0.25)
+	var bright := Mats.metal(Color(1.0, 0.84, 0.45), 0.12)
+	var turq := enamel(Color(0.05, 0.55, 0.55))
+	var c := Vector3(0, 0.1 * s, 0)
+	# the disc (a lathe profile facing the viewer: rim, dished field, raised boss)
+	var prof := PackedVector2Array()
+	for q in [[0.0, 0.05], [0.06, 0.048], [0.08, 0.035], [0.1, 0.02], [0.13, 0.018], [0.15, 0.024], [0.16, 0.012], [0.2, 0.01], [0.215, 0.02], [0.225, 0.0]]:
+		prof.append(Vector2(q[0] * s, q[1] * s))
+	var disc := MeshInstance3D.new()
+	disc.mesh = Meshes.lathe(prof, 64)
+	disc.position = c
+	disc.material_override = gold
+	root.add_child(disc)
+	var back := MeshInstance3D.new()
+	var bc := CylinderMesh.new()
+	bc.top_radius = 0.225 * s
+	bc.bottom_radius = 0.225 * s
+	bc.height = 0.012 * s
+	bc.radial_segments = 64
+	back.mesh = bc
+	back.rotation.x = PI / 2.0
+	back.position = c + Vector3(0, 0, -0.006 * s)
+	back.material_override = gold
+	root.add_child(back)
+	# turquoise ring and dotted gold beads
+	var ring := MeshInstance3D.new()
+	ring.mesh = Meshes.ring(0.165 * s, 0.195 * s, 0.012 * s, 0.003 * s, 64)
+	ring.position = c + Vector3(0, 0, 0.012 * s)
+	ring.material_override = turq
+	root.add_child(ring)
+	for k in 24:
+		var a := TAU * k / 24.0
+		var bead := MeshInstance3D.new()
+		var sp := SphereMesh.new()
+		sp.radius = 0.008 * s
+		sp.height = 0.016 * s
+		bead.mesh = sp
+		bead.position = c + Vector3(cos(a), sin(a), 0) * 0.21 * s + Vector3(0, 0, 0.018 * s)
+		bead.material_override = bright
+		root.add_child(bead)
+	# rays: 16, straight (long) and wavy (three short segments) in turn
+	for k in 16:
+		var a := TAU * k / 16.0
+		var dir := Vector3(cos(a), sin(a), 0)
+		if k % 2 == 0:
+			var ray := MeshInstance3D.new()
+			var pm := PrismMesh.new()
+			pm.size = Vector3(0.05 * s, 0.16 * s, 0.012 * s)
+			ray.mesh = pm
+			ray.position = c + dir * 0.3 * s
+			ray.rotation.z = a - PI / 2.0
+			ray.material_override = gold
+			root.add_child(ray)
+		else:
+			for i in 3:
+				var seg := MeshInstance3D.new()
+				var bm := BoxMesh.new()
+				bm.size = Vector3(0.016 * s, 0.045 * s, 0.01 * s)
+				seg.mesh = bm
+				var side := dir.cross(Vector3.FORWARD) * (0.012 * s if i % 2 == 0 else -0.012 * s)
+				seg.position = c + dir * (0.245 + 0.038 * i) * s + side
+				seg.rotation.z = a - PI / 2.0 + (0.5 if i % 2 == 0 else -0.5)
+				seg.material_override = bright
+				root.add_child(seg)
+	# stone base
+	var base := MeshInstance3D.new()
+	var bb := BoxMesh.new()
+	bb.size = Vector3(0.22 * s, 0.07 * s, 0.1 * s)
+	base.mesh = bb
+	base.position = c + Vector3(0, -0.4 * s, 0)
+	base.material_override = Mats.flat(Color(0.18, 0.16, 0.15), 0.5)
+	root.add_child(base)
+	var post := MeshInstance3D.new()
+	var pb := BoxMesh.new()
+	pb.size = Vector3(0.04 * s, 0.1 * s, 0.03 * s)
+	post.mesh = pb
+	post.position = c + Vector3(0, -0.32 * s, -0.01 * s)
+	post.material_override = bright
+	root.add_child(post)
+	return root

@@ -247,6 +247,8 @@ func _tutorial(def: Dictionary) -> void:
 			toast(T.s("tut_clock"))
 		elif "mirror" in def.get("twists", []):
 			toast(T.s("tut_mirror"))
+		elif "sun" in def.get("twists", []):
+			toast(T.s("tut_sun"))
 		else:
 			toast(T.s("tut_1"))
 	elif n == 2:
