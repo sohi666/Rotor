@@ -14,6 +14,8 @@ export const BOLT = 1;
 export const WILD = 2;
 export const COLOR_BASE = 3;
 export const KEY_BASE = 9;
+/** Prague's clock marbles: CLOCK_BASE + colour; after every turn they step one slot clockwise. */
+export const CLOCK_BASE = 15;
 export const MAX_COLORS = 6;
 
 /**
@@ -55,7 +57,7 @@ export interface LevelDef {
   difficulty: number;
 }
 
-export type Twist = 'basics' | 'bolt' | 'link' | 'wild' | 'counter' | 'lock' | 'sand';
+export type Twist = 'basics' | 'bolt' | 'link' | 'wild' | 'counter' | 'lock' | 'sand' | 'clock';
 
 export interface GameState {
   readonly R: number;

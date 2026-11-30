@@ -157,6 +157,8 @@ func _make_cell(r: int, p: int, v: int) -> Node3D:
 		_socket(n, size, Color(0.85, 0.87, 0.9))
 		return n
 	var c := Rules.color_of(v)
+	if Rules.is_clock(v):
+		_clock_face(n, size)
 	# colours only by default; Settings > Colour symbols inlays 1.0's symbols
 	ball.material_override = Mats.marble(MARBLE_COLORS[c], c if SaveData.setting("color_symbols") else -1, size)
 	if Rules.is_key(v):
@@ -164,6 +166,32 @@ func _make_cell(r: int, p: int, v: int) -> Node3D:
 	else:
 		_socket(n, size, palette[r % palette.size()].darkened(0.45))
 	return n
+
+
+## Prague's clock marble: a brass bezel round its waist and a dark clock hand on top, pointing
+## clockwise (the way it steps after every turn).
+func _clock_face(parent: Node3D, size: float) -> void:
+	var bezel := MeshInstance3D.new()
+	bezel.mesh = Meshes.ring(size * 0.98, size * 1.16, 0.03, 0.008, 40)
+	bezel.position.z = size * 0.3
+	bezel.material_override = Mats.metal(Color(0.95, 0.76, 0.38), 0.18)
+	parent.add_child(bezel)
+	var hand := MeshInstance3D.new()
+	var bm := BoxMesh.new()
+	bm.size = Vector3(size * 0.16, size * 0.78, size * 0.06)
+	hand.mesh = bm
+	hand.material_override = Mats.metal(Color(0.08, 0.07, 0.06), 0.3)
+	hand.rotation.z = -PI / 3.0
+	hand.position = Vector3(sin(PI / 3.0), cos(PI / 3.0), 0) * size * 0.36 + Vector3(0, 0, size * 1.3)
+	parent.add_child(hand)
+	var cap := MeshInstance3D.new()
+	var sm := SphereMesh.new()
+	sm.radius = size * 0.13
+	sm.height = size * 0.26
+	cap.mesh = sm
+	cap.position.z = size * 1.32
+	cap.material_override = Mats.metal(Color(0.95, 0.76, 0.38), 0.15)
+	parent.add_child(cap)
 
 
 ## The cup a marble sits in; keyed marbles get a raised gold crown with six prongs.
@@ -342,8 +370,11 @@ func roll(falls: Array) -> float:
 		if not n:
 			continue
 		var a0 := float(posmod(from - int(_offset[r]), rules.S))
-		var steps := absi(to - from)
-		var a1 := a0 + float(to - from)
+		var delta := to - from
+		if absi(delta) > rules.S / 2:   # a clock marble stepping past slot 0 goes the short way
+			delta -= signi(delta) * rules.S
+		var steps := absi(delta)
+		var a1 := a0 + float(delta)
 		var dur := 0.12 + 0.07 * steps
 		longest = maxf(longest, dur)
 		var rad := hub + band * (r + 0.5)

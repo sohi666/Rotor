@@ -14,14 +14,17 @@
     "sandstone_cracks",
     "japanese_cedar_planks",
     "tatami_mat",
-    "lacquered_cherry_wood"
+    "lacquered_cherry_wood",
+    "stone_brick_wall_001",
+    "monastery_stone_floor"
   ],
   "hdris": [
     "ballroom",
     "reading_room",
     "brown_photostudio_02",
     "small_cave",
-    "wooden_lounge"
+    "wooden_lounge",
+    "church_meeting_room"
   ],
   "res": "1k",
   "hdri_res": "1k"

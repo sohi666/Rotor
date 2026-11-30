@@ -1,4 +1,4 @@
-import { applyTurn, canonicalKey, findClears, isWon, turnGroup } from './board';
+import { applyTurn, canonicalKey, colorOf, findClears, isWon, turnGroup } from './board';
 import { type GameState, type Move } from './types';
 import type { Rng } from './rng';
 
@@ -121,7 +121,8 @@ function nearMisses(state: GameState): number {
     const seen = new Map<number, number>();
     for (let r = 0; r < R; r++) {
       const v = cells[r * S + p];
-      if (v >= 3) seen.set(v >= 9 ? v - 6 : v, (seen.get(v >= 9 ? v - 6 : v) ?? 0) + 1);
+      const c = colorOf(v);
+      if (c >= 0) seen.set(c, (seen.get(c) ?? 0) + 1);
     }
     for (const c of seen.values()) if (c === R - 1) n++;
   }

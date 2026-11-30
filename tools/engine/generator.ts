@@ -14,6 +14,8 @@ export interface GenSpec {
   link?: 'same' | 'counter';
   wilds?: number;
   lock?: boolean;
+  /** Prague: how many marbles are clock marbles (step one slot clockwise after every turn). */
+  clock?: number;
   /** Cairo: marbles roll down their ring after a clear. */
   sand?: boolean;
   /** Accept only levels whose optimal turn count is in this range. */
@@ -48,6 +50,14 @@ function buildRings(spec: GenSpec, rng: Rng): { rings: string[]; links: Link[]; 
   for (const r of wildRings) {
     const pinIdx = grid[r].map((ch, i) => (LETTERS.includes(ch) ? i : -1)).filter((i) => i >= 0);
     grid[r][pinIdx[randInt(rng, 0, pinIdx.length - 1)]] = '*';
+  }
+  // Clock marbles: plain pins on distinct rings become clock marbles (digit = colour + 1).
+  const clockRings = shuffle(rng, [...Array(R).keys()]).slice(0, Math.min(R, spec.clock ?? 0));
+  for (const r of clockRings) {
+    const pinIdx = grid[r].map((ch, i) => (LETTERS.includes(ch) ? i : -1)).filter((i) => i >= 0);
+    if (!pinIdx.length) continue;
+    const i = pinIdx[randInt(rng, 0, pinIdx.length - 1)];
+    grid[r][i] = String(LETTERS.indexOf(grid[r][i]) + 1);
   }
   const links: Link[] = [];
   if (spec.link) {
@@ -120,5 +130,6 @@ export function twistsOf(spec: GenSpec): Twist[] {
   if (spec.wilds) t.push('wild');
   if (spec.lock) t.push('lock');
   if (spec.sand) t.push('sand');
+  if (spec.clock) t.push('clock');
   return t;
 }

@@ -14,6 +14,7 @@ const BOLT := 1
 const WILD := 2
 const COLOR_BASE := 3
 const KEY_BASE := 9
+const CLOCK_BASE := 15   # Prague: clock marbles step one slot clockwise after every turn
 
 var R := 0
 var S := 0
@@ -25,6 +26,8 @@ var sand := false       # Cairo: after a clear, marbles roll down their ring (se
 
 
 static func color_of(v: int) -> int:
+	if v >= CLOCK_BASE:
+		return v - CLOCK_BASE
 	if v >= KEY_BASE:
 		return v - KEY_BASE
 	if v >= COLOR_BASE:
@@ -37,7 +40,11 @@ static func is_pin(v: int) -> bool:
 
 
 static func is_key(v: int) -> bool:
-	return v >= KEY_BASE
+	return v >= KEY_BASE and v < CLOCK_BASE
+
+
+static func is_clock(v: int) -> bool:
+	return v >= CLOCK_BASE
 
 
 static func char_to_cell(ch: String) -> int:
@@ -53,6 +60,8 @@ static func char_to_cell(ch: String) -> int:
 		return COLOR_BASE + c - 97
 	if c >= 65 and c < 71:
 		return KEY_BASE + c - 65
+	if c >= 49 and c < 55:   # '1'..'6': clock marble of colour 0..5
+		return CLOCK_BASE + c - 49
 	push_error("bad cell char " + ch)
 	return EMPTY
 
@@ -208,6 +217,19 @@ func turn(ring: int, d: int) -> Dictionary:
 		if falls.is_empty():
 			break
 		steps.append({"falls": falls, "burst": []})
+	# Prague: every clock marble steps one slot clockwise, then any line it completes clears
+	var ticks := clock_step(next, R, S)
+	if not ticks.is_empty():
+		var tick_burst := []
+		for p in find_clears(next, R, S):
+			cleared.append(p)
+			for r in R:
+				var i: int = r * S + p
+				if is_key(next[i]):
+					keys += 1
+				tick_burst.append([r, p, next[i]])
+				next[i] = EMPTY
+		steps.append({"falls": ticks, "burst": tick_burst, "tick": true})
 	var unlocked := []
 	for r in lock_order:
 		if keys == 0:
@@ -247,6 +269,25 @@ static func settle_sand(c: PackedByteArray, rr: int, ss: int) -> Array:
 					c[base + q] = v
 					c[base + p] = EMPTY
 					out.append([r, p, q])
+	return out
+
+
+## Prague (tools/engine/board.ts clockStep): each clock marble steps p -> p+1 if that slot was
+## empty before the step (a snapshot: no chaining). Changes `c`; returns [[ring, from, to], ...].
+static func clock_step(c: PackedByteArray, rr: int, ss: int) -> Array:
+	var before := c.duplicate()
+	var out := []
+	for r in rr:
+		for p in ss:
+			var v := before[r * ss + p]
+			if not is_clock(v):
+				continue
+			var q := (p + 1) % ss
+			if before[r * ss + q] != EMPTY:
+				continue
+			c[r * ss + q] = v
+			c[r * ss + p] = EMPTY
+			out.append([r, p, q])
 	return out
 
 

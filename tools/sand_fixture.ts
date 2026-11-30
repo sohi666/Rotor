@@ -1,5 +1,5 @@
 /**
- * Writes tests/data/sand_cases.json: random sand boards and turn sequences with the cells after
+ * Writes tests/data/sand_cases.json: random boards (with or without sand, with clock marbles) and turn sequences with the cells after
  * every turn according to the TS engine. tests/test_sand.gd replays them through rules.gd, so the
  * game and the level factory can never disagree about how sand settles.
  *   npx tsx tools/sand_fixture.ts
@@ -17,10 +17,11 @@ for (let k = 0; k < 400; k++) {
   const rings: string[] = [];
   for (let r = 0; r < R; r++) {
     let s = '';
-    for (let p = 0; p < S; p++) s += pick(['.', '.', 'a', 'b', 'c', 'a', 'b', '#', 'A', '*']);
+    for (let p = 0; p < S; p++) s += pick(['.', '.', 'a', 'b', 'c', 'a', 'b', '#', 'A', '*', '1', '2']);
     rings.push(s);
   }
-  let state = fromDef({ spokes: S, rings, sand: true });
+  const sand = rng() < 0.5;
+  let state = fromDef({ spokes: S, rings, sand });
   const moves: [number, number][] = [];
   const after: string[][] = [];
   for (let t = 0; t < 8; t++) {
@@ -31,7 +32,7 @@ for (let k = 0; k < 400; k++) {
     moves.push(mv);
     after.push(ringsToStrings(state));
   }
-  cases.push({ spokes: S, rings, moves, after });
+  cases.push({ spokes: S, rings, sand, moves, after });
 }
 writeFileSync('tests/data/sand_cases.json', JSON.stringify(cases) + '\n');
 console.error(`wrote ${cases.length} sand cases`);

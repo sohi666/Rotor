@@ -178,15 +178,21 @@ func turn(ring: int, n: int, group := []) -> void:
 	var popped := dial.apply(res)
 	_update_hub()
 	changed.emit()
-	if not popped.is_empty():
+	var steps: Array = res.get("steps", [])
+	if not popped.is_empty() or not steps.is_empty():
 		busy = true
-		await get_tree().create_timer(0.16).timeout
-		_burst(popped, res["burst"].size() / maxi(1, rules.R))
-		# Cairo's sand: the marbles roll down, and any new lines burst in turn (a cascade)
-		for st in res.get("steps", []):
-			await get_tree().create_timer(0.3).timeout
+		if not popped.is_empty():
+			await get_tree().create_timer(0.16).timeout
+			_burst(popped, res["burst"].size() / maxi(1, rules.R))
+		# Cairo's sand rolls marbles down and Prague's clock marbles tick one slot after every
+		# turn; any lines they complete burst in turn
+		for st in steps:
+			await get_tree().create_timer(0.3 if not popped.is_empty() else 0.12).timeout
 			var t := dial.roll(st["falls"])
-			Sfx.play("ratchet", -10.0, 1.4)
+			if st.get("tick", false):
+				Sfx.play("notch", -2.0, 1.5)
+			else:
+				Sfx.play("ratchet", -10.0, 1.4)
 			Sfx.buzz("tick")
 			await get_tree().create_timer(t + 0.05).timeout
 			var more := []
@@ -202,7 +208,7 @@ func turn(ring: int, n: int, group := []) -> void:
 			dial.unlock_ring(r)
 			Sfx.play("key")
 			Sfx.buzz("unlock")
-		await get_tree().create_timer(0.35).timeout
+		await get_tree().create_timer(0.35 if not popped.is_empty() or not res["unlocked"].is_empty() else 0.05).timeout
 		busy = false
 	if rush:
 		await _rush_after(res["cleared"].size())

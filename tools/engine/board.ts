@@ -1,5 +1,6 @@
 import {
   BOLT,
+  CLOCK_BASE,
   COLOR_BASE,
   EMPTY,
   KEY_BASE,
@@ -17,6 +18,7 @@ import {
 
 /** Colour index 0..5 of a coloured or keyed pin, -1 otherwise. */
 export function colorOf(v: number): number {
+  if (v >= CLOCK_BASE) return v - CLOCK_BASE;
   if (v >= KEY_BASE) return v - KEY_BASE;
   if (v >= COLOR_BASE) return v - COLOR_BASE;
   return -1;
@@ -27,7 +29,11 @@ export function isPin(v: number): boolean {
 }
 
 export function isKey(v: number): boolean {
-  return v >= KEY_BASE;
+  return v >= KEY_BASE && v < CLOCK_BASE;
+}
+
+export function isClock(v: number): boolean {
+  return v >= CLOCK_BASE;
 }
 
 const CHAR_TO_CELL: Record<string, number> = { '.': EMPTY, '#': BOLT, '*': WILD };
@@ -38,6 +44,8 @@ export function charToCell(ch: string): number {
   if (lower >= 0 && lower < 6) return COLOR_BASE + lower;
   const upper = ch.charCodeAt(0) - 65; // 'A'
   if (upper >= 0 && upper < 6) return KEY_BASE + upper;
+  const digit = ch.charCodeAt(0) - 49; // '1' = clock marble of colour 0
+  if (digit >= 0 && digit < 6) return CLOCK_BASE + digit;
   throw new Error(`Bad cell char "${ch}"`);
 }
 
@@ -45,6 +53,7 @@ export function cellToChar(v: number): string {
   if (v === EMPTY) return '.';
   if (v === BOLT) return '#';
   if (v === WILD) return '*';
+  if (v >= CLOCK_BASE) return String(v - CLOCK_BASE + 1);
   if (v >= KEY_BASE) return String.fromCharCode(65 + v - KEY_BASE);
   return String.fromCharCode(97 + v - COLOR_BASE);
 }
@@ -168,6 +177,17 @@ export function applyTurn(state: GameState, ring: number, d: number): TurnResult
     if (!state.sand) break;
     settleSand(cells, R, S);
   }
+  // Prague: every clock marble steps one slot clockwise, then any line it completes clears
+  if (clockStep(cells, R, S).length) {
+    for (const p of findClears(cells, R, S)) {
+      cleared.push(p);
+      for (let r = 0; r < R; r++) {
+        const i = r * S + p;
+        if (isKey(cells[i])) keys++;
+        cells[i] = EMPTY;
+      }
+    }
+  }
   let locked = state.locked;
   const unlocked: number[] = [];
   for (const r of state.lockOrder) {
@@ -213,6 +233,28 @@ export function settleSand(cells: Int8Array, R: number, S: number): [number, num
           out.push([r, p, q]);
         }
       }
+    }
+  }
+  return out;
+}
+
+/**
+ * Prague's clock marbles: each steps one slot clockwise (p -> p+1) if that slot was empty before
+ * the step (decided on a snapshot, so marbles never chain into a just-vacated slot). Returns the
+ * moves [ring, from, to]. Mirrored by Rules.clock_step (rules.gd).
+ */
+export function clockStep(cells: Int8Array, R: number, S: number): [number, number, number][] {
+  const before = new Int8Array(cells);
+  const out: [number, number, number][] = [];
+  for (let r = 0; r < R; r++) {
+    for (let p = 0; p < S; p++) {
+      const v = before[r * S + p];
+      if (!isClock(v)) continue;
+      const q = (p + 1) % S;
+      if (before[r * S + q] !== EMPTY) continue;
+      cells[r * S + q] = v;
+      cells[r * S + p] = EMPTY;
+      out.push([r, p, q]);
     }
   }
   return out;
@@ -286,7 +328,7 @@ export function canonicalKey(state: GameState): string {
   return state.locked ? best + state.locked : best;
 }
 
-const KEY_CHARS = 'ABCDEFGHIJKLMNOP';
+const KEY_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVW';
 
 export function linksOf(state: GameState, ring: number): Link[] {
   return state.links.filter(([driver, follower]) => driver === ring || follower === ring);

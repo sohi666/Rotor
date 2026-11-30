@@ -170,6 +170,57 @@ const KYOTO_FINALE: Spec[] = [
   { rings: 4, spokes: 8, colors: 4, pins: 4, bolts: 2, link: 'counter', wilds: 1, par: [8, 9], minGap: 2, budgetSlack: 2, maxStates: 900_000 },
 ];
 
+/**
+ * Wing 4, Prague: clock marbles on every level (after every turn they step one slot clockwise).
+ * One clock marble, two from 21, bolts from 11, four rings from 31, four colours from 41, keys and
+ * padlocks from 61, the pearl from 81, three clock marbles from 71.
+ */
+function prague(n: number): Spec {
+  const master = n % 10 === 0;
+  const clock = n > 70 ? 3 : n > 20 ? 2 : 1;
+  if (n === 1) return { rings: 2, spokes: 6, colors: 2, pins: 2, par: [2, 2], clock: 1 };
+  if (n === 2) return { rings: 3, spokes: 6, colors: 2, pins: 2, par: [2, 3], clock: 1 };
+  if (n <= 10) return { rings: 3, spokes: 6, colors: 3, pins: 3, par: master ? [5, 6] : [3, 4], minGap: n >= 6 ? 1 : undefined, master, clock };
+  if (n <= 30)
+    return {
+      rings: 3,
+      spokes: 8,
+      colors: 3,
+      pins: n <= 20 ? 3 : 4,
+      bolts: 1,
+      par: master ? [6, 7] : n <= 20 ? [4, 5] : [5, 6],
+      minGap: 2,
+      budgetSlack: master ? 2 : 3,
+      master,
+      maxStates: 400_000,
+      clock,
+    };
+  const lock = n > 60 && n % 3 === 1;
+  const wilds = n > 80 && n % 4 === 2 ? 1 : 0;
+  const hard = n > 60;
+  return {
+    rings: 4,
+    spokes: 8,
+    colors: n <= 40 ? 3 : 4,
+    pins: 4,
+    bolts: n <= 45 ? 1 : 2,
+    lock,
+    wilds,
+    clock,
+    par: master ? (hard ? [8, 9] : [7, 8]) : hard ? [7, 8] : [6, 7],
+    minGap: 2,
+    budgetSlack: master ? 2 : 3,
+    master,
+    maxStates: 900_000,
+  };
+}
+
+const PRAGUE_FINALE: Spec[] = [
+  { rings: 4, spokes: 8, colors: 4, pins: 4, bolts: 2, clock: 2, par: [7, 8], minGap: 2, budgetSlack: 3, maxStates: 900_000 },
+  { rings: 4, spokes: 8, colors: 4, pins: 4, bolts: 2, clock: 3, lock: true, par: [8, 9], minGap: 2, budgetSlack: 3, maxStates: 900_000 },
+  { rings: 4, spokes: 8, colors: 4, pins: 4, bolts: 2, clock: 3, wilds: 1, par: [8, 9], minGap: 2, budgetSlack: 2, maxStates: 900_000 },
+];
+
 /** The finale door: three nested locks, each harder than the wing's last level. */
 const FINALE: Spec[] = [
   { rings: 4, spokes: 8, colors: 4, pins: 4, bolts: 2, par: [7, 8], minGap: 2, budgetSlack: 3, maxStates: 900_000 },
@@ -218,6 +269,7 @@ const WINGS = [
   { id: 'montreal', levels: 100, spec: montreal, finale: FINALE },
   { id: 'cairo', levels: 100, spec: cairo, finale: CAIRO_FINALE },
   { id: 'kyoto', levels: 100, spec: kyoto, finale: KYOTO_FINALE },
+  { id: 'prague', levels: 100, spec: prague, finale: PRAGUE_FINALE },
 ];
 
 const out = {
