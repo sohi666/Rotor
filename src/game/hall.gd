@@ -106,7 +106,7 @@ func build(treasures: Array) -> void:
 		add_child(spot)
 		if WINGS[i] in treasures:
 			var kind: String = str(Wings.get_data(WINGS[i])["treasure"]) if WINGS[i] in Wings.DATA else "egg"
-			var t := Treasures.make(kind, {"scarab": 1.5, "fan": 1.7, "astrolabe": 1.5, "chandelier": 1.6}.get(kind, 1.0))
+			var t := Treasures.make(kind, {"scarab": 1.5, "fan": 1.7, "astrolabe": 1.5, "chandelier": 2.0}.get(kind, 1.0))
 			t.position = Vector3(x, 0.47, 0)
 			add_child(t)
 			_exhibits[i] = t

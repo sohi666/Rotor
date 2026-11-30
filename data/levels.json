@@ -19479,6 +19479,4820 @@
      ]
     }
    ]
+  },
+  {
+   "id": "venice",
+   "levels": [
+    {
+     "id": "venice-001",
+     "n": 1,
+     "spokes": 6,
+     "rings": [
+      "a...ba",
+      ".ab.@."
+     ],
+     "par": 2,
+     "solution": [
+      [
+       0,
+       4
+      ],
+      [
+       0,
+       4
+      ]
+     ],
+     "difficulty": 3.6,
+     "budget": 0,
+     "twists": [
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-002",
+     "n": 2,
+     "spokes": 6,
+     "rings": [
+      "ab.@..",
+      "b.a..a",
+      "..ab.a"
+     ],
+     "par": 2,
+     "solution": [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       3
+      ]
+     ],
+     "difficulty": 3.7,
+     "budget": 0,
+     "twists": [
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-003",
+     "n": 3,
+     "spokes": 6,
+     "rings": [
+      "a.a..b",
+      "@..ab.",
+      "..aa.b"
+     ],
+     "par": 4,
+     "solution": [
+      [
+       1,
+       1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       4
+      ]
+     ],
+     "difficulty": 10.9,
+     "budget": 0,
+     "twists": [
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-004",
+     "n": 4,
+     "spokes": 6,
+     "rings": [
+      "..ab.@",
+      "..ba.a",
+      "..aa.b"
+     ],
+     "par": 4,
+     "solution": [
+      [
+       0,
+       4
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       0,
+       4
+      ]
+     ],
+     "difficulty": 11.03,
+     "budget": 0,
+     "twists": [
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-005",
+     "n": 5,
+     "spokes": 6,
+     "rings": [
+      "b.a.a.",
+      "a...ba",
+      "ba..@."
+     ],
+     "par": 3,
+     "solution": [
+      [
+       1,
+       4
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       0,
+       5
+      ]
+     ],
+     "difficulty": 10.03,
+     "budget": 0,
+     "twists": [
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-006",
+     "n": 6,
+     "spokes": 6,
+     "rings": [
+      "acb@..",
+      ".a.cba",
+      "a.bca."
+     ],
+     "par": 4,
+     "solution": [
+      [
+       0,
+       2
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       1,
+       5
+      ]
+     ],
+     "difficulty": 7.03,
+     "budget": 0,
+     "twists": [
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-007",
+     "n": 7,
+     "spokes": 6,
+     "rings": [
+      "a..@bc",
+      "b.a.ca",
+      "aca.b."
+     ],
+     "par": 4,
+     "solution": [
+      [
+       0,
+       5
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       1,
+       3
+      ]
+     ],
+     "difficulty": 11.17,
+     "budget": 0,
+     "twists": [
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-008",
+     "n": 8,
+     "spokes": 6,
+     "rings": [
+      "abc@..",
+      "c..aab",
+      "ca..ba"
+     ],
+     "par": 4,
+     "solution": [
+      [
+       2,
+       2
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       2,
+       4
+      ]
+     ],
+     "difficulty": 11.17,
+     "budget": 0,
+     "twists": [
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-009",
+     "n": 9,
+     "spokes": 6,
+     "rings": [
+      "@b.ac.",
+      ".abac.",
+      ".caba."
+     ],
+     "par": 4,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       2,
+       4
+      ]
+     ],
+     "difficulty": 10.5,
+     "budget": 0,
+     "twists": [
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-010",
+     "n": 10,
+     "spokes": 6,
+     "rings": [
+      ".acab.",
+      ".ab.@c",
+      "..aacb"
+     ],
+     "par": 5,
+     "solution": [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       2,
+       2
+      ]
+     ],
+     "difficulty": 11.63,
+     "budget": 0,
+     "master": true,
+     "twists": [
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-011",
+     "n": 11,
+     "spokes": 8,
+     "rings": [
+      ".acb.@..",
+      "a.acb...",
+      "a.a.#c.b"
+     ],
+     "par": 4,
+     "solution": [
+      [
+       0,
+       3
+      ],
+      [
+       0,
+       6
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       2,
+       1
+      ]
+     ],
+     "difficulty": 11.2,
+     "budget": 7,
+     "twists": [
+      "bolt",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-012",
+     "n": 12,
+     "spokes": 8,
+     "rings": [
+      "c.a.a.#b",
+      "cba..a..",
+      ".a...@bc"
+     ],
+     "par": 4,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       1,
+       2
+      ]
+     ],
+     "difficulty": 11.2,
+     "budget": 7,
+     "twists": [
+      "bolt",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-013",
+     "n": 13,
+     "spokes": 8,
+     "rings": [
+      ".c..ab.a",
+      "..a.cb@.",
+      "#.b.ac.a"
+     ],
+     "par": 5,
+     "solution": [
+      [
+       0,
+       2
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       1,
+       3
+      ]
+     ],
+     "difficulty": 11.73,
+     "budget": 8,
+     "twists": [
+      "bolt",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-014",
+     "n": 14,
+     "spokes": 8,
+     "rings": [
+      "abc.@...",
+      "...#baca",
+      ".c.aba.."
+     ],
+     "par": 5,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       1,
+       7
+      ]
+     ],
+     "difficulty": 11.54,
+     "budget": 8,
+     "twists": [
+      "bolt",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-015",
+     "n": 15,
+     "spokes": 8,
+     "rings": [
+      "...acba.",
+      "ac#.@b..",
+      "bc..a..a"
+     ],
+     "par": 4,
+     "solution": [
+      [
+       2,
+       5
+      ],
+      [
+       0,
+       6
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       4
+      ]
+     ],
+     "difficulty": 8,
+     "budget": 7,
+     "twists": [
+      "bolt",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-016",
+     "n": 16,
+     "spokes": 8,
+     "rings": [
+      "ab..@c..",
+      ".ac.b.a.",
+      "#ab.c.a."
+     ],
+     "par": 5,
+     "solution": [
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       7
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       2,
+       4
+      ]
+     ],
+     "difficulty": 12.2,
+     "budget": 8,
+     "twists": [
+      "bolt",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-017",
+     "n": 17,
+     "spokes": 8,
+     "rings": [
+      "a.c..b.a",
+      "#abc.@..",
+      "...ba.ca"
+     ],
+     "par": 5,
+     "solution": [
+      [
+       1,
+       2
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       6
+      ]
+     ],
+     "difficulty": 12.2,
+     "budget": 8,
+     "twists": [
+      "bolt",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-018",
+     "n": 18,
+     "spokes": 8,
+     "rings": [
+      "ac.b...a",
+      ".b.ac..@",
+      "..a.cba#"
+     ],
+     "par": 5,
+     "solution": [
+      [
+       0,
+       3
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       1,
+       7
+      ],
+      [
+       0,
+       5
+      ]
+     ],
+     "difficulty": 12.01,
+     "budget": 8,
+     "twists": [
+      "bolt",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-019",
+     "n": 19,
+     "spokes": 8,
+     "rings": [
+      ".@cb.a..",
+      "..#aac.b",
+      ".bc..aa."
+     ],
+     "par": 4,
+     "solution": [
+      [
+       1,
+       5
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ]
+     ],
+     "difficulty": 11.2,
+     "budget": 7,
+     "twists": [
+      "bolt",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-020",
+     "n": 20,
+     "spokes": 8,
+     "rings": [
+      "ac..b.a.",
+      ".#@c..ab",
+      ".a.b.c.a"
+     ],
+     "par": 6,
+     "solution": [
+      [
+       0,
+       2
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       2,
+       5
+      ]
+     ],
+     "difficulty": 12.25,
+     "budget": 8,
+     "master": true,
+     "twists": [
+      "bolt",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-021",
+     "n": 21,
+     "spokes": 8,
+     "rings": [
+      "bca....a",
+      "#..ac.b@",
+      "ba.c.@.."
+     ],
+     "par": 5,
+     "solution": [
+      [
+       1,
+       2
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       0,
+       7
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "difficulty": 12.2,
+     "budget": 8,
+     "twists": [
+      "bolt",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-022",
+     "n": 22,
+     "spokes": 8,
+     "rings": [
+      "ac.b..a.",
+      ".@c..a#b",
+      "cab..@.."
+     ],
+     "par": 5,
+     "solution": [
+      [
+       0,
+       4
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       0,
+       2
+      ]
+     ],
+     "difficulty": 11.54,
+     "budget": 8,
+     "twists": [
+      "bolt",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-023",
+     "n": 23,
+     "spokes": 8,
+     "rings": [
+      "c.b.a.a.",
+      "@.c.a.b.",
+      "ba..c@.#"
+     ],
+     "par": 5,
+     "solution": [
+      [
+       0,
+       2
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       0,
+       2
+      ]
+     ],
+     "difficulty": 11.44,
+     "budget": 8,
+     "twists": [
+      "bolt",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-024",
+     "n": 24,
+     "spokes": 8,
+     "rings": [
+      ".@bc.a..",
+      "a..#@c.b",
+      ".b.c.aa."
+     ],
+     "par": 5,
+     "solution": [
+      [
+       0,
+       5
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       0,
+       6
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "difficulty": 11.63,
+     "budget": 8,
+     "twists": [
+      "bolt",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-025",
+     "n": 25,
+     "spokes": 8,
+     "rings": [
+      "..ab..ca",
+      "bca#..@.",
+      ".cba...@"
+     ],
+     "par": 6,
+     "solution": [
+      [
+       0,
+       3
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       0,
+       7
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       2,
+       7
+      ]
+     ],
+     "difficulty": 12.35,
+     "budget": 9,
+     "twists": [
+      "bolt",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-026",
+     "n": 26,
+     "spokes": 8,
+     "rings": [
+      "c.aa...b",
+      ".ca.b.@#",
+      "a...@bc."
+     ],
+     "par": 5,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       1,
+       4
+      ]
+     ],
+     "difficulty": 11.82,
+     "budget": 8,
+     "twists": [
+      "bolt",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-027",
+     "n": 27,
+     "spokes": 8,
+     "rings": [
+      "ac..@.b.",
+      "b.#.c.aa",
+      "cb@...a."
+     ],
+     "par": 6,
+     "solution": [
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       0,
+       7
+      ],
+      [
+       1,
+       3
+      ]
+     ],
+     "difficulty": 12.35,
+     "budget": 9,
+     "twists": [
+      "bolt",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-028",
+     "n": 28,
+     "spokes": 8,
+     "rings": [
+      "cab..@..",
+      "ac..b..a",
+      "a..#@b.c"
+     ],
+     "par": 5,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       0,
+       4
+      ]
+     ],
+     "difficulty": 11.54,
+     "budget": 8,
+     "twists": [
+      "bolt",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-029",
+     "n": 29,
+     "spokes": 8,
+     "rings": [
+      ".a.bc@#.",
+      "b..a..ac",
+      ".a.c.@b."
+     ],
+     "par": 5,
+     "solution": [
+      [
+       1,
+       2
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       1,
+       6
+      ]
+     ],
+     "difficulty": 12.11,
+     "budget": 8,
+     "twists": [
+      "bolt",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-030",
+     "n": 30,
+     "spokes": 8,
+     "rings": [
+      "c.a.#.@b",
+      ".cba.a..",
+      "ab..@..c"
+     ],
+     "par": 6,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       4
+      ]
+     ],
+     "difficulty": 12.25,
+     "budget": 8,
+     "master": true,
+     "twists": [
+      "bolt",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-031",
+     "n": 31,
+     "spokes": 8,
+     "rings": [
+      ".c.a#a.b",
+      "@...acb.",
+      "a.b..ac.",
+      ".a..b@.c"
+     ],
+     "par": 7,
+     "solution": [
+      [
+       1,
+       5
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       0,
+       6
+      ],
+      [
+       3,
+       7
+      ]
+     ],
+     "difficulty": 13.13,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-032",
+     "n": 32,
+     "spokes": 8,
+     "rings": [
+      "c.@.b.a.",
+      ".ba...ac",
+      ".aca.b..",
+      "#a.c.@b."
+     ],
+     "par": 7,
+     "solution": [
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       0,
+       7
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "difficulty": 14.59,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-033",
+     "n": 33,
+     "spokes": 8,
+     "rings": [
+      "c..a.#b@",
+      ".c.ab..@",
+      "c..a.a.b",
+      ".aa..bc."
+     ],
+     "par": 7,
+     "solution": [
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       1,
+       7
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       4
+      ]
+     ],
+     "difficulty": 14.66,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-034",
+     "n": 34,
+     "spokes": 8,
+     "rings": [
+      "c...ab.a",
+      ".a.c.@.b",
+      "aac..#b.",
+      ".a.b.@.c"
+     ],
+     "par": 6,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "difficulty": 13.66,
+     "budget": 9,
+     "twists": [
+      "bolt",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-035",
+     "n": 35,
+     "spokes": 8,
+     "rings": [
+      "#a..b@c.",
+      "b.a..ca.",
+      ".@...acb",
+      "a...bac."
+     ],
+     "par": 6,
+     "solution": [
+      [
+       1,
+       1
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       3,
+       1
+      ]
+     ],
+     "difficulty": 13.73,
+     "budget": 9,
+     "twists": [
+      "bolt",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-036",
+     "n": 36,
+     "spokes": 8,
+     "rings": [
+      ".ab..@c.",
+      "a.c...ab",
+      "ca.a#..b",
+      ".ab..@c."
+     ],
+     "par": 6,
+     "solution": [
+      [
+       1,
+       5
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "difficulty": 13.66,
+     "budget": 9,
+     "twists": [
+      "bolt",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-037",
+     "n": 37,
+     "spokes": 8,
+     "rings": [
+      "a.b.@.c.",
+      "b.#ac..a",
+      "b.ac...a",
+      "cba...@."
+     ],
+     "par": 7,
+     "solution": [
+      [
+       0,
+       3
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       3,
+       3
+      ]
+     ],
+     "difficulty": 14.51,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-038",
+     "n": 38,
+     "spokes": 8,
+     "rings": [
+      "@..ca..b",
+      "#acb...a",
+      "ba...@.c",
+      "c.ab..a."
+     ],
+     "par": 7,
+     "solution": [
+      [
+       0,
+       4
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       1,
+       2
+      ]
+     ],
+     "difficulty": 14.66,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-039",
+     "n": 39,
+     "spokes": 8,
+     "rings": [
+      ".bac..@.",
+      "..c.aa.b",
+      "...acb#@",
+      "....acba"
+     ],
+     "par": 6,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       7
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       7
+      ]
+     ],
+     "difficulty": 13.59,
+     "budget": 9,
+     "twists": [
+      "bolt",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-040",
+     "n": 40,
+     "spokes": 8,
+     "rings": [
+      "a.a.bc..",
+      ".b.ac..@",
+      "c...baa#",
+      ".b@c..a."
+     ],
+     "par": 8,
+     "solution": [
+      [
+       0,
+       5
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       0,
+       6
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       3
+      ]
+     ],
+     "difficulty": 15.51,
+     "budget": 10,
+     "master": true,
+     "twists": [
+      "bolt",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-041",
+     "n": 41,
+     "spokes": 8,
+     "rings": [
+      "c..abd.a",
+      ".ac..@bd",
+      "ac.b..ad",
+      "..ca#bd@"
+     ],
+     "par": 7,
+     "solution": [
+      [
+       0,
+       2
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       6
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       2,
+       5
+      ]
+     ],
+     "difficulty": 14.59,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-042",
+     "n": 42,
+     "spokes": 8,
+     "rings": [
+      "b..aca.d",
+      "d@b..a.c",
+      "..ac.bad",
+      ".a.c#@bd"
+     ],
+     "par": 7,
+     "solution": [
+      [
+       1,
+       7
+      ],
+      [
+       0,
+       7
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       0,
+       6
+      ],
+      [
+       2,
+       6
+      ]
+     ],
+     "difficulty": 14.73,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-043",
+     "n": 43,
+     "spokes": 8,
+     "rings": [
+      "a.a.cbd.",
+      "b@..#adc",
+      "..cadb.@",
+      "..ab.cad"
+     ],
+     "par": 7,
+     "solution": [
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       0,
+       6
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       3,
+       3
+      ]
+     ],
+     "difficulty": 14.51,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-044",
+     "n": 44,
+     "spokes": 8,
+     "rings": [
+      "..ad.b@c",
+      "a.bd@#.c",
+      "abad.c..",
+      "d...cbaa"
+     ],
+     "par": 7,
+     "solution": [
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       1,
+       7
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       2,
+       6
+      ]
+     ],
+     "difficulty": 14.66,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-045",
+     "n": 45,
+     "spokes": 8,
+     "rings": [
+      "a..d@.bc",
+      ".aad.c.b",
+      ".c#bd.aa",
+      ".@.dca.b"
+     ],
+     "par": 7,
+     "solution": [
+      [
+       2,
+       7
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       2,
+       3
+      ]
+     ],
+     "difficulty": 14.73,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-046",
+     "n": 46,
+     "spokes": 8,
+     "rings": [
+      ".@.dbac.",
+      "ba..ca#d",
+      "b.adc.@.",
+      "ad..c.ba"
+     ],
+     "par": 7,
+     "solution": [
+      [
+       0,
+       6
+      ],
+      [
+       0,
+       6
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       3
+      ]
+     ],
+     "difficulty": 14.73,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-047",
+     "n": 47,
+     "spokes": 8,
+     "rings": [
+      "ca..b@.d",
+      ".d#a.cb@",
+      "a.bc.d.a",
+      "ad..a.bc"
+     ],
+     "par": 6,
+     "solution": [
+      [
+       0,
+       2
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       5
+      ]
+     ],
+     "difficulty": 12.8,
+     "budget": 9,
+     "twists": [
+      "bolt",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-048",
+     "n": 48,
+     "spokes": 8,
+     "rings": [
+      "@d.cab..",
+      "..dbca.a",
+      "aa..cdb.",
+      "#abdc@.."
+     ],
+     "par": 7,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       1,
+       7
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       3,
+       3
+      ]
+     ],
+     "difficulty": 14.73,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-049",
+     "n": 49,
+     "spokes": 8,
+     "rings": [
+      "cbd..aa.",
+      "abc.a.d.",
+      "da.c.@.b",
+      "d#abc.@."
+     ],
+     "par": 7,
+     "solution": [
+      [
+       0,
+       6
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       0,
+       6
+      ],
+      [
+       2,
+       3
+      ]
+     ],
+     "difficulty": 14.37,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-050",
+     "n": 50,
+     "spokes": 8,
+     "rings": [
+      "adb.@..c",
+      "..ac.bda",
+      "#da..c@b",
+      "d..cab.a"
+     ],
+     "par": 8,
+     "solution": [
+      [
+       0,
+       3
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       2,
+       5
+      ]
+     ],
+     "difficulty": 15.51,
+     "budget": 10,
+     "master": true,
+     "twists": [
+      "bolt",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-051",
+     "n": 51,
+     "spokes": 8,
+     "rings": [
+      "d..bcaa.",
+      "a.ab#.cd",
+      ".abc.@d.",
+      "cd@b..a."
+     ],
+     "par": 7,
+     "solution": [
+      [
+       2,
+       1
+      ],
+      [
+       0,
+       7
+      ],
+      [
+       3,
+       6
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       1,
+       2
+      ]
+     ],
+     "difficulty": 14.73,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-052",
+     "n": 52,
+     "spokes": 8,
+     "rings": [
+      ".a.cd@.b",
+      "b.caa.d.",
+      "@..ba#cd",
+      "a.d..abc"
+     ],
+     "par": 7,
+     "solution": [
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       3,
+       7
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       3,
+       6
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ]
+     ],
+     "difficulty": 14.66,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-053",
+     "n": 53,
+     "spokes": 8,
+     "rings": [
+      ".a.#adbc",
+      "@c.ba..d",
+      "bd.caa..",
+      ".ba.cd@."
+     ],
+     "par": 7,
+     "solution": [
+      [
+       1,
+       6
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       0,
+       6
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       2,
+       5
+      ]
+     ],
+     "difficulty": 14.66,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-054",
+     "n": 54,
+     "spokes": 8,
+     "rings": [
+      "a.bc@..d",
+      "a.badc..",
+      "bcd#.aa.",
+      "adbc@..."
+     ],
+     "par": 7,
+     "solution": [
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       1,
+       6
+      ]
+     ],
+     "difficulty": 14.66,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-055",
+     "n": 55,
+     "spokes": 8,
+     "rings": [
+      "d.ab..@c",
+      "c.ab.da.",
+      "d.ac#ab.",
+      ".a.bd@.c"
+     ],
+     "par": 6,
+     "solution": [
+      [
+       2,
+       5
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       4
+      ]
+     ],
+     "difficulty": 13.73,
+     "budget": 9,
+     "twists": [
+      "bolt",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-056",
+     "n": 56,
+     "spokes": 8,
+     "rings": [
+      "..@dcba.",
+      "db.c.a.a",
+      "a...@dcb",
+      "a.dc.#ab"
+     ],
+     "par": 7,
+     "solution": [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       3,
+       6
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       1,
+       3
+      ]
+     ],
+     "difficulty": 13.73,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-057",
+     "n": 57,
+     "spokes": 8,
+     "rings": [
+      ".a.db.ac",
+      "@bc#a.d.",
+      ".c.a.db@",
+      "d..b.caa"
+     ],
+     "par": 7,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       7
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       2,
+       2
+      ]
+     ],
+     "difficulty": 14.51,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-058",
+     "n": 58,
+     "spokes": 8,
+     "rings": [
+      "@c..adb.",
+      "acd.@b..",
+      "d...bcaa",
+      "bca#.ad."
+     ],
+     "par": 7,
+     "solution": [
+      [
+       2,
+       4
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       1,
+       7
+      ]
+     ],
+     "difficulty": 14.73,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-059",
+     "n": 59,
+     "spokes": 8,
+     "rings": [
+      ".ad..@bc",
+      "#.da.cb@",
+      "adc...ba",
+      "cba...ad"
+     ],
+     "par": 6,
+     "solution": [
+      [
+       3,
+       5
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       1,
+       2
+      ]
+     ],
+     "difficulty": 13.73,
+     "budget": 9,
+     "twists": [
+      "bolt",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-060",
+     "n": 60,
+     "spokes": 8,
+     "rings": [
+      "b..ada.c",
+      "ca.b.@d.",
+      "b.@..dac",
+      "cba#d.a."
+     ],
+     "par": 8,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       0,
+       7
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       0,
+       2
+      ]
+     ],
+     "difficulty": 15.01,
+     "budget": 10,
+     "master": true,
+     "twists": [
+      "bolt",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-061",
+     "n": 61,
+     "spokes": 8,
+     "rings": [
+      ".cab.da.",
+      "a#cd.b.a",
+      ".b.ac.d@",
+      "caB..@d."
+     ],
+     "locks": [
+      1
+     ],
+     "par": 8,
+     "solution": [
+      [
+       0,
+       2
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       3,
+       6
+      ]
+     ],
+     "difficulty": 15.51,
+     "budget": 11,
+     "twists": [
+      "bolt",
+      "lock",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-062",
+     "n": 62,
+     "spokes": 8,
+     "rings": [
+      ".ca.d.@b",
+      "cadb.@#.",
+      ".d.acb.a",
+      "...adcab"
+     ],
+     "par": 8,
+     "solution": [
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       3,
+       6
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       2,
+       6
+      ]
+     ],
+     "difficulty": 15.51,
+     "budget": 11,
+     "twists": [
+      "bolt",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-063",
+     "n": 63,
+     "spokes": 8,
+     "rings": [
+      ".c.a.db@",
+      "a#c.@db.",
+      "..acdb.a",
+      ".bca.da."
+     ],
+     "par": 8,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       0,
+       6
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       7
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       3,
+       5
+      ]
+     ],
+     "difficulty": 15.51,
+     "budget": 11,
+     "twists": [
+      "bolt",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-064",
+     "n": 64,
+     "spokes": 8,
+     "rings": [
+      "..a.dcab",
+      "ac.#bd.a",
+      "c.a.b.@d",
+      "..aCdb@."
+     ],
+     "locks": [
+      2
+     ],
+     "par": 8,
+     "solution": [
+      [
+       1,
+       7
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       1,
+       7
+      ],
+      [
+       2,
+       6
+      ]
+     ],
+     "difficulty": 12.5,
+     "budget": 11,
+     "twists": [
+      "bolt",
+      "lock",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-065",
+     "n": 65,
+     "spokes": 8,
+     "rings": [
+      "da.c.ab.",
+      "d@..bac.",
+      "bda#..@c",
+      ".bdc..aa"
+     ],
+     "par": 8,
+     "solution": [
+      [
+       0,
+       5
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       2,
+       3
+      ]
+     ],
+     "difficulty": 15.44,
+     "budget": 11,
+     "twists": [
+      "bolt",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-066",
+     "n": 66,
+     "spokes": 8,
+     "rings": [
+      "a.d.@.cb",
+      "da.c#.ab",
+      "ba...@dc",
+      "c..d.baa"
+     ],
+     "par": 8,
+     "solution": [
+      [
+       2,
+       7
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       1,
+       7
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       3,
+       6
+      ]
+     ],
+     "difficulty": 15.66,
+     "budget": 11,
+     "twists": [
+      "bolt",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-067",
+     "n": 67,
+     "spokes": 8,
+     "rings": [
+      "aa.cdb..",
+      "b..aDc.@",
+      "ca..d@.b",
+      ".aa#.cbd"
+     ],
+     "locks": [
+      2
+     ],
+     "par": 8,
+     "solution": [
+      [
+       3,
+       5
+      ],
+      [
+       0,
+       7
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       7
+      ]
+     ],
+     "difficulty": 15.7,
+     "budget": 11,
+     "twists": [
+      "bolt",
+      "lock",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-068",
+     "n": 68,
+     "spokes": 8,
+     "rings": [
+      "@bd.a.c.",
+      ".cb..daa",
+      "ac#bad..",
+      ".abc.@.d"
+     ],
+     "par": 7,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       3,
+       6
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       1
+      ]
+     ],
+     "difficulty": 14.37,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-069",
+     "n": 69,
+     "spokes": 8,
+     "rings": [
+      "ca.bda..",
+      ".ad.cb.a",
+      ".abdc@..",
+      "b.dac.#@"
+     ],
+     "par": 8,
+     "solution": [
+      [
+       0,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       3,
+       7
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       2
+      ]
+     ],
+     "difficulty": 14.73,
+     "budget": 11,
+     "twists": [
+      "bolt",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-070",
+     "n": 70,
+     "spokes": 8,
+     "rings": [
+      ".ac.d@.b",
+      "a.#.@Cdb",
+      "b..cada.",
+      "baa.cd.."
+     ],
+     "locks": [
+      2
+     ],
+     "par": 9,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       1,
+       7
+      ],
+      [
+       3,
+       7
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       3,
+       5
+      ]
+     ],
+     "difficulty": 16.51,
+     "budget": 11,
+     "master": true,
+     "twists": [
+      "bolt",
+      "lock",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-071",
+     "n": 71,
+     "spokes": 8,
+     "rings": [
+      "..bac.d@",
+      "c@db.a..",
+      "c.da.b.@",
+      "adac..b#"
+     ],
+     "par": 8,
+     "solution": [
+      [
+       0,
+       4
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       3,
+       6
+      ],
+      [
+       0,
+       7
+      ],
+      [
+       2,
+       4
+      ]
+     ],
+     "difficulty": 15.44,
+     "budget": 11,
+     "twists": [
+      "bolt",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-072",
+     "n": 72,
+     "spokes": 8,
+     "rings": [
+      ".a#cab.d",
+      ".ac.d@b.",
+      "a.b.@.cd",
+      "a..c@d.b"
+     ],
+     "par": 8,
+     "solution": [
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       7
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       6
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       0,
+       2
+      ]
+     ],
+     "difficulty": 15.44,
+     "budget": 11,
+     "twists": [
+      "bolt",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-073",
+     "n": 73,
+     "spokes": 8,
+     "rings": [
+      "ab.d@c..",
+      ".db..caa",
+      "ad..@Cb.",
+      "da#.c@b."
+     ],
+     "locks": [
+      0
+     ],
+     "par": 8,
+     "solution": [
+      [
+       1,
+       5
+      ],
+      [
+       3,
+       7
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       0,
+       6
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       2,
+       1
+      ]
+     ],
+     "difficulty": 15.42,
+     "budget": 11,
+     "twists": [
+      "bolt",
+      "lock",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-074",
+     "n": 74,
+     "spokes": 8,
+     "rings": [
+      "cb.ad#.@",
+      "@bdca...",
+      "b.a.dc@.",
+      ".dc..aba"
+     ],
+     "par": 8,
+     "solution": [
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       0,
+       6
+      ],
+      [
+       3,
+       6
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       3,
+       5
+      ]
+     ],
+     "difficulty": 15.51,
+     "budget": 11,
+     "twists": [
+      "bolt",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-075",
+     "n": 75,
+     "spokes": 8,
+     "rings": [
+      ".a.bc@d.",
+      "a.dc@b..",
+      "ba.cd.#a",
+      ".bacd.@."
+     ],
+     "par": 8,
+     "solution": [
+      [
+       0,
+       7
+      ],
+      [
+       0,
+       7
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       1,
+       2
+      ]
+     ],
+     "difficulty": 15.73,
+     "budget": 11,
+     "twists": [
+      "bolt",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-076",
+     "n": 76,
+     "spokes": 8,
+     "rings": [
+      ".a.c.@db",
+      ".@dc.a.b",
+      "aac#..bd",
+      "A..d@c.b"
+     ],
+     "locks": [
+      0
+     ],
+     "par": 8,
+     "solution": [
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       6
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       3,
+       2
+      ]
+     ],
+     "difficulty": 15.7,
+     "budget": 11,
+     "twists": [
+      "bolt",
+      "lock",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-077",
+     "n": 77,
+     "spokes": 8,
+     "rings": [
+      "..@c.bad",
+      "c@b..ad.",
+      ".ad.b@c.",
+      ".#bd.caa"
+     ],
+     "par": 7,
+     "solution": [
+      [
+       0,
+       5
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       3
+      ]
+     ],
+     "difficulty": 14.66,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-078",
+     "n": 78,
+     "spokes": 8,
+     "rings": [
+      "@.cda.b.",
+      "dcab..@.",
+      "b.cd.#aa",
+      "a.c.@b.d"
+     ],
+     "par": 8,
+     "solution": [
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       7
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       3,
+       5
+      ]
+     ],
+     "difficulty": 15.73,
+     "budget": 11,
+     "twists": [
+      "bolt",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-079",
+     "n": 79,
+     "spokes": 8,
+     "rings": [
+      "aCdb@#..",
+      ".@.cdab.",
+      ".acdb@..",
+      "a..d.cab"
+     ],
+     "locks": [
+      1
+     ],
+     "par": 7,
+     "solution": [
+      [
+       0,
+       2
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       1,
+       7
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       3,
+       6
+      ]
+     ],
+     "difficulty": 14.51,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "lock",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-080",
+     "n": 80,
+     "spokes": 8,
+     "rings": [
+      "c@#.da.b",
+      "b..acad.",
+      ".cad..@b",
+      "...acbd@"
+     ],
+     "par": 8,
+     "solution": [
+      [
+       0,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       6
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       3,
+       3
+      ]
+     ],
+     "difficulty": 15.44,
+     "budget": 10,
+     "master": true,
+     "twists": [
+      "bolt",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-081",
+     "n": 81,
+     "spokes": 8,
+     "rings": [
+      "ad.b@..c",
+      "da.a..bc",
+      "b@.c.a.d",
+      "c#.ad.b@"
+     ],
+     "par": 7,
+     "solution": [
+      [
+       0,
+       5
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       0,
+       6
+      ],
+      [
+       1,
+       5
+      ]
+     ],
+     "difficulty": 14.51,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-082",
+     "n": 82,
+     "spokes": 8,
+     "rings": [
+      ".*a..c@b",
+      "@.dca#b.",
+      "cad..a.b",
+      ".d@b..aC"
+     ],
+     "locks": [
+      2
+     ],
+     "par": 7,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       3,
+       6
+      ],
+      [
+       1,
+       7
+      ],
+      [
+       2,
+       3
+      ]
+     ],
+     "difficulty": 14.61,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "wild",
+      "lock",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-083",
+     "n": 83,
+     "spokes": 8,
+     "rings": [
+      ".da.a.cb",
+      "badc.@#.",
+      "abd.@.c.",
+      "acdb@..."
+     ],
+     "par": 8,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       1
+      ]
+     ],
+     "difficulty": 15.73,
+     "budget": 11,
+     "twists": [
+      "bolt",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-084",
+     "n": 84,
+     "spokes": 8,
+     "rings": [
+      "#caba..d",
+      "...acdb@",
+      "a..c@b.d",
+      ".cda..b@"
+     ],
+     "par": 7,
+     "solution": [
+      [
+       0,
+       3
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       0,
+       6
+      ]
+     ],
+     "difficulty": 14.37,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-085",
+     "n": 85,
+     "spokes": 8,
+     "rings": [
+      ".@.b.acd",
+      ".a.bd.ac",
+      "ba..d@C.",
+      ".#ab.c@d"
+     ],
+     "locks": [
+      0
+     ],
+     "par": 8,
+     "solution": [
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       1,
+       7
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       6
+      ]
+     ],
+     "difficulty": 15.42,
+     "budget": 11,
+     "twists": [
+      "bolt",
+      "lock",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-086",
+     "n": 86,
+     "spokes": 8,
+     "rings": [
+      "..@dc.ab",
+      "b@.c.a.d",
+      "*d..cab#",
+      "a.cd.ab."
+     ],
+     "par": 8,
+     "solution": [
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       7
+      ],
+      [
+       1,
+       6
+      ]
+     ],
+     "difficulty": 15.66,
+     "budget": 11,
+     "twists": [
+      "bolt",
+      "wild",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-087",
+     "n": 87,
+     "spokes": 8,
+     "rings": [
+      "..c.adab",
+      ".@#cda.b",
+      "d@b..ac.",
+      "a..c@.db"
+     ],
+     "par": 7,
+     "solution": [
+      [
+       2,
+       5
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       0,
+       6
+      ]
+     ],
+     "difficulty": 14.73,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-088",
+     "n": 88,
+     "spokes": 8,
+     "rings": [
+      "aa..dBc.",
+      "a...@cdb",
+      ".d@c.#ab",
+      "@bd.a.c."
+     ],
+     "locks": [
+      2
+     ],
+     "par": 8,
+     "solution": [
+      [
+       0,
+       2
+      ],
+      [
+       3,
+       6
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       3,
+       6
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       3,
+       3
+      ]
+     ],
+     "difficulty": 15.61,
+     "budget": 11,
+     "twists": [
+      "bolt",
+      "lock",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-089",
+     "n": 89,
+     "spokes": 8,
+     "rings": [
+      ".da..b@c",
+      ".aab..dc",
+      ".b@d#ca.",
+      "adb.@..c"
+     ],
+     "par": 8,
+     "solution": [
+      [
+       2,
+       2
+      ],
+      [
+       0,
+       6
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       7
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       0,
+       6
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "difficulty": 15.73,
+     "budget": 11,
+     "twists": [
+      "bolt",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-090",
+     "n": 90,
+     "spokes": 8,
+     "rings": [
+      "aa.d*.c.",
+      "ab..@.dc",
+      ".ac.d@#b",
+      "ab..@cd."
+     ],
+     "par": 8,
+     "solution": [
+      [
+       0,
+       3
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       7
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       2,
+       4
+      ]
+     ],
+     "difficulty": 15.59,
+     "budget": 10,
+     "master": true,
+     "twists": [
+      "bolt",
+      "wild",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-091",
+     "n": 91,
+     "spokes": 8,
+     "rings": [
+      "cad..@b.",
+      "B.ad.ac.",
+      "cad..@#b",
+      "db.a.c.@"
+     ],
+     "locks": [
+      2
+     ],
+     "par": 7,
+     "solution": [
+      [
+       3,
+       6
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       7
+      ],
+      [
+       0,
+       7
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       3,
+       1
+      ]
+     ],
+     "difficulty": 14.7,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "lock",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-092",
+     "n": 92,
+     "spokes": 8,
+     "rings": [
+      "#abdc@..",
+      "c@b..a.d",
+      ".cabd.@.",
+      "dbaac..."
+     ],
+     "par": 7,
+     "solution": [
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       3,
+       3
+      ]
+     ],
+     "difficulty": 14.51,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-093",
+     "n": 93,
+     "spokes": 8,
+     "rings": [
+      "#ad.b@c.",
+      "d.c.a.ab",
+      "ab.d@c..",
+      ".ad.b@.c"
+     ],
+     "par": 8,
+     "solution": [
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       0,
+       6
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       2,
+       2
+      ]
+     ],
+     "difficulty": 15.51,
+     "budget": 11,
+     "twists": [
+      "bolt",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-094",
+     "n": 94,
+     "spokes": 8,
+     "rings": [
+      "..adb.a*",
+      "cad.#@.b",
+      "@B..a.dc",
+      "..abd.@c"
+     ],
+     "locks": [
+      0
+     ],
+     "par": 8,
+     "solution": [
+      [
+       1,
+       7
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       7
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       3,
+       2
+      ]
+     ],
+     "difficulty": 12.5,
+     "budget": 11,
+     "twists": [
+      "bolt",
+      "wild",
+      "lock",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-095",
+     "n": 95,
+     "spokes": 8,
+     "rings": [
+      "db#caa..",
+      "ab.c@.d.",
+      ".cad.b@.",
+      "ab..@.dc"
+     ],
+     "par": 7,
+     "solution": [
+      [
+       2,
+       4
+      ],
+      [
+       0,
+       6
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       1,
+       4
+      ]
+     ],
+     "difficulty": 14.73,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-096",
+     "n": 96,
+     "spokes": 8,
+     "rings": [
+      "d..acb.@",
+      "ca.bd@#.",
+      "..cba.ad",
+      "acbd@..."
+     ],
+     "par": 7,
+     "solution": [
+      [
+       0,
+       4
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       3,
+       7
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       0,
+       6
+      ]
+     ],
+     "difficulty": 13.87,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-097",
+     "n": 97,
+     "spokes": 8,
+     "rings": [
+      ".cb.aa.d",
+      "bdca...@",
+      "ba.d.@.C",
+      "cba.d.@#"
+     ],
+     "locks": [
+      0
+     ],
+     "par": 8,
+     "solution": [
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       4
+      ]
+     ],
+     "difficulty": 15.42,
+     "budget": 11,
+     "twists": [
+      "bolt",
+      "lock",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-098",
+     "n": 98,
+     "spokes": 8,
+     "rings": [
+      "...acdb@",
+      "@.d.a*#b",
+      "ab.d@c..",
+      ".c.b.ada"
+     ],
+     "par": 8,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       0,
+       7
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       3,
+       6
+      ]
+     ],
+     "difficulty": 15.51,
+     "budget": 11,
+     "twists": [
+      "bolt",
+      "wild",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-099",
+     "n": 99,
+     "spokes": 8,
+     "rings": [
+      ".abd.@.c",
+      "ac.db..a",
+      ".acd#@b.",
+      "ab..@cd."
+     ],
+     "par": 8,
+     "solution": [
+      [
+       3,
+       5
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       7
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       2,
+       4
+      ]
+     ],
+     "difficulty": 15.73,
+     "budget": 11,
+     "twists": [
+      "bolt",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-100",
+     "n": 100,
+     "spokes": 8,
+     "rings": [
+      "bad.c@..",
+      "aD..@cb.",
+      "..a#cabd",
+      ".ca.db@."
+     ],
+     "locks": [
+      2
+     ],
+     "par": 9,
+     "solution": [
+      [
+       0,
+       5
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       2
+      ]
+     ],
+     "difficulty": 16.23,
+     "budget": 11,
+     "master": true,
+     "twists": [
+      "bolt",
+      "lock",
+      "mirror"
+     ]
+    }
+   ],
+   "finale": [
+    {
+     "id": "venice-finale-1",
+     "n": 1,
+     "spokes": 8,
+     "rings": [
+      "b.adc.a.",
+      "ad..@.cb",
+      "dab..@.c",
+      "c.#ad.ba"
+     ],
+     "par": 8,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       5
+      ]
+     ],
+     "difficulty": 11.69,
+     "budget": 11,
+     "twists": [
+      "bolt",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-finale-2",
+     "n": 2,
+     "spokes": 8,
+     "rings": [
+      ".c@b..ad",
+      ".b#.adca",
+      "dac.b@..",
+      "@.bDa..c"
+     ],
+     "locks": [
+      2
+     ],
+     "par": 8,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       3,
+       6
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       1,
+       7
+      ]
+     ],
+     "difficulty": 15.42,
+     "budget": 11,
+     "twists": [
+      "bolt",
+      "lock",
+      "mirror"
+     ]
+    },
+    {
+     "id": "venice-finale-3",
+     "n": 3,
+     "spokes": 8,
+     "rings": [
+      "..ba.dc@",
+      "ca.bd.a#",
+      "ca.bd@..",
+      ".b.d.c*a"
+     ],
+     "par": 9,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       0,
+       6
+      ],
+      [
+       3,
+       7
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       6
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       0,
+       4
+      ]
+     ],
+     "difficulty": 16.3,
+     "budget": 11,
+     "twists": [
+      "bolt",
+      "wild",
+      "mirror"
+     ]
+    }
+   ]
   }
  ]
 }

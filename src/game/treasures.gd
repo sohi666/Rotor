@@ -456,9 +456,9 @@ static func chandelier(scale := 1.0) -> Node3D:
 	root.name = "Chandelier"
 	var s := scale
 	var gold := Mats.metal(Color(1.0, 0.8, 0.42), 0.18)
-	var clear := Mats.gem(Color(0.86, 0.93, 1.0), 0.25)
-	var rose := Mats.gem(Color(1.0, 0.55, 0.62), 0.4)
-	var amber := Mats.gem(Color(1.0, 0.7, 0.32), 0.4)
+	var clear := _glass(Color(0.85, 0.93, 1.0, 0.42), 0.15)
+	var rose := _glass(Color(1.0, 0.45, 0.55, 0.6), 0.35)
+	var amber := _glass(Color(1.0, 0.66, 0.25, 0.6), 0.35)
 	var flame := Mats.glow(Color(1.0, 0.78, 0.4), 2.6)
 	# the column: a lathe of bulbs, standing up
 	var prof := PackedVector2Array()
@@ -486,20 +486,22 @@ static func chandelier(scale := 1.0) -> Node3D:
 		var dir := Vector3(cos(a), 0, sin(a))
 		var arm := Node3D.new()
 		root.add_child(arm)
-		var steps := 7
+		# a continuous glass tube: overlapping beads along an S-curve, with a coloured knot halfway
+		var steps := 18
 		for i in steps:
 			var t := float(i) / (steps - 1)
 			var rr := (0.05 + 0.2 * t) * s
 			var yy := (-0.1 - 0.08 * sin(t * PI) + 0.06 * t) * s
 			var b := MeshInstance3D.new()
 			var sp := SphereMesh.new()
-			sp.radius = (0.022 - 0.006 * t) * s
+			var knot := i == steps / 2
+			sp.radius = (0.03 if knot else 0.016 - 0.004 * t) * s
 			sp.height = sp.radius * 2.0
 			sp.radial_segments = 12
 			sp.rings = 6
 			b.mesh = sp
 			b.position = dir * rr + Vector3(0, yy, 0)
-			b.material_override = clear if i % 2 == 0 else (amber if k % 2 == 0 else rose)
+			b.material_override = (amber if k % 2 == 0 else rose) if knot else clear
 			arm.add_child(b)
 		var tip := dir * 0.25 * s + Vector3(0, -0.04 * s, 0)
 		var cup := MeshInstance3D.new()
@@ -538,12 +540,11 @@ static func chandelier(scale := 1.0) -> Node3D:
 		root.add_child(drop)
 		# crown leaf
 		var leaf := MeshInstance3D.new()
-		var lm := PrismMesh.new()
-		lm.size = Vector3(0.04 * s, 0.09 * s, 0.01 * s)
-		leaf.mesh = lm
-		leaf.position = dir * 0.06 * s + Vector3(0, 0.2 * s, 0)
-		leaf.rotation = Vector3(0, -a + PI / 2.0, -0.5)
-		leaf.material_override = amber if k % 2 == 0 else clear
+		leaf.mesh = Meshes.gem(6, 0.018 * s, 0.4, 2.2)
+		leaf.position = dir * 0.055 * s + Vector3(0, 0.2 * s, 0)
+		leaf.rotation = Vector3(-PI / 2.0, 0, 0)
+		leaf.rotate(Vector3(-dir.z, 0, dir.x).normalized(), -0.45)
+		leaf.material_override = amber if k % 2 == 0 else rose
 		root.add_child(leaf)
 	# hook and ring on top
 	var hook := MeshInstance3D.new()
@@ -552,3 +553,23 @@ static func chandelier(scale := 1.0) -> Node3D:
 	hook.material_override = gold
 	root.add_child(hook)
 	return root
+
+
+## Blown glass: see-through, glossy, with a faint glow in its own colour (alpha = how clear).
+static func _glass(color: Color, glow := 0.2) -> StandardMaterial3D:
+	var m := StandardMaterial3D.new()
+	m.albedo_color = color
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.metallic = 0.0
+	m.roughness = 0.03
+	m.metallic_specular = 1.0
+	m.rim_enabled = true
+	m.rim = 0.8
+	m.rim_tint = 0.5
+	m.emission_enabled = true
+	m.emission = Color(color.r, color.g, color.b)
+	m.emission_energy_multiplier = glow
+	m.clearcoat_enabled = true
+	m.clearcoat = 1.0
+	m.clearcoat_roughness = 0.01
+	return m

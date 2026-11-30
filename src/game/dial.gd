@@ -159,10 +159,20 @@ func _make_cell(r: int, p: int, v: int) -> Node3D:
 		ball.material_override = mm
 		n.set_meta("mirror", mm)
 		var bez := MeshInstance3D.new()
-		bez.mesh = Meshes.ring(size * 0.96, size * 1.26, 0.035, 0.01, 40)
+		bez.mesh = Meshes.ring(size * 0.94, size * 1.34, 0.05, 0.012, 48)
 		bez.position.z = size * 0.3
-		bez.material_override = Mats.metal(Color(0.9, 0.92, 0.96), 0.08)
+		bez.material_override = Mats.metal(Color(0.97, 0.98, 1.0), 0.04)
 		n.add_child(bez)
+		# a four-point glint on the glass, so a mirror reads at a glance
+		for k in 2:
+			var g := MeshInstance3D.new()
+			var gb := BoxMesh.new()
+			gb.size = Vector3(size * 0.07, size * (0.62 if k == 0 else 0.36), 0.004)
+			g.mesh = gb
+			g.rotation.z = k * PI / 2.0
+			g.position = Vector3(-size * 0.34, size * 0.36, size * 1.28)
+			g.material_override = Mats.glow(Color(1, 1, 1), 3.0)
+			n.add_child(g)
 		return n
 	if v == Rules.WILD:
 		ball.material_override = Mats.marble(Color(0.92, 0.92, 0.95), 5, size, true)
@@ -423,7 +433,7 @@ func refresh_mirrors() -> void:
 			var c := Rules.mirror_color(rules.cells, rules.S, r, p)
 			var col := Color(0.74, 0.76, 0.8)
 			if c >= 0:
-				col = Color(0.78, 0.8, 0.84).lerp(MARBLE_COLORS[c], 0.62)
+				col = Color(0.85, 0.87, 0.9).lerp(MARBLE_COLORS[c], 0.72)
 			elif c == -2:
 				col = Color(0.92, 0.92, 0.96)
 			mm.set_shader_parameter("base_color", col)

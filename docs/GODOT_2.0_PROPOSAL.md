@@ -63,8 +63,14 @@
   - **Treasure:** the Astrolabe of Prague.
   - **Also in this build:** Android backups of saved progress are on.
   - **Hints:** on clock levels, Hint searches after a wrong turn and finds a move about 60% of the time within its time limit. Otherwise it rewinds to where the best path was left, and says so.
+- **Build 2017: Venice, wing 5.**
+  - **Opens:** after Prague level 50.
+  - **Levels:** 100, plus a three-lock Grand Vault, all with mirror marbles. A mirror takes the colour of the marble across its ring (any colour if that is the pearl). Once that marble is gone it is plain glass and matches nothing, so a mirror has to be cleared before its twin, and greedy play gets stuck.
+  - **Look:** rose Venetian plaster, a marble mosaic floor and a hall-of-mirrors light. Mirror marbles are silver-rimmed glass with a sparkle, tinted with the colour they copy.
+  - **Art:** Runway pictures of a canal water gate and the hall of mirrors.
+  - **Treasure:** the Murano Chandelier.
 - **Music:** Sohrab didn't like any of the Montréal jazz takes. A calm cinematic piano is queued for Montréal, and an astronomical-clock track for Prague. Both are waiting for the ElevenLabs key cap (60,000) to be raised; Prague uses Montréal's track until then.
-- **Next:** Venice and Cusco, then Phase C (store listing and release).
+- **Next:** Cusco, then Phase C (store listing and release).
 
 ---
 
@@ -86,7 +92,7 @@ The player is a travelling locksmith who opens the world's legendary vaults. Eac
 | 2. Cairo | Tomb gate | sandstone, gold leaf, lapis | **Sand**: after a clear, marbles roll down their ring toward the bottom; new lines cascade (built Nov 29) |
 | 3. Kyoto | Puzzle-box cabinet | black lacquer, jade, cedar | **Paired rings**: turning one ring turns its partner, the same way or geared the other way (built Nov 29) |
 | 4. Prague | Astronomical clock | bronze, blue enamel, star map | **Clock marbles**: step one slot clockwise after every turn, if free (built Nov 29) |
-| 5. Venice | Doge's treasury | marble, Murano glass | **Mirror pins**: copy the colour of the opposite spoke |
+| 5. Venice | Hall of mirrors | rose plaster, marble mosaic, Murano glass | **Mirror marbles**: copy the colour of the marble across their ring; dead once it is gone (built Nov 29) |
 | 6. Cusco | Inca sun gate | gold, obsidian | **Sun spoke**: one spoke only unlocks when it faces the sun at the top |
 
 The star-chart dial idea from 1.0 fits wing 4.
