@@ -789,6 +789,21 @@ func show_home(level: int, stars: int, total: int, finale_open: bool) -> void:
 	v.add_child(h)
 
 
+## The statistics question (Quebec Law 25): what is sent, to whom, and why, before anything is.
+func consent_card() -> void:
+	var priv := Button.new()
+	priv.flat = true
+	priv.focus_mode = Control.FOCUS_NONE
+	priv.text = T.s("privacy")
+	priv.add_theme_font_override("font", body_bold)
+	priv.add_theme_font_size_override("font_size", 26)
+	for c in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
+		priv.add_theme_color_override(c, TITLE)
+	priv.pressed.connect(func(): _press("privacy", null))
+	card([_title(T.s("consent_title"), 48), _body(T.s("consent_body")), priv],
+		[button(T.s("consent_decline"), false, "consent_no", null, 28), button(T.s("consent_allow"), true, "consent_yes", null, 30)])
+
+
 ## Star chest, 7-day key and Lockbox, beside Settings on the home screen. A badge shows what is
 ## waiting: chests ready, a key to claim today, golden keys in hand.
 func _reward_medals() -> Control:
@@ -1123,6 +1138,8 @@ func show_settings(slide := true) -> void:
 	var rows: Array = [_title(T.s("settings"))]
 	for k in [["sound", "volume-2", "sound"], ["music", "music", "music"], ["haptics", "vibrate", "haptics"], ["symbols", "eye", "color_symbols"]]:
 		rows.append(_switch_row(k[1], T.s(k[0]), k[2]))
+	if Analytics.configured():   # only in builds that can send statistics at all
+		rows.append(_switch_row("chart-column", T.s("stats"), "stats"))
 	var lang := HBoxContainer.new()
 	lang.add_theme_constant_override("separation", 10)
 	lang.add_child(_row_icon("languages"))

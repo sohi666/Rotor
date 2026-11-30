@@ -88,6 +88,9 @@ jobs:
           key: godot-4.7.2-linux-templates
       - name: Install Godot and export templates
         run: scripts/ci/install_godot.sh --templates
+
+      - name: Install the GameAnalytics plugin
+        run: scripts/ci/install_gameanalytics.sh
       - name: Point Godot at the Android SDK and JDK
         run: |
           mkdir -p ~/.config/godot
@@ -173,6 +176,9 @@ jobs:
           key: godot-4.7.2-macos-templates
       - name: Install Godot and export templates
         run: scripts/ci/install_godot.sh --templates
+
+      - name: Install the GameAnalytics plugin
+        run: scripts/ci/install_gameanalytics.sh
       - name: Certificate and profile from EAS (same as 1.0)
         env:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}

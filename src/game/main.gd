@@ -65,6 +65,7 @@ func _ready() -> void:
 					SaveData.d["skins"]["owned"].append(id)
 				Rewards.equip(id)
 	font = load("res://assets/fonts/Limelight-Regular.ttf")
+	Analytics.start()   # no-op until the player allows statistics (and until keys exist)
 	_apply_wing()
 	sfx = Sfx.new()
 	add_child(sfx)
@@ -137,6 +138,9 @@ func _ready() -> void:
 			# the bonus offer card: --scene=card --card=spin|rush|pick|safe
 			show_home()
 			ui.bonus_card(opts.get("card", "spin"))
+		"consent":   # the statistics question (normally only once keys exist)
+			show_home()
+			ui.consent_card()
 		"chest", "key", "lockbox":
 			show_home()
 			_on_action({"chest": "chest", "key": "daily_key", "lockbox": "lockbox"}[opts["scene"]], null)
@@ -221,6 +225,10 @@ func show_home() -> void:
 		ui.welcome_card(_welcome)
 		_welcome = {}
 		return
+	if Analytics.needs_consent() and SaveData.d.get("intro_seen", false) and not _consent_asked:
+		_consent_asked = true   # once a launch; the answer is kept (Settings can change it)
+		ui.consent_card()
+		return
 	_announce_wing(0)
 
 
@@ -255,6 +263,7 @@ func start_level(n: int) -> void:
 	ui.show_hud(T.s("level_n", level), T.s("wing_" + WING), int(def["par"]), int(def["budget"]), int(SaveData.d["undos"]), int(SaveData.d["hints"]))
 	_on_changed()
 	_tutorial(def)
+	Analytics.level_start("level", WING, "L%03d" % level)
 	if opts.has("autoplay") and mode == "play":
 		play.autoplay(float(opts["autoplay"]))
 
@@ -312,6 +321,8 @@ func _on_won(turns: int) -> void:
 		return
 	var def := play.def
 	var res := SaveData.record_win(WING, level, def["id"], turns, int(def["par"]), int(def["budget"]))
+	Analytics.level_won("level", WING, "L%03d" % level, int(res["stars"]))
+	Analytics.coins_in(int(res["coins"]), "level", "%s:L%03d" % [WING, level])
 	vault.open_bolts()
 	Sfx.play("win")
 	Sfx.buzz("win")
@@ -327,9 +338,12 @@ func _on_won(turns: int) -> void:
 
 
 var _pending_first := false
+var _consent_asked := false
 
 
 func _on_failed() -> void:
+	if mode == "play":
+		Analytics.level_failed("level", WING, "L%03d" % level)
 	Sfx.play("deny")
 	ui.out_card()
 
@@ -405,12 +419,15 @@ func start_daily() -> void:
 	_on_changed()
 	if Daily.won_today():
 		toast(T.s("daily_again"))
+	Analytics.level_start("daily", "daily", "D" + _daily_date)
 	if opts.has("autoplay"):
 		play.autoplay(float(opts["autoplay"]))
 
 
 func _daily_won(turns: int) -> void:
 	var res := Daily.record(_daily_date, turns, int(play.def["par"]), play.clears_log())
+	Analytics.level_won("daily", "daily", "D" + _daily_date, int(res["stars"]))
+	Analytics.coins_in(int(res["coins"]), "daily", _daily_date)
 	vault.open_bolts()
 	Sfx.play("win")
 	Sfx.buzz("win")
@@ -785,6 +802,7 @@ func _on_action(name: String, arg: Variant) -> void:
 			ui.chest_card()
 		"chest_open":
 			var r := Rewards.open_chest()
+			Analytics.coins_in(int(r[0]) if not r.is_empty() else 0, "chest", "chest")
 			if not r.is_empty():
 				Sfx.play("jackpot")
 				Sfx.buzz("win")
@@ -794,6 +812,7 @@ func _on_action(name: String, arg: Variant) -> void:
 		"key_claim":
 			var day := Rewards.key_day()
 			var r := Rewards.claim_key()
+			Analytics.coins_in(int(r[0]) if not r.is_empty() else 0, "key", "day%d" % day)
 			if not r.is_empty():
 				Sfx.play("unlock")
 				Sfx.buzz("unlock")
@@ -816,11 +835,24 @@ func _on_action(name: String, arg: Variant) -> void:
 		"skin_buy", "skin_key":
 			var ok := Rewards.buy(str(arg)) if name == "skin_buy" else Rewards.open_with_key(str(arg))
 			if ok:
+				if name == "skin_buy":
+					Analytics.coins_out(int(Rewards.SKINS[str(arg)]["price"]), "skin", str(arg))
+				else:
+					Analytics.design("Skin:GoldenKey:" + str(arg))
 				Sfx.play("unlock")
 				Sfx.buzz("unlock")
 				_apply_wing()
 				show_home()
 			ui.lockbox_card()
+		"toggle" when arg == "stats":
+			Analytics.set_consent(not Analytics.allowed())
+		"consent_yes", "consent_no":  # (Law 25: nothing is sent before Allow)
+			Analytics.set_consent(name == "consent_yes")
+			if name == "consent_yes":
+				Analytics.design("Consent:Allowed")   # only ever sent when allowed
+			ui.close_card()
+		"privacy":
+			OS.shell_open(Analytics.privacy_url())
 		"toggle":
 			SaveData.d["settings"][arg] = not SaveData.setting(arg)
 			SaveData.save()
@@ -886,9 +918,11 @@ func _on_action(name: String, arg: Variant) -> void:
 			DisplayServer.clipboard_set(Daily.share_text(_daily_date, play.turns, int(play.def["par"]), play.clears_log()))
 			toast(T.s("daily_copied"))
 		"bonus_play":
+			Analytics.design("Bonus:Play:" + Bonus.kind_for(_bonus_level))
 			ui.close_card()
 			start_bonus(_bonus_level)
 		"bonus_skip":
+			Analytics.design("Bonus:Skip:" + Bonus.kind_for(_bonus_level))
 			ui.close_card()
 			_continue_after(_bonus_level)
 		"bonus_replay":

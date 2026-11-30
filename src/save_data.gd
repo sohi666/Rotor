@@ -21,7 +21,9 @@ static func defaults() -> Dictionary:
 		"bonus_done": [],                 # "montreal-005" etc: bonus already offered after that level
 		"finales": [],                    # wings whose vault is open
 		"treasures": [],                  # exhibits in the Treasure Hall
-		"settings": {"sound": true, "music": true, "haptics": true, "lang": "", "color_symbols": false},
+		"settings": {"sound": true, "music": true, "haptics": true, "lang": "", "color_symbols": false, "stats": false},
+		"analytics": -1,                  # statistics: -1 not asked, 0 declined, 1 allowed (Analytics)
+		"analytics_v": 0,                 # Analytics.CONSENT_VERSION the answer was given under
 		"intro_seen": false,
 		"daily": {},                      # "YYYY-MM-DD" -> {won, turns, par, clears}
 		"streak": {"current": 0, "best": 0, "lastDate": null},
