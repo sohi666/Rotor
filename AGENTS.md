@@ -10,6 +10,7 @@ npx tsx tools/gen_levels.ts                          # data/levels.json from the
 npx tsx tools/gen_levels.ts --from=81 --to=100      # fill part of the per-level cache (5-ring levels take minutes)
 godot --headless --script tests/test_hints.gd        # hints win from every single stray turn
 godot --headless --script tests/test_bonus.gd        # bonus rotation, Ring Rush scoring, Rush refills, Pick timing
+godot --headless --script tests/test_migrate.gd      # 1.0 -> 2.0 progress from real SQLite files (tests/data)
 godot --headless --script tests/test_sand.gd         # sand settles the same as the TS engine (npx tsx tools/sand_fixture.ts)
 npx tsx tools/gen_levels.ts --wing=cairo --finale    # one wing's Grand Vault locks into the cache
 git push -f origin HEAD:levels-run                   # factory on many runners (tools/levels-request.json, levels.yml)
@@ -29,6 +30,11 @@ card (--card=KIND: a bonus offer). --replay plays a bonus at the replay share. H
 (llvmpipe), so --shot-at is wall-clock time, not game frames.
 
 ## Layout
+- Rotor 1.0 players (`src/migrate_v1.gd`, once per install): 1.0's expo-sqlite kv database sits in the
+  same app folder (user://SQLite/ExpoSQLiteStorage, table storage, key rotor.progress.v1);
+  `src/sqlite_lite.gd` reads it (pages, overflow, WAL). 1.0 levels 1-100 -> Montréal, 101-200 -> Cairo,
+  with stars, coins (+200 gift), boosters, settings and streak; a welcome card says what came.
+  Hook: --v1-db=PATH. Nothing in 1.0 needs an update for this.
 - Wings (`src/game/wings.gd`): Montréal, Cairo (opens after Montréal 50), Kyoto (after Cairo 50). Each has its
   pictures, room look (Poly Haven slugs, HDRI, trim/slab metals), ring palette and hub enamel
   (Dial.palette/hub_enamel), music, treasure (Treasures.make: egg, scarab) and first-visit intro

@@ -59,6 +59,7 @@ jobs:
       - run: $GODOT_BIN --headless --script tests/test_hints.gd
       - run: $GODOT_BIN --headless --script tests/test_bonus.gd
       - run: $GODOT_BIN --headless --script tests/test_sand.gd
+      - run: $GODOT_BIN --headless --script tests/test_migrate.gd
 
   android:
     needs: [prepare, checks]

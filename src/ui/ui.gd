@@ -526,7 +526,9 @@ func close_card() -> void:
 
 
 func _title(text: String, size := 52) -> Label:
-	return label(text, size, TITLE, title_font)
+	var l := label(text, size, TITLE, title_font)
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART   # long titles (French) wrap instead of widening the card
+	return l
 
 
 func _body(text: String, size := 28) -> Label:
@@ -619,6 +621,15 @@ func set_bonus_info(text: String) -> void:
 func finale_card() -> void:
 	card([banner(_art("hall"), 300, 0.47, T.s("finale_title")), _body(T.s("finale_body"))],
 		[button(T.s("open_vault"), true, "finale_start", null, 32, "lock-keyhole")], 0.35)
+
+
+## Rotor 1.0 players on 2.0's first launch: what came with them.
+func welcome_card(s: Dictionary) -> void:
+	var rows := [_title(T.s("welcome_title"), 44), _body(T.s("welcome_body", [int(s["levels"]), int(s["stars"])])),
+		label(T.s("welcome_coins", int(s["coins"])), 32, TITLE, body_bold)]
+	if int(s["levels"]) > 100:
+		rows.append(_body(T.s("welcome_cairo"), 24))
+	card(rows, [button(T.s("welcome_go"), true, "welcome_ok", null, 32, "play")], 0.5)
 
 
 ## A new wing has opened: its entrance, a line about it, travel there or keep playing here.

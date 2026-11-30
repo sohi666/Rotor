@@ -37,6 +37,11 @@ func _ready() -> void:
 		SaveData.d["settings"]["lang"] = "en"
 	if opts.has("lang"):
 		SaveData.d["settings"]["lang"] = opts["lang"]
+	# Rotor 1.0 players: their progress comes along on 2.0's first launch (MigrateV1)
+	if opts.has("v1-db"):
+		_welcome = MigrateV1.run_once(opts["v1-db"])
+	elif not opts.has("fresh"):
+		_welcome = MigrateV1.run_once()
 	if opts.has("wing"):
 		SaveData.d["wing"] = opts["wing"]
 	WING = str(SaveData.d.get("wing", "montreal"))
@@ -132,6 +137,7 @@ func toast(text: String) -> void:
 # ------------------------------------------------------------------------------------ worlds
 
 var _vault_wing := ""
+var _welcome := {}
 
 
 ## Make `id` the current wing: its dial colours, room, music and screens.
@@ -186,6 +192,10 @@ func show_home() -> void:
 	play.dial.set_hub_text("")
 	var total := Levels.count(WING)
 	ui.show_home(SaveData.unlocked(WING), SaveData.total_stars(WING), total, WING in SaveData.d["finales"])
+	if not _welcome.is_empty():
+		ui.welcome_card(_welcome)
+		_welcome = {}
+		return
 	_announce_wing(0)
 
 
@@ -606,6 +616,9 @@ func _on_action(name: String, arg: Variant) -> void:
 				ui.show_wing_intro()
 				return
 			start_level(SaveData.unlocked(WING))
+		"welcome_ok":
+			ui.close_card()
+			show_home()
 		"tester_unlock":
 			# every wing open and every level playable (stars and treasures untouched)
 			for w in Wings.ORDER:
