@@ -562,7 +562,9 @@ func bonus_card(kind := "safe") -> void:
 	ic.texture = Icons.tex(BONUS_ICONS.get(kind, "gift"), 52, TITLE, 2.2)
 	ic.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
 	head.add_child(ic)
-	head.add_child(_title(T.s(kind + "_title"), 54))
+	var ht := _title(T.s(kind + "_title"), 54)
+	ht.autowrap_mode = TextServer.AUTOWRAP_OFF   # beside its icon in a row: must keep its width
+	head.add_child(ht)
 	var p := label(prize, 24, TITLE, body_bold)
 	p.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	card([label(T.s("bonus_title"), 26, INK_SOFT, body_bold), head, _body(T.s("bonus_" + kind)), _rule(), p],
