@@ -69,8 +69,16 @@
   - **Look:** rose Venetian plaster, a marble mosaic floor and a hall-of-mirrors light. Mirror marbles are silver-rimmed glass with a sparkle, tinted with the colour they copy.
   - **Art:** Runway pictures of a canal water gate and the hall of mirrors.
   - **Treasure:** the Murano Chandelier.
+- **Crash fixed (found in build 2017):** on iPhone, the second Safecracker in one session crashed (Sohrab hit it after Prague 25). The Safecracker updated its progress lamps before its new HUD existed, so it touched the previous Safecracker's deleted lamps. The HUD now opens first, every screen change forgets the old screen's UI, and `tests/test_ui_flow.gd` (in CI) replays repeated screen flows and fails on any freed-node error. Crash reports shared from TestFlight can be read by pushing to the `crash-run` branch (crash type and stack only).
+- **Build 2018: Cusco, wing 6.**
+  - **Opens:** after Venice level 50.
+  - **Levels:** 100, plus a three-lock Grand Vault, all with sun stones. A sun stone counts as its colour only at the top spoke, under the sun mark; anywhere else it blocks its line, so every line with a sun stone has to be built at the top.
+  - **Look:** fitted-stone walls, stone pavers, gold and obsidian rings, a turquoise hub. Sun stones have a gold ray crown and light up at the top.
+  - **Art:** Runway pictures of an Inca doorway in a Cusco lane and the sun-disc gate.
+  - **Treasure:** the Sun Disc of Cusco.
+  - **All six wings are now built:** 600 levels plus six Grand Vaults.
 - **Music:** Sohrab didn't like any of the Montréal jazz takes. A calm cinematic piano is queued for Montréal, and an astronomical-clock track for Prague. Both are waiting for the ElevenLabs key cap (60,000) to be raised; Prague uses Montréal's track until then.
-- **Next:** Cusco, then Phase C (store listing and release).
+- **Next:** music for all wings once the ElevenLabs key cap is raised, then Phase C (store listing and release).
 
 ---
 
@@ -93,7 +101,7 @@ The player is a travelling locksmith who opens the world's legendary vaults. Eac
 | 3. Kyoto | Puzzle-box cabinet | black lacquer, jade, cedar | **Paired rings**: turning one ring turns its partner, the same way or geared the other way (built Nov 29) |
 | 4. Prague | Astronomical clock | bronze, blue enamel, star map | **Clock marbles**: step one slot clockwise after every turn, if free (built Nov 29) |
 | 5. Venice | Hall of mirrors | rose plaster, marble mosaic, Murano glass | **Mirror marbles**: copy the colour of the marble across their ring; dead once it is gone (built Nov 29) |
-| 6. Cusco | Inca sun gate | gold, obsidian | **Sun spoke**: one spoke only unlocks when it faces the sun at the top |
+| 6. Cusco | Inca sun gate | gold, obsidian, fitted stone | **Sun stones**: count only at the top spoke, facing the sun; block their line elsewhere (built Nov 30) |
 
 The star-chart dial idea from 1.0 fits wing 4.
 
