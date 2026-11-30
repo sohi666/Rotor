@@ -16,6 +16,8 @@ export interface GenSpec {
   lock?: boolean;
   /** Venice: how many marbles are mirror marbles (on distinct rings). */
   mirrors?: number;
+  /** Cusco: how many marbles are sun stones (on distinct rings); they match only at the top spoke. */
+  sun?: number;
   /** Prague: how many marbles are clock marbles (step one slot clockwise after every turn). */
   clock?: number;
   /** Cairo: marbles roll down their ring after a clear. */
@@ -80,6 +82,14 @@ function buildRings(spec: GenSpec, rng: Rng): { rings: string[]; links: Link[]; 
     // move the second marble to the slot facing the first, then make it the mirror
     [g[other], g[opp]] = [g[opp], g[other]];
     g[opp] = '@';
+  }
+  // Sun stones: plain pins on distinct rings become sun stones (char 'u' + colour).
+  const sunRings = shuffle(rng, [...Array(R).keys()]).slice(0, Math.min(R, spec.sun ?? 0));
+  for (const r of sunRings) {
+    const pinIdx = grid[r].map((ch, i) => (LETTERS.includes(ch) ? i : -1)).filter((i) => i >= 0);
+    if (!pinIdx.length) continue;
+    const i = pinIdx[randInt(rng, 0, pinIdx.length - 1)];
+    grid[r][i] = String.fromCharCode(117 + LETTERS.indexOf(grid[r][i]));
   }
   const links: Link[] = [];
   if (spec.link) {
@@ -154,5 +164,6 @@ export function twistsOf(spec: GenSpec): Twist[] {
   if (spec.sand) t.push('sand');
   if (spec.clock) t.push('clock');
   if (spec.mirrors) t.push('mirror');
+  if (spec.sun) t.push('sun');
   return t;
 }

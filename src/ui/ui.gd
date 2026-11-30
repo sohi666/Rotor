@@ -233,12 +233,26 @@ func update_coins() -> void:
 func clear() -> void:
 	for c in root.get_children():
 		c.queue_free()
+	# forget every node of the old screen: on iOS release builds, touching a freed node crashes
+	# (a second Safecracker in one session restyled the first one's lamps, build 2017)
 	hud = null
+	hud_title = null
+	hud_sub = null
+	hud_par = null
+	hud_turns = null
+	coin_label = null
 	modal = null
 	safe_hud = null
+	safe_lamps.clear()
+	safe_plate = null
+	safe_dir_icon = null
+	safe_dir_label = null
+	safe_misses = null
 	toast = null
+	toast_label = null
 	undo_badge = null
 	hint_badge = null
+	bonus_info = null
 	_map_scroll = null
 	if _spin:
 		_spin.kill()
@@ -429,7 +443,7 @@ func _chip(text: String) -> Label:
 
 
 func set_turns(text: String, urgent := false) -> void:
-	if hud_turns:
+	if hud_turns and is_instance_valid(hud_turns):
 		hud_turns.text = text
 		hud_turns.add_theme_color_override("font_color", IVORY if urgent else INK)
 		hud_turns.get_parent().add_theme_stylebox_override("panel", Deco.chip("red" if urgent else "ivory"))
@@ -1117,6 +1131,8 @@ func show_safe_hud() -> void:
 
 func set_safe_lamps(done: int) -> void:
 	for i in safe_lamps.size():
+		if not is_instance_valid(safe_lamps[i]):
+			continue
 		var s := StyleBoxFlat.new()
 		s.set_corner_radius_all(22)
 		s.bg_color = Color(0.45, 0.95, 0.55) if i < done else (Color(1.0, 0.78, 0.35) if i == done else Color(0.18, 0.15, 0.12))
@@ -1130,7 +1146,7 @@ func set_safe_lamps(done: int) -> void:
 
 ## dir: +1 right (clockwise), -1 left, 0 = done (plate hidden).
 func set_safe_prompt(dir: int, misses: int) -> void:
-	if safe_misses:
+	if safe_misses and is_instance_valid(safe_misses):
 		safe_misses.text = T.s("safe_misses", misses)
 	if not safe_plate or not is_instance_valid(safe_plate):
 		return
@@ -1209,7 +1225,7 @@ func show_hall_hud(title: String, sub: String) -> void:
 
 
 func set_hall_text(title: String, sub: String) -> void:
-	if hud_title:
+	if hud_title and is_instance_valid(hud_title):
 		hud_title.text = title
-	if hud_sub:
+	if hud_sub and is_instance_valid(hud_sub):
 		hud_sub.text = sub

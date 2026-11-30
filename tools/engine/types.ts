@@ -18,6 +18,8 @@ export const KEY_BASE = 9;
 export const CLOCK_BASE = 15;
 /** Venice's mirror marble: no colour of its own; it takes the colour of the marble opposite it on its ring. */
 export const MIRROR = 21;
+/** Cusco's sun stones: SUN_BASE + colour; they match only at the top spoke (0), facing the sun, and block their line anywhere else. */
+export const SUN_BASE = 22;
 export const MAX_COLORS = 6;
 
 /**
@@ -59,7 +61,7 @@ export interface LevelDef {
   difficulty: number;
 }
 
-export type Twist = 'basics' | 'bolt' | 'link' | 'wild' | 'counter' | 'lock' | 'sand' | 'clock' | 'mirror';
+export type Twist = 'basics' | 'bolt' | 'link' | 'wild' | 'counter' | 'lock' | 'sand' | 'clock' | 'mirror' | 'sun';
 
 export interface GameState {
   readonly R: number;

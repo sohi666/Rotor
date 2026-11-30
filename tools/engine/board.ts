@@ -3,6 +3,7 @@ import {
   CLOCK_BASE,
   COLOR_BASE,
   MIRROR,
+  SUN_BASE,
   EMPTY,
   KEY_BASE,
   type GameState,
@@ -19,6 +20,7 @@ import {
 
 /** Colour index 0..5 of a coloured or keyed pin, -1 otherwise. */
 export function colorOf(v: number): number {
+  if (v >= SUN_BASE) return v - SUN_BASE;
   if (v === MIRROR) return -1;
   if (v >= CLOCK_BASE) return v - CLOCK_BASE;
   if (v >= KEY_BASE) return v - KEY_BASE;
@@ -48,6 +50,8 @@ export function charToCell(ch: string): number {
   if (upper >= 0 && upper < 6) return KEY_BASE + upper;
   const digit = ch.charCodeAt(0) - 49; // '1' = clock marble of colour 0
   if (digit >= 0 && digit < 6) return CLOCK_BASE + digit;
+  const sun = ch.charCodeAt(0) - 117; // 'u' = sun stone of colour 0
+  if (sun >= 0 && sun < 6) return SUN_BASE + sun;
   throw new Error(`Bad cell char "${ch}"`);
 }
 
@@ -56,6 +60,7 @@ export function cellToChar(v: number): string {
   if (v === BOLT) return '#';
   if (v === WILD) return '*';
   if (v === MIRROR) return '@';
+  if (v >= SUN_BASE) return String.fromCharCode(117 + v - SUN_BASE);
   if (v >= CLOCK_BASE) return String(v - CLOCK_BASE + 1);
   if (v >= KEY_BASE) return String.fromCharCode(65 + v - KEY_BASE);
   return String.fromCharCode(97 + v - COLOR_BASE);
@@ -140,6 +145,11 @@ export function findClears(cells: Int8Array, R: number, S: number): number[] {
         break;
       }
       if (v === WILD) continue;
+      // Cusco: a sun stone counts only at the top spoke, facing the sun
+      if (v >= SUN_BASE && p !== 0) {
+        ok = false;
+        break;
+      }
       let c = colorOf(v);
       if (v === MIRROR) {
         // Venice: the colour of the marble opposite on the same ring (a pearl there: matches any)
@@ -334,7 +344,7 @@ export function canonicalKey(state: GameState): string {
   }
   let best = '';
   // a whole-board rotation is the same puzzle, except with sand (down is a fixed direction)
-  for (let g = 0; g < (state.sand ? 1 : S); g++) {
+  for (let g = 0; g < (state.sand || cells.some((v) => v >= SUN_BASE) ? 1 : S); g++) {
     let k = '';
     for (let r = 0; r < R; r++) k += doubled[r].substr(g, S);
     if (g === 0 || k < best) best = k;
@@ -342,7 +352,7 @@ export function canonicalKey(state: GameState): string {
   return state.locked ? best + state.locked : best;
 }
 
-const KEY_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWX';
+const KEY_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ[]';
 
 export function linksOf(state: GameState, ring: number): Link[] {
   return state.links.filter(([driver, follower]) => driver === ring || follower === ring);

@@ -553,8 +553,8 @@ func start_safe() -> void:
 	var numerals := FontVariation.new()
 	numerals.base_font = load("res://assets/fonts/JosefinSans[wght].ttf")
 	numerals.variation_opentype = {TextServerManager.get_primary_interface().name_to_tag("wght"): 600}
+	ui.show_safe_hud()   # before safe.start: it reports progress to the new HUD's lamps
 	safe.start(vault, int(SaveData.d["safes"]) + 7, numerals)
-	ui.show_safe_hud()
 	_on_safe_progress(0, 0)
 	if opts.has("autoplay"):
 		safe.autoplay(float(opts["autoplay"]), int(opts.get("misses", "0")))

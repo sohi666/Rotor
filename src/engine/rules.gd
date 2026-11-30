@@ -16,6 +16,7 @@ const COLOR_BASE := 3
 const KEY_BASE := 9
 const CLOCK_BASE := 15   # Prague: clock marbles step one slot clockwise after every turn
 const MIRROR := 21       # Venice: no colour of its own; the colour of the marble opposite it
+const SUN_BASE := 22      # Cusco's sun stones: SUN_BASE + colour; match only at spoke 0 (the top)
 
 var R := 0
 var S := 0
@@ -27,6 +28,8 @@ var sand := false       # Cairo: after a clear, marbles roll down their ring (se
 
 
 static func color_of(v: int) -> int:
+	if v >= SUN_BASE:
+		return v - SUN_BASE
 	if v == MIRROR:
 		return -1
 	if v >= CLOCK_BASE:
@@ -44,6 +47,10 @@ static func is_pin(v: int) -> bool:
 
 static func is_key(v: int) -> bool:
 	return v >= KEY_BASE and v < CLOCK_BASE
+
+
+static func is_sun(v: int) -> bool:
+	return v >= SUN_BASE
 
 
 static func is_clock(v: int) -> bool:
@@ -76,6 +83,8 @@ static func char_to_cell(ch: String) -> int:
 		return KEY_BASE + c - 65
 	if c >= 49 and c < 55:   # '1'..'6': clock marble of colour 0..5
 		return CLOCK_BASE + c - 49
+	if c >= 117 and c < 123:   # 'u'..'z': sun stone of colour 0..5
+		return SUN_BASE + c - 117
 	push_error("bad cell char " + ch)
 	return EMPTY
 
@@ -179,6 +188,9 @@ static func find_clears(c: PackedByteArray, rr: int, ss: int) -> Array:
 				break
 			if v == WILD:
 				continue
+			if v >= SUN_BASE and p != 0:   # Cusco: a sun stone counts only at the top, facing the sun
+				ok = false
+				break
 			var col := color_of(v)
 			if v == MIRROR:
 				col = mirror_color(c, ss, r, p)
