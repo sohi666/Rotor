@@ -583,8 +583,14 @@ static func sundisc(scale := 1.0) -> Node3D:
 	var root := Node3D.new()
 	root.name = "SunDisc"
 	var s := scale
-	var gold := Mats.brushed(Color(1.0, 0.76, 0.3), 0.22, 0.25)
-	var bright := Mats.metal(Color(1.0, 0.84, 0.45), 0.12)
+	var gold := Mats.metal(Color(1.0, 0.76, 0.3), 0.3).duplicate()
+	gold.emission_enabled = true
+	gold.emission = Color(1.0, 0.7, 0.28)
+	gold.emission_energy_multiplier = 0.35
+	var bright := Mats.metal(Color(1.0, 0.86, 0.48), 0.1).duplicate()
+	bright.emission_enabled = true
+	bright.emission = Color(1.0, 0.8, 0.4)
+	bright.emission_energy_multiplier = 0.4
 	var turq := enamel(Color(0.05, 0.55, 0.55))
 	var c := Vector3(0, 0.1 * s, 0)
 	# the disc (a lathe profile facing the viewer: rim, dished field, raised boss)
@@ -607,6 +613,15 @@ static func sundisc(scale := 1.0) -> Node3D:
 	back.position = c + Vector3(0, 0, -0.006 * s)
 	back.material_override = gold
 	root.add_child(back)
+	var boss := MeshInstance3D.new()
+	var bsm := SphereMesh.new()
+	bsm.radius = 0.07 * s
+	bsm.height = 0.14 * s
+	boss.mesh = bsm
+	boss.scale = Vector3(1, 1, 0.35)
+	boss.position = c + Vector3(0, 0, 0.03 * s)
+	boss.material_override = bright
+	root.add_child(boss)
 	# turquoise ring and dotted gold beads
 	var ring := MeshInstance3D.new()
 	ring.mesh = Meshes.ring(0.165 * s, 0.195 * s, 0.012 * s, 0.003 * s, 64)
@@ -637,16 +652,14 @@ static func sundisc(scale := 1.0) -> Node3D:
 			ray.material_override = gold
 			root.add_child(ray)
 		else:
-			for i in 3:
-				var seg := MeshInstance3D.new()
-				var bm := BoxMesh.new()
-				bm.size = Vector3(0.016 * s, 0.045 * s, 0.01 * s)
-				seg.mesh = bm
-				var side := dir.cross(Vector3.FORWARD) * (0.012 * s if i % 2 == 0 else -0.012 * s)
-				seg.position = c + dir * (0.245 + 0.038 * i) * s + side
-				seg.rotation.z = a - PI / 2.0 + (0.5 if i % 2 == 0 else -0.5)
-				seg.material_override = bright
-				root.add_child(seg)
+			var ray := MeshInstance3D.new()
+			var pm := PrismMesh.new()
+			pm.size = Vector3(0.034 * s, 0.09 * s, 0.01 * s)
+			ray.mesh = pm
+			ray.position = c + dir * 0.265 * s
+			ray.rotation.z = a - PI / 2.0
+			ray.material_override = bright
+			root.add_child(ray)
 	# stone base
 	var base := MeshInstance3D.new()
 	var bb := BoxMesh.new()

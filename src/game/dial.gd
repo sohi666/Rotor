@@ -229,8 +229,9 @@ func _add_sun_mark() -> void:
 	var root := Node3D.new()
 	root.name = "SunMark"
 	var a := _angle(0)
-	var rr := outer + 0.075
+	var rr := outer + 0.1
 	root.position = Vector3(cos(a) * rr, sin(a) * rr, 0.08)
+	root.scale = Vector3.ONE * 1.6
 	add_child(root)
 	var gold := Mats.glow(Color(1.0, 0.78, 0.3), 2.2)
 	var disc := MeshInstance3D.new()
