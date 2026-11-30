@@ -18,6 +18,8 @@ var play: Play
 var safe: Safe
 var spin: Spin
 var pick: Pick
+var box: PuzzleBox
+var orrery: Orrery
 var font: Font
 var level := 1
 var finale_k := 0
@@ -84,6 +86,14 @@ func _ready() -> void:
 	add_child(pick)
 	pick.progress.connect(_on_pick_progress)
 	pick.opened.connect(_on_pick_opened)
+	box = PuzzleBox.new()
+	add_child(box)
+	box.progress.connect(_on_box_progress)
+	box.opened.connect(_on_pick_opened)
+	orrery = Orrery.new()
+	add_child(orrery)
+	orrery.progress.connect(_on_orrery_progress)
+	orrery.opened.connect(_on_pick_opened)
 	play.rush_paid.connect(_on_rush_paid)
 	play.rush_over.connect(_on_rush_over)
 	level = mini(SaveData.unlocked(WING), Levels.count(WING))
@@ -97,9 +107,9 @@ func _ready() -> void:
 			show_map()
 		"safe":
 			start_safe()
-		"spin", "rush", "pick":
+		"spin", "rush", "pick", "box", "orrery":
 			# a level whose bonus is this kind: 10 spin, 15 rush, 20 pick (5 is the safe)
-			start_bonus({"spin": 10, "rush": 15, "pick": 20}[opts["scene"]], opts.has("replay"))
+			start_bonus({"spin": 10, "rush": 15, "pick": 20, "box": 25, "orrery": 30}[opts["scene"]], opts.has("replay"))
 		"finale":
 			start_finale()
 		"hall":
@@ -164,7 +174,9 @@ func _use_vault() -> void:
 	safe.stop()
 	spin.stop()
 	pick.stop()
-	for n in [spin, pick]:
+	box.stop()
+	orrery.stop()
+	for n in [spin, pick, box, orrery]:
 		n.set_process_unhandled_input(false)
 	if hall and is_instance_valid(hall):
 		hall.queue_free()
@@ -422,6 +434,8 @@ func start_bonus(n: int, replay := false) -> void:
 	play.set_process_unhandled_input(_bonus_kind == "rush")
 	spin.set_process_unhandled_input(_bonus_kind == "spin")
 	pick.set_process_unhandled_input(_bonus_kind == "pick")
+	box.set_process_unhandled_input(_bonus_kind == "box")
+	orrery.set_process_unhandled_input(_bonus_kind == "orrery")
 	if play.dial and is_instance_valid(play.dial) and _bonus_kind != "rush":
 		play.dial.queue_free()
 	var seed := int(SaveData.d["safes"]) * 31 + n
@@ -442,6 +456,16 @@ func start_bonus(n: int, replay := false) -> void:
 			pick.start(vault)
 			if opts.has("autoplay"):
 				pick.autoplay(float(opts["autoplay"]), int(opts.get("misses", "0")))
+		"box":
+			ui.show_bonus_hud(T.s("box_title"), T.s("box_help"))
+			box.start(vault, seed)
+			if opts.has("autoplay"):
+				box.autoplay(float(opts["autoplay"]), int(opts.get("misses", "0")))
+		"orrery":
+			ui.show_bonus_hud(T.s("orrery_title"), T.s("orrery_help"))
+			orrery.start(vault, seed)
+			if opts.has("autoplay"):
+				orrery.autoplay(float(opts["autoplay"]))
 
 
 func _on_spin_changed(n: int, rings_left: int) -> void:
@@ -486,8 +510,17 @@ func _on_pick_progress(pin_n: int, misses: int) -> void:
 	ui.set_bonus_info(T.s("pick_info", [mini(pin_n + 1, Bonus.PICK_PINS), Bonus.PICK_PINS, misses]))
 
 
+func _on_box_progress(layer_n: int, step_n: int, misses: int) -> void:
+	ui.set_bonus_info(T.s("box_info", [mini(layer_n + 1, Bonus.BOX_LAYERS.size()), Bonus.BOX_LAYERS.size(), misses]))
+
+
+func _on_orrery_progress(turns: float, near: int) -> void:
+	ui.set_bonus_info(T.s("orrery_info", [snappedf(turns, 0.1), near, Bonus.ORRERY_RATIOS.size()]))
+
+
 func _on_pick_opened(tier: String, rewards: Array) -> void:
-	_bonus_prize(T.s("safe_" + tier), rewards)
+	var key := _bonus_kind + "_" + tier
+	_bonus_prize(T.s(key) if T.has(key) else T.s("safe_" + tier), rewards)
 
 
 ## Test hook: Golden Rush plays the first clearing turn it finds each time.

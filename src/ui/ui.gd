@@ -563,12 +563,12 @@ func out_card() -> void:
 		[button(T.s("home"), false, "home", null, 30, "house"), button(T.s("try_again"), true, "restart", null, 30, "rotate-ccw")])
 
 
-const BONUS_ICONS := {"safe": "lock-keyhole", "spin": "refresh-cw", "rush": "coins", "pick": "key-round"}
+const BONUS_ICONS := {"safe": "lock-keyhole", "spin": "refresh-cw", "rush": "coins", "pick": "key-round", "box": "box", "orrery": "orbit"}
 
 
 ## The bonus round offered after a level: its name, what to do, and the prize up front.
 func bonus_card(kind := "safe") -> void:
-	var prize := T.s("prize_tiers") if kind in ["safe", "pick"] else T.s("prize_" + kind)
+	var prize := T.s("prize_tiers") if kind in ["safe", "pick", "box"] else T.s("prize_" + kind)
 	var head := HBoxContainer.new()
 	head.alignment = BoxContainer.ALIGNMENT_CENTER
 	head.add_theme_constant_override("separation", 14)

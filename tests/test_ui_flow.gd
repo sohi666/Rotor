@@ -39,6 +39,11 @@ func _run() -> void:
 		await _frames(4)
 		main.show_map()
 		await _frames(4)
+		for n in [25, 30, 10, 20]:   # Puzzle Box, Orrery, Ring Rush, Tumbler Pick, left mid-round
+			main.start_bonus(n)
+			await _frames(6)
+			main.show_home()
+			await _frames(3)
 	main.start_safe()
 	await _frames(4)
 	for k in ["hud_turns", "safe_plate", "safe_misses", "safe_dir_icon", "safe_dir_label"]:

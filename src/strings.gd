@@ -62,6 +62,17 @@ const EN := {
 	"rush_paid": "%d at once: +%d",
 	"pick_title": "Tumbler Pick",
 	"bonus_pick": "Five pins bob in the lock. Tap as each one's gap meets the glowing line and it sets with a click.",
+	"box_title": "Puzzle Box",
+	"box_gold": "Gold: the box is open!", "box_silver": "Silver: the box is open!", "box_bronze": "Bronze: the box is open!",
+	"orrery_gold": "Gold: the stars align!", "orrery_silver": "Silver: the stars align!", "orrery_bronze": "Bronze: the stars align!",
+	"box_help": "Watch the panels light up, then tap them in the same order",
+	"box_info": "Layer %d of %d · Misses: %d",
+	"bonus_box": "A Kyoto secret box with three layers. It shows you its hidden order; slide the panels the same way to open it.",
+	"orrery_title": "Orrery",
+	"orrery_help": "Drag left or right to turn the crank. Line every planet up under the stars",
+	"orrery_info": "Crank: %s turns · %d of %d planets lined up",
+	"bonus_orrery": "A clockmaker's orrery. One crank turns all four planets at different speeds: find the moment they line up with the constellation.",
+	"prize_orrery": "2 turns or fewer: 150 coins, a hint and an undo · 4 or fewer: 100 coins and a hint · more: 60 coins and an undo",
 	"pick_help": "Tap when the gap between the pins meets the glowing line",
 	"pick_info": "Pin %d of %d · Misses: %d",
 	"replay_share": "Replay: 30% of the coins",
@@ -207,6 +218,17 @@ const FR := {
 	"rush_paid": "%d à la fois : +%d",
 	"pick_title": "Crochetage",
 	"bonus_pick": "Cinq goupilles montent et descendent dans la serrure. Touchez quand l’écart de chacune atteint la ligne lumineuse.",
+	"box_title": "Boîte à secret",
+	"box_gold": "Or : la boîte s’ouvre !", "box_silver": "Argent : la boîte s’ouvre !", "box_bronze": "Bronze : la boîte s’ouvre !",
+	"orrery_gold": "Or : les astres s’alignent !", "orrery_silver": "Argent : les astres s’alignent !", "orrery_bronze": "Bronze : les astres s’alignent !",
+	"box_help": "Regardez les panneaux s’allumer, puis touchez-les dans le même ordre",
+	"box_info": "Couche %d sur %d · Ratés : %d",
+	"bonus_box": "Une boîte à secret de Kyoto à trois couches. Elle vous montre son ordre caché ; faites glisser les panneaux de la même façon pour l’ouvrir.",
+	"orrery_title": "Planétaire",
+	"orrery_help": "Glissez à gauche ou à droite pour tourner la manivelle. Alignez toutes les planètes sous les étoiles",
+	"orrery_info": "Manivelle : %s tours · %d planètes sur %d alignées",
+	"bonus_orrery": "Un planétaire d’horloger. Une seule manivelle fait tourner les quatre planètes à des vitesses différentes : trouvez le moment où elles s’alignent sur la constellation.",
+	"prize_orrery": "2 tours ou moins : 150 pièces, un indice et une annulation · 4 ou moins : 100 pièces et un indice · plus : 60 pièces et une annulation",
 	"pick_help": "Touchez quand l’écart entre les goupilles atteint la ligne lumineuse",
 	"pick_info": "Goupille %d sur %d · Ratés : %d",
 	"replay_share": "Rejouée : 30 % des pièces",
@@ -299,3 +321,7 @@ static func s(key: String, args = null) -> String:
 	if args == null:
 		return v
 	return v % args
+
+
+static func has(key: String) -> bool:
+	return EN.has(key)

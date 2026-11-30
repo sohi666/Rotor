@@ -1,10 +1,10 @@
 class_name Bonus
 extends RefCounted
 ## The bonus rounds after every 5th level (first clear), in rotation: Safecracker, Ring Rush,
-## Golden Rush, Tumbler Pick. None can be lost; rewards are shown before they are given.
+## Golden Rush, Tumbler Pick, Puzzle Box, Orrery. None can be lost; rewards are shown before they are given.
 ## Cleared rounds can be replayed from the level map for a smaller reward (REPLAY_SHARE).
 
-const KINDS := ["safe", "spin", "rush", "pick"]
+const KINDS := ["safe", "spin", "rush", "pick", "box", "orrery"]
 const REPLAY_SHARE := 0.3
 
 ## Golden Rush (1.0's rules, game/rush.ts): 3 rings x 8 spokes, three colours, ten turns.
@@ -22,6 +22,20 @@ const SPIN_JACKPOT := 100
 ## the shear line (in lock units, the pin travel is 0.5).
 const PICK_PINS := 5
 const PICK_WINDOW := 0.05
+
+## Puzzle Box (Kyoto's himitsu-bako): the box lights its panels in a secret order, the player
+## slides them in that order; three layers, each one longer. A wrong panel rattles and the order
+## is shown again (a miss). It can't be lost.
+const BOX_COLS := 3
+const BOX_ROWS := 3
+const BOX_LAYERS := [4, 5, 6]
+
+## Orrery (Prague): one crank turns four planet rings through gears at these ratios (inner ring
+## first). Lining every planet up on the constellation ray opens it; ORRERY_SNAP is the largest
+## angle (degrees) any planet may be off when it locks. Fewer crank turns = a better tier.
+const ORRERY_RATIOS := [4, -3, 2, -1]
+const ORRERY_SNAP := 16.0
+const ORRERY_RAY := PI / 2.0   # straight up
 
 
 static func kind_for(level: int) -> String:
@@ -144,3 +158,52 @@ static func tier_for(misses: int) -> String:
 ## A replay pays REPLAY_SHARE of the coins and no hints or undos.
 static func replay_rewards(r: Array) -> Array:
 	return [maxi(5, int(round(r[0] * REPLAY_SHARE))), 0, 0]
+
+
+## A Puzzle Box layer's secret order: `n` panel indices, no panel twice in a row.
+static func box_sequence(rng: RandomNumberGenerator, n: int) -> Array:
+	var out := []
+	var cells := BOX_COLS * BOX_ROWS
+	while out.size() < n:
+		var k := rng.randi_range(0, cells - 1)
+		if out.is_empty() or k != out[-1]:
+			out.append(k)
+	return out
+
+
+## An Orrery puzzle: the crank angle that lines everything up (somewhere well away from the start,
+## so it takes some turning) and each planet's phase so that, at that angle, all sit on the ray.
+static func orrery_puzzle(rng: RandomNumberGenerator) -> Dictionary:
+	var target := rng.randf_range(0.55, 1.45) * PI * (1.0 if rng.randf() < 0.5 else -1.0)
+	var phases := []
+	for k in ORRERY_RATIOS:
+		phases.append(wrapf(ORRERY_RAY - float(k) * target, -PI, PI))
+	return {"target": target, "phases": phases}
+
+
+## Planet angles for a crank angle.
+static func orrery_angles(puzzle: Dictionary, crank: float) -> Array:
+	var out := []
+	for i in ORRERY_RATIOS.size():
+		out.append(float(puzzle["phases"][i]) + float(ORRERY_RATIOS[i]) * crank)
+	return out
+
+
+## How far each planet is from the ray, in degrees.
+static func orrery_errors(puzzle: Dictionary, crank: float) -> Array:
+	var out := []
+	for a in orrery_angles(puzzle, crank):
+		out.append(absf(rad_to_deg(wrapf(float(a) - ORRERY_RAY, -PI, PI))))
+	return out
+
+
+static func orrery_aligned(puzzle: Dictionary, crank: float) -> bool:
+	for e in orrery_errors(puzzle, crank):
+		if float(e) > ORRERY_SNAP:
+			return false
+	return true
+
+
+## Crank turns used -> tier (the slowest planet goes round once a turn, so a calm search is ~1-2).
+static func orrery_tier(turns: float) -> String:
+	return "gold" if turns <= 2.0 else ("silver" if turns <= 4.0 else "bronze")

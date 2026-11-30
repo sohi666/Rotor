@@ -17,7 +17,41 @@ func check(ok: bool, what: String) -> void:
 func _init() -> void:
 	# rotation
 	check(Bonus.kind_for(5) == "safe" and Bonus.kind_for(10) == "spin" and Bonus.kind_for(15) == "rush"
-		and Bonus.kind_for(20) == "pick" and Bonus.kind_for(25) == "safe" and Bonus.kind_for(7) == "", "rotation")
+		and Bonus.kind_for(20) == "pick" and Bonus.kind_for(25) == "box" and Bonus.kind_for(30) == "orrery"
+		and Bonus.kind_for(35) == "safe" and Bonus.kind_for(7) == "", "rotation")
+	# Puzzle Box: orders of the right length, never the same panel twice in a row
+	var brng := RandomNumberGenerator.new()
+	for k in 200:
+		brng.seed = k
+		for n in Bonus.BOX_LAYERS:
+			var sq := Bonus.box_sequence(brng, int(n))
+			check(sq.size() == int(n), "box: layer of %d has %d moves" % [n, sq.size()])
+			for j in range(1, sq.size()):
+				check(sq[j] != sq[j - 1], "box: panel %d twice in a row" % sq[j])
+	# Orrery: every puzzle lines up exactly at its target, nowhere near the start, and only in one
+	# window per crank turn (so the slowest planet leads the search)
+	var orng := RandomNumberGenerator.new()
+	for k in 200:
+		orng.seed = k
+		var pz := Bonus.orrery_puzzle(orng)
+		var tgt := float(pz["target"])
+		for e in Bonus.orrery_errors(pz, tgt):
+			check(float(e) < 0.01, "orrery %d: a planet is %.2f deg off at the target" % [k, e])
+		check(not Bonus.orrery_aligned(pz, 0.0), "orrery %d: already lined up at the start" % k)
+		var windows := 0
+		var was := false
+		for st in 3600:
+			var on := Bonus.orrery_aligned(pz, TAU * st / 3600.0)
+			if on and not was:
+				windows += 1
+			was = on
+		check(windows == 1, "orrery %d: %d alignment windows per turn" % [k, windows])
+		# the window is wide enough to hit with a finger: at least 1.5 deg of crank
+		var width := 0
+		for st in range(-400, 401):
+			if Bonus.orrery_aligned(pz, tgt + deg_to_rad(st * 0.01)):
+				width += 1
+		check(width * 0.01 >= 1.5, "orrery %d: window only %.2f deg of crank" % [k, width * 0.01])
 	check(Bonus.kind_for(100) != "", "level 100 has a bonus before the Grand Vault")
 	# Ring Rush
 	var rng := RandomNumberGenerator.new()
