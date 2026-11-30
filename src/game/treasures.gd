@@ -132,6 +132,8 @@ static func make(kind: String, scale := 1.0) -> Node3D:
 		return fan(scale)
 	if kind == "astrolabe":
 		return astrolabe(scale)
+	if kind == "chandelier":
+		return chandelier(scale)
 	return egg(scale)
 
 
@@ -443,4 +445,110 @@ static func astrolabe(scale := 1.0) -> Node3D:
 	base.position = c + Vector3(0, -0.41 * s, 0)
 	base.material_override = dark
 	root.add_child(base)
+	return root
+
+
+## Venice's treasure: a small Murano glass chandelier: a stacked column of clear and rose glass
+## bulbs on a gilt stem, six curling glass arms each holding a cup and a candle flame, glass drops
+## hanging below and a crown of glass leaves (it hangs from a gilt hook; the hall sways it).
+static func chandelier(scale := 1.0) -> Node3D:
+	var root := Node3D.new()
+	root.name = "Chandelier"
+	var s := scale
+	var gold := Mats.metal(Color(1.0, 0.8, 0.42), 0.18)
+	var clear := Mats.gem(Color(0.86, 0.93, 1.0), 0.25)
+	var rose := Mats.gem(Color(1.0, 0.55, 0.62), 0.4)
+	var amber := Mats.gem(Color(1.0, 0.7, 0.32), 0.4)
+	var flame := Mats.glow(Color(1.0, 0.78, 0.4), 2.6)
+	# the column: a lathe of bulbs, standing up
+	var prof := PackedVector2Array()
+	var pts := [[0.0, -0.3], [0.035, -0.29], [0.05, -0.25], [0.02, -0.21], [0.075, -0.15], [0.09, -0.09],
+		[0.06, -0.04], [0.025, -0.02], [0.06, 0.03], [0.07, 0.08], [0.03, 0.12], [0.02, 0.2], [0.04, 0.24],
+		[0.012, 0.3], [0.0, 0.31]]
+	for q in pts:
+		prof.append(Vector2(q[0] * s, q[1] * s))
+	var col := MeshInstance3D.new()
+	col.mesh = Meshes.lathe(prof, 32)
+	col.rotation.x = -PI / 2.0
+	col.material_override = clear
+	root.add_child(col)
+	# rose glass collar and gilt bobeches on the column
+	for y in [-0.09, 0.08]:
+		var c := MeshInstance3D.new()
+		c.mesh = Meshes.ring(0.04 * s, (0.1 if y < 0 else 0.08) * s, 0.02 * s, 0.006 * s, 40)
+		c.rotation.x = -PI / 2.0
+		c.position.y = y * s
+		c.material_override = rose if y < 0 else gold
+		root.add_child(c)
+	# six arms: curling glass tubes out and up to a cup with a candle
+	for k in 6:
+		var a := TAU * k / 6.0
+		var dir := Vector3(cos(a), 0, sin(a))
+		var arm := Node3D.new()
+		root.add_child(arm)
+		var steps := 7
+		for i in steps:
+			var t := float(i) / (steps - 1)
+			var rr := (0.05 + 0.2 * t) * s
+			var yy := (-0.1 - 0.08 * sin(t * PI) + 0.06 * t) * s
+			var b := MeshInstance3D.new()
+			var sp := SphereMesh.new()
+			sp.radius = (0.022 - 0.006 * t) * s
+			sp.height = sp.radius * 2.0
+			sp.radial_segments = 12
+			sp.rings = 6
+			b.mesh = sp
+			b.position = dir * rr + Vector3(0, yy, 0)
+			b.material_override = clear if i % 2 == 0 else (amber if k % 2 == 0 else rose)
+			arm.add_child(b)
+		var tip := dir * 0.25 * s + Vector3(0, -0.04 * s, 0)
+		var cup := MeshInstance3D.new()
+		var cm := CylinderMesh.new()
+		cm.top_radius = 0.045 * s
+		cm.bottom_radius = 0.015 * s
+		cm.height = 0.04 * s
+		cm.radial_segments = 16
+		cup.mesh = cm
+		cup.position = tip + Vector3(0, 0.02 * s, 0)
+		cup.material_override = rose if k % 2 == 0 else amber
+		root.add_child(cup)
+		var candle := MeshInstance3D.new()
+		var cc := CylinderMesh.new()
+		cc.top_radius = 0.012 * s
+		cc.bottom_radius = 0.012 * s
+		cc.height = 0.07 * s
+		candle.mesh = cc
+		candle.position = tip + Vector3(0, 0.07 * s, 0)
+		candle.material_override = Mats.flat(Color(0.97, 0.94, 0.86), 0.5)
+		root.add_child(candle)
+		var f := MeshInstance3D.new()
+		var fm := SphereMesh.new()
+		fm.radius = 0.013 * s
+		fm.height = 0.04 * s
+		f.mesh = fm
+		f.position = tip + Vector3(0, 0.12 * s, 0)
+		f.material_override = flame
+		root.add_child(f)
+		# a glass drop under each arm's elbow
+		var drop := MeshInstance3D.new()
+		drop.mesh = Meshes.gem(8, 0.02 * s, 0.4, 1.4)
+		drop.position = dir * 0.15 * s + Vector3(0, -0.2 * s, 0)
+		drop.rotation.x = PI / 2.0
+		drop.material_override = clear
+		root.add_child(drop)
+		# crown leaf
+		var leaf := MeshInstance3D.new()
+		var lm := PrismMesh.new()
+		lm.size = Vector3(0.04 * s, 0.09 * s, 0.01 * s)
+		leaf.mesh = lm
+		leaf.position = dir * 0.06 * s + Vector3(0, 0.2 * s, 0)
+		leaf.rotation = Vector3(0, -a + PI / 2.0, -0.5)
+		leaf.material_override = amber if k % 2 == 0 else clear
+		root.add_child(leaf)
+	# hook and ring on top
+	var hook := MeshInstance3D.new()
+	hook.mesh = Meshes.ring(0.025 * s, 0.035 * s, 0.01 * s, 0.003 * s, 32)
+	hook.position.y = 0.34 * s
+	hook.material_override = gold
+	root.add_child(hook)
 	return root
