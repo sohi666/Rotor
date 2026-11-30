@@ -171,6 +171,7 @@ func turn(ring: int, n: int, group := []) -> void:
 		dial.spring_back(group)
 		return
 	history.append({"snap": snap, "move": [ring, d], "offsets": dial._offset.duplicate()})
+	history[-1]["clears"] = res["cleared"].size()   # for the Daily Lock's share marks
 	turns += 1
 	dial.settle(group, n)
 	Sfx.play("ratchet", -6.0)
@@ -254,6 +255,11 @@ func _burst(popped: Array, spokes: int) -> void:
 
 
 # ------------------------------------------------------------------------------------- tools
+
+## Spokes cleared on each turn so far (Daily Lock share marks).
+func clears_log() -> Array:
+	return history.map(func(h): return int(h.get("clears", 0)))
+
 
 func undo() -> bool:
 	if history.is_empty() or busy or finished:

@@ -66,6 +66,16 @@ static func apply(p: Dictionary, d: Dictionary) -> Dictionary:
 		d["settings"]["lang"] = st["lang"]
 	if p.get("streak") is Dictionary:
 		d["streak"] = p["streak"]
+	# days already opened in 1.0 stay opened (no second reward for today)
+	var won := {}
+	for date in p.get("daily", {}):
+		var r = p["daily"][date]
+		if r is Dictionary and bool(r.get("won", false)):
+			won[date] = {"won": true, "turns": int(r.get("turns", 0)), "par": int(r.get("par", 0)), "clears": r.get("clears", [])}
+	if not won.is_empty():
+		var dd: Dictionary = d.get("daily", {})
+		dd.merge(won, false)
+		d["daily"] = dd
 	return {"levels": u - 1, "stars": star_total, "coins": coins + GIFT}
 
 

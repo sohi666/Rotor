@@ -50,7 +50,12 @@
   - **Art and music:** Runway pictures (a storehouse door and a lacquered puzzle-box gate), with the made-up plaque lettering painted out, and a 60 s koto loop.
   - **Treasure:** the Crane Fan of Kyoto.
 - **ElevenLabs credits:** nearly used up (Nov 29). Only one Kyoto take fitted, so later wings need a top-up or another music source.
-- **Next:** Sohrab tests Kyoto. Then the 1.0 progress carry-over and the Daily Lock, or the next wings (Prague, Venice, Cusco).
+- **Build 2012:** hidden tester tools (7 taps on the Settings version line).
+- **Build 2013: 1.0 players keep their progress, and the Daily Lock is back.**
+  - **Carry-over:** on first launch, 2.0 reads 1.0's own save (an expo-sqlite file in the same app folder), so 1.0 doesn't need an update. 1.0 levels 1–100 become Montréal and 101–200 become Cairo, with their stars. Coins (plus a 200-coin thank-you), hints, undos, settings, the streak and Daily Lock days already won also carry over. A welcome card says what came along.
+  - **Daily Lock:** 1.0's daily puzzles and rules, with a streak, coins once a day and a spoiler-free share text.
+- **ElevenLabs:** the account has credits (Creator plan, about 71k left). The API key's own cap of 60,000 blocked the Kyoto takes. Sohrab can raise that cap for the remaining wings' music.
+- **Next:** Prague, Venice and Cusco once music can be made, then Phase C (store listing and release).
 
 ---
 

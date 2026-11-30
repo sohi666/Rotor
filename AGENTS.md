@@ -30,6 +30,9 @@ card (--card=KIND: a bonus offer). --replay plays a bonus at the replay share. H
 (llvmpipe), so --shot-at is wall-clock time, not game frames.
 
 ## Layout
+- Daily Lock (`src/game/daily.gd`, data/daily.json from 1.0, replayed by test_rules): one puzzle per local
+  date (reused in order after 2027-12-31), streak, 30 + 10/star coins once a day, share text copied to
+  the clipboard (one mark per turn). Home card button on every wing; `--scene=daily`.
 - Rotor 1.0 players (`src/migrate_v1.gd`, once per install): 1.0's expo-sqlite kv database sits in the
   same app folder (user://SQLite/ExpoSQLiteStorage, table storage, key rotor.progress.v1);
   `src/sqlite_lite.gd` reads it (pages, overflow, WAL). 1.0 levels 1-100 -> Montréal, 101-200 -> Cairo,

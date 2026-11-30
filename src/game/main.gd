@@ -110,6 +110,8 @@ func _ready() -> void:
 		"intro":
 			show_home()
 			ui.show_wing_intro()
+		"daily":
+			start_daily()
 		"tester":
 			show_home()
 			ui.show_tester()
@@ -252,7 +254,7 @@ func _seen_before(twist: String, n: int) -> bool:
 
 
 func _on_changed() -> void:
-	if mode != "play" and mode != "finale":
+	if mode != "play" and mode != "finale" and mode != "daily":
 		return
 	if play.budget() > 0:
 		ui.set_turns(T.s("turns_left", play.turns_left()), play.turns_left() <= 2)
@@ -263,6 +265,9 @@ func _on_changed() -> void:
 func _on_won(turns: int) -> void:
 	if mode == "finale":
 		_finale_lock_open()
+		return
+	if mode == "daily":
+		_daily_won(turns)
 		return
 	var def := play.def
 	var res := SaveData.record_win(WING, level, def["id"], turns, int(def["par"]), int(def["budget"]))
@@ -338,6 +343,42 @@ func _announce_wing(after: int) -> bool:
 		ui.wing_open_card(w)
 		return true
 	return false
+
+
+# ------------------------------------------------------------------------------------ daily lock
+
+var _daily_date := ""
+
+
+## Today's Daily Lock (1.0's puzzle for the local date), in the current wing's room.
+func start_daily() -> void:
+	mode = "daily"
+	_daily_date = Daily.today()
+	_use_vault()
+	safe.set_process_unhandled_input(false)
+	play.set_process_unhandled_input(true)
+	var def := Daily.puzzle(_daily_date)
+	play.start(vault, def, font)
+	ui.show_hud(T.s("daily_title"), Daily.long_date(_daily_date), int(def["par"]), int(def["budget"]), int(SaveData.d["undos"]), int(SaveData.d["hints"]))
+	mode = "daily"
+	_on_changed()
+	if Daily.won_today():
+		toast(T.s("daily_again"))
+	if opts.has("autoplay"):
+		play.autoplay(float(opts["autoplay"]))
+
+
+func _daily_won(turns: int) -> void:
+	var res := Daily.record(_daily_date, turns, int(play.def["par"]), play.clears_log())
+	vault.open_bolts()
+	Sfx.play("win")
+	Sfx.buzz("win")
+	if res["stars"] == 3:
+		Sfx.play("star3")
+	Fx.coin_shower(vault, Vector3(0, 0, 0.8), 30 + 10 * int(res["stars"]))
+	ui.update_coins()
+	await get_tree().create_timer(0.9).timeout
+	ui.daily_card(int(res["stars"]), turns, int(play.def["par"]), int(res["coins"]), int(res["streak"]), bool(res["first"]))
 
 
 # ------------------------------------------------------------------------------------ bonus rounds
@@ -701,6 +742,8 @@ func _on_action(name: String, arg: Variant) -> void:
 			ui.close_card()
 			if mode == "finale":
 				_finale_load()
+			elif mode == "daily":
+				start_daily()
 			else:
 				start_level(level)
 		"hint":
@@ -728,7 +771,15 @@ func _on_action(name: String, arg: Variant) -> void:
 			_next_after_level()
 		"replay":
 			ui.close_card()
-			start_level(level)
+			if mode == "daily":
+				start_daily()
+			else:
+				start_level(level)
+		"daily":
+			start_daily()
+		"daily_share":
+			DisplayServer.clipboard_set(Daily.share_text(_daily_date, play.turns, int(play.def["par"]), play.clears_log()))
+			toast(T.s("daily_copied"))
 		"bonus_play":
 			ui.close_card()
 			start_bonus(_bonus_level)

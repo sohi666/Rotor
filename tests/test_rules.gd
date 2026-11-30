@@ -41,5 +41,21 @@ func _init() -> void:
 	if t.cells != snap[0]:
 		printerr("restore failed")
 		fails += 1
+	# the Daily Lock puzzles (1.0's data/daily.json, same rules)
+	var daily: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/daily.json"))
+	for date in daily:
+		var dd: Dictionary = daily[date]
+		n += 1
+		var bd := Rules.from_def(dd)
+		var dt := 0
+		for mv in dd["solution"]:
+			if bd.turn(int(mv[0]), posmod(int(mv[1]), bd.S)).is_empty():
+				printerr("daily %s: move %s hit a locked ring" % [date, mv])
+				fails += 1
+				break
+			dt += 1
+		if not bd.is_won() or dt != int(dd["par"]):
+			printerr("daily %s: solution does not win in par" % date)
+			fails += 1
 	print("rules: %d boards replayed, %d failures" % [n, fails])
 	quit(1 if fails else 0)

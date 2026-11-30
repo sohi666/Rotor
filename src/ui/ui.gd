@@ -623,6 +623,27 @@ func finale_card() -> void:
 		[button(T.s("open_vault"), true, "finale_start", null, 32, "lock-keyhole")], 0.35)
 
 
+## The Daily Lock opened: stars, turns, coins (only the first time each day), streak, share.
+func daily_card(stars: int, turns: int, par: int, coins: int, streak: int, first: bool) -> void:
+	var rows := [_title(T.s("daily_won"), 50), stars_row(stars, 72), _body(T.s("in_turns", [turns, par]))]
+	if first:
+		rows.append(label(T.s("coins_won", coins), 32, TITLE, body_bold))
+	else:
+		rows.append(_body(T.s("daily_again"), 24))
+	if streak > 0:
+		var h := HBoxContainer.new()
+		h.alignment = BoxContainer.ALIGNMENT_CENTER
+		h.add_theme_constant_override("separation", 8)
+		var ic := TextureRect.new()
+		ic.texture = Icons.tex("flame", 34, Color("#C2521C"), 2.2)
+		ic.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+		h.add_child(ic)
+		h.add_child(label(T.s("daily_share_streak", streak), 30, INK, body_bold))
+		rows.append(h)
+	rows.append(_body(T.s("daily_tomorrow"), 22))
+	card(rows, [button(T.s("share"), false, "daily_share", null, 30, "share-2"), button(T.s("home"), true, "home", null, 30, "house")], 0.25)
+
+
 ## Rotor 1.0 players on 2.0's first launch: what came with them.
 func welcome_card(s: Dictionary) -> void:
 	var rows := [_title(T.s("welcome_title"), 44), _body(T.s("welcome_body", [int(s["levels"]), int(s["stars"])])),
@@ -728,6 +749,15 @@ func show_home(level: int, stars: int, total: int, finale_open: bool) -> void:
 	var h := HBoxContainer.new()
 	h.alignment = BoxContainer.ALIGNMENT_CENTER
 	h.add_theme_constant_override("separation", 14)
+	# the Daily Lock: today's status and the streak, on every wing's card
+	var streak := Daily.live_streak()
+	var dtext := T.s("daily_title")
+	if Daily.won_today():
+		dtext = T.s("daily_done")
+	if streak > 1:
+		dtext += " · " + T.s("daily_streak_short", streak)
+	var daily := button(dtext, false, "daily", null, 28, "check" if Daily.won_today() else "calendar-days")
+	v.add_child(daily)
 	var row := [button(T.s("hall"), false, "hall", null, 28, "landmark")]
 	if open:
 		row.push_front(button(T.s("levels"), false, "map", null, 28, "layout-grid"))

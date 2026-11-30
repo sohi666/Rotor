@@ -23,6 +23,8 @@ static func defaults() -> Dictionary:
 		"treasures": [],                  # exhibits in the Treasure Hall
 		"settings": {"sound": true, "music": true, "haptics": true, "lang": "", "color_symbols": false},
 		"intro_seen": false,
+		"daily": {},                      # "YYYY-MM-DD" -> {won, turns, par, clears}
+		"streak": {"current": 0, "best": 0, "lastDate": null},
 	}
 
 
