@@ -193,12 +193,24 @@ func show_home() -> void:
 	play.finished = true   # decorative: the dial turns by itself on the home screen
 	play.dial.set_hub_text("")
 	var total := Levels.count(WING)
-	ui.show_home(SaveData.unlocked(WING), SaveData.total_stars(WING), total, WING in SaveData.d["finales"])
+	ui.show_home(next_level(), SaveData.total_stars(WING), total, WING in SaveData.d["finales"])
 	if not _welcome.is_empty():
 		ui.welcome_card(_welcome)
 		_welcome = {}
 		return
 	_announce_wing(0)
+
+
+## The level Play should open: the first one reached but not yet solved (levels can be skipped
+## with the tester tools, or are all open after a 1.0 carry-over), else the furthest one; 0 when
+## every level of the wing is solved.
+func next_level() -> int:
+	var total := Levels.count(WING)
+	var reach := mini(SaveData.unlocked(WING), total)
+	for n in range(1, reach + 1):
+		if not SaveData.d["stars"].has("%s-%03d" % [WING, n]):
+			return n
+	return reach + 1 if reach < total else 0
 
 
 func show_map() -> void:
@@ -658,7 +670,7 @@ func _on_action(name: String, arg: Variant) -> void:
 			if not _intro_seen(WING):
 				ui.show_wing_intro()
 				return
-			start_level(SaveData.unlocked(WING))
+			start_level(maxi(1, next_level()))
 		"welcome_ok":
 			ui.close_card()
 			show_home()
@@ -703,7 +715,7 @@ func _on_action(name: String, arg: Variant) -> void:
 			SaveData.save()
 			Sfx.play("key")
 			await ui.fade_out(0.45)
-			start_level(SaveData.unlocked(WING))
+			start_level(maxi(1, next_level()))
 		"map":
 			show_map()
 		"level":

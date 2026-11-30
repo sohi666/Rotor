@@ -672,6 +672,7 @@ func treasure_card() -> void:
 
 # --------------------------------------------------------------------------------------- home
 
+## `level` = the level Play opens, 0 when every level of the wing is solved.
 func show_home(level: int, stars: int, total: int, finale_open: bool) -> void:
 	clear()
 	scrims(root, 430, 300, 0.75)
@@ -738,15 +739,20 @@ func show_home(level: int, stars: int, total: int, finale_open: bool) -> void:
 	prog.add_child(st)
 	prog.add_child(label("%d / %d" % [stars, total * 3], 30, INK, body_bold))
 	v.add_child(prog)
-	var done := level > total
+	var done := level <= 0
 	if not open:
 		var o: Array = Wings.get_data(wing)["opens"]
 		var note := label(T.s("wing_locked", [int(o[1]), T.s("wing_" + str(o[0]))]), 28, INK_SOFT, body_bold)
 		note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		v.add_child(note)
 	else:
-		var play := button("%s · %s" % [T.s("play"), T.s("level_n", mini(level, total))] if not done else T.s("levels"), true,
-			"play" if not done else "map", null, 38, "play" if not done else "layout-grid")
+		var play: Button
+		if not done:
+			play = button("%s · %s" % [T.s("play"), T.s("level_n", level)], true, "play", null, 38, "play")
+		elif not finale_open:
+			play = button(T.s("open_vault"), true, "finale", null, 36, "lock-keyhole")
+		else:
+			play = button(T.s("levels"), true, "map", null, 38, "layout-grid")
 		v.add_child(play)
 	var h := HBoxContainer.new()
 	h.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -761,7 +767,7 @@ func show_home(level: int, stars: int, total: int, finale_open: bool) -> void:
 	var daily := button(dtext, false, "daily", null, 28, "check" if Daily.won_today() else "calendar-days")
 	v.add_child(daily)
 	var row := [button(T.s("hall"), false, "hall", null, 28, "landmark")]
-	if open:
+	if open and not (done and finale_open):   # the big button is already "Levels" then
 		row.push_front(button(T.s("levels"), false, "map", null, 28, "layout-grid"))
 	for b in row:
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
