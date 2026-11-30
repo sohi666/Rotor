@@ -24293,6 +24293,4860 @@
      ]
     }
    ]
+  },
+  {
+   "id": "cusco",
+   "levels": [
+    {
+     "id": "cusco-001",
+     "n": 1,
+     "spokes": 6,
+     "rings": [
+      "b.a...",
+      ".u...b"
+     ],
+     "par": 2,
+     "solution": [
+      [
+       0,
+       4
+      ],
+      [
+       1,
+       5
+      ]
+     ],
+     "difficulty": 7.6,
+     "budget": 0,
+     "twists": [
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-002",
+     "n": 2,
+     "spokes": 6,
+     "rings": [
+      ".v.a..",
+      "b.a...",
+      "...b.a"
+     ],
+     "par": 2,
+     "solution": [
+      [
+       0,
+       5
+      ],
+      [
+       2,
+       3
+      ]
+     ],
+     "difficulty": 9.03,
+     "budget": 0,
+     "twists": [
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-003",
+     "n": 3,
+     "spokes": 6,
+     "rings": [
+      "b.c.u.",
+      "..c.ba",
+      "a..c.b"
+     ],
+     "par": 4,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       3
+      ]
+     ],
+     "difficulty": 10.77,
+     "budget": 0,
+     "twists": [
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-004",
+     "n": 4,
+     "spokes": 6,
+     "rings": [
+      "bw..a.",
+      "c..ba.",
+      "a..c.b"
+     ],
+     "par": 4,
+     "solution": [
+      [
+       0,
+       5
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       0,
+       3
+      ]
+     ],
+     "difficulty": 10.9,
+     "budget": 0,
+     "twists": [
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-005",
+     "n": 5,
+     "spokes": 6,
+     "rings": [
+      "c.a.b.",
+      "b..wa.",
+      "ac...b"
+     ],
+     "par": 4,
+     "solution": [
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       3
+      ]
+     ],
+     "difficulty": 8.37,
+     "budget": 0,
+     "twists": [
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-006",
+     "n": 6,
+     "spokes": 6,
+     "rings": [
+      "b.a..c",
+      "vca...",
+      "ca..b."
+     ],
+     "par": 3,
+     "solution": [
+      [
+       2,
+       2
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       0,
+       2
+      ]
+     ],
+     "difficulty": 10.17,
+     "budget": 0,
+     "twists": [
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-007",
+     "n": 7,
+     "spokes": 6,
+     "rings": [
+      "b.u.c.",
+      "...bca",
+      ".a..bc"
+     ],
+     "par": 4,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       2,
+       5
+      ]
+     ],
+     "difficulty": 10.9,
+     "budget": 0,
+     "twists": [
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-008",
+     "n": 8,
+     "spokes": 6,
+     "rings": [
+      "...cav",
+      ".ca.b.",
+      "b.a.c."
+     ],
+     "par": 4,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       3
+      ]
+     ],
+     "difficulty": 10.9,
+     "budget": 0,
+     "twists": [
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-009",
+     "n": 9,
+     "spokes": 6,
+     "rings": [
+      ".ca..b",
+      "a.bc..",
+      ".cv.a."
+     ],
+     "par": 4,
+     "solution": [
+      [
+       1,
+       4
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       2,
+       4
+      ]
+     ],
+     "difficulty": 11.17,
+     "budget": 0,
+     "twists": [
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-010",
+     "n": 10,
+     "spokes": 6,
+     "rings": [
+      "c.ba..",
+      "a..bc.",
+      "..abw."
+     ],
+     "par": 5,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       2
+      ]
+     ],
+     "difficulty": 11.23,
+     "budget": 0,
+     "master": true,
+     "twists": [
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-011",
+     "n": 11,
+     "spokes": 8,
+     "rings": [
+      "ca.....b",
+      "....wa.b",
+      "ab...c#."
+     ],
+     "par": 4,
+     "solution": [
+      [
+       2,
+       6
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       2,
+       2
+      ]
+     ],
+     "difficulty": 11.2,
+     "budget": 7,
+     "twists": [
+      "bolt",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-012",
+     "n": 12,
+     "spokes": 8,
+     "rings": [
+      "v...c..a",
+      "c...ba..",
+      ".#cba..."
+     ],
+     "par": 4,
+     "solution": [
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       0,
+       2
+      ]
+     ],
+     "difficulty": 11.11,
+     "budget": 7,
+     "twists": [
+      "bolt",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-013",
+     "n": 13,
+     "spokes": 8,
+     "rings": [
+      "bc...a..",
+      ".ca...v.",
+      ".b..c#.a"
+     ],
+     "par": 5,
+     "solution": [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       0,
+       6
+      ]
+     ],
+     "difficulty": 11.63,
+     "budget": 8,
+     "twists": [
+      "bolt",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-014",
+     "n": 14,
+     "spokes": 8,
+     "rings": [
+      "bc....a.",
+      "a.c...v#",
+      "...c.ba."
+     ],
+     "par": 5,
+     "solution": [
+      [
+       1,
+       6
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       5
+      ]
+     ],
+     "difficulty": 12.2,
+     "budget": 8,
+     "twists": [
+      "bolt",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-015",
+     "n": 15,
+     "spokes": 8,
+     "rings": [
+      "a..b...c",
+      "...ca..b",
+      "...#.wab"
+     ],
+     "par": 4,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       2,
+       2
+      ]
+     ],
+     "difficulty": 10.82,
+     "budget": 7,
+     "twists": [
+      "bolt",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-016",
+     "n": 16,
+     "spokes": 8,
+     "rings": [
+      ".b.ca.#.",
+      "b.a..c..",
+      "..w..ba."
+     ],
+     "par": 5,
+     "solution": [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       1,
+       7
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       0,
+       3
+      ]
+     ],
+     "difficulty": 11.92,
+     "budget": 8,
+     "twists": [
+      "bolt",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-017",
+     "n": 17,
+     "spokes": 8,
+     "rings": [
+      "cv..a...",
+      "c..b..a#",
+      "..c.ab.."
+     ],
+     "par": 5,
+     "solution": [
+      [
+       0,
+       5
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       2,
+       4
+      ]
+     ],
+     "difficulty": 11.63,
+     "budget": 8,
+     "twists": [
+      "bolt",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-018",
+     "n": 18,
+     "spokes": 8,
+     "rings": [
+      "..b.ac#.",
+      "..c..a.v",
+      ".cb...a."
+     ],
+     "par": 5,
+     "solution": [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       2,
+       4
+      ]
+     ],
+     "difficulty": 11.92,
+     "budget": 8,
+     "twists": [
+      "bolt",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-019",
+     "n": 19,
+     "spokes": 8,
+     "rings": [
+      "#ac..b..",
+      "..wb.a..",
+      "...c.ab."
+     ],
+     "par": 4,
+     "solution": [
+      [
+       0,
+       4
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       1,
+       6
+      ]
+     ],
+     "difficulty": 11.2,
+     "budget": 7,
+     "twists": [
+      "bolt",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-020",
+     "n": 20,
+     "spokes": 8,
+     "rings": [
+      ".ca.b...",
+      ".a...b.c",
+      "#w.b..a."
+     ],
+     "par": 6,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       0,
+       6
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       4
+      ]
+     ],
+     "difficulty": 12.25,
+     "budget": 8,
+     "master": true,
+     "twists": [
+      "bolt",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-021",
+     "n": 21,
+     "spokes": 8,
+     "rings": [
+      "a..a.b.w",
+      ".a.b..ca",
+      "...cu#ab"
+     ],
+     "par": 6,
+     "solution": [
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       0,
+       7
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "difficulty": 13.11,
+     "budget": 9,
+     "twists": [
+      "bolt",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-022",
+     "n": 22,
+     "spokes": 8,
+     "rings": [
+      "w.b...aa",
+      "cb.a#.a.",
+      "....acva"
+     ],
+     "par": 6,
+     "solution": [
+      [
+       1,
+       4
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       0,
+       6
+      ],
+      [
+       1,
+       7
+      ]
+     ],
+     "difficulty": 12.92,
+     "budget": 9,
+     "twists": [
+      "bolt",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-023",
+     "n": 23,
+     "spokes": 8,
+     "rings": [
+      "aa.b..c.",
+      ".a.#av.c",
+      "b...cua."
+     ],
+     "par": 6,
+     "solution": [
+      [
+       0,
+       5
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       2,
+       4
+      ]
+     ],
+     "difficulty": 13.01,
+     "budget": 9,
+     "twists": [
+      "bolt",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-024",
+     "n": 24,
+     "spokes": 8,
+     "rings": [
+      ".bu..a.c",
+      "wa..b.a.",
+      "b.#ac.a."
+     ],
+     "par": 6,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       7
+      ],
+      [
+       2,
+       1
+      ]
+     ],
+     "difficulty": 13.01,
+     "budget": 9,
+     "twists": [
+      "bolt",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-025",
+     "n": 25,
+     "spokes": 8,
+     "rings": [
+      ".#..cbaa",
+      "u..b.c.a",
+      "...vaca."
+     ],
+     "par": 6,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       2,
+       1
+      ]
+     ],
+     "difficulty": 13.11,
+     "budget": 9,
+     "twists": [
+      "bolt",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-026",
+     "n": 26,
+     "spokes": 8,
+     "rings": [
+      ".c.bua..",
+      "bw...aa.",
+      "bac...a#"
+     ],
+     "par": 6,
+     "solution": [
+      [
+       0,
+       4
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       2,
+       7
+      ]
+     ],
+     "difficulty": 12.73,
+     "budget": 9,
+     "twists": [
+      "bolt",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-027",
+     "n": 27,
+     "spokes": 8,
+     "rings": [
+      ".aa.cb..",
+      ".cb..ua#",
+      "..ubca.."
+     ],
+     "par": 5,
+     "solution": [
+      [
+       0,
+       6
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       1,
+       2
+      ]
+     ],
+     "difficulty": 12.01,
+     "budget": 8,
+     "twists": [
+      "bolt",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-028",
+     "n": 28,
+     "spokes": 8,
+     "rings": [
+      "bcua....",
+      "#..c.uab",
+      ".bac..a."
+     ],
+     "par": 6,
+     "solution": [
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       0,
+       7
+      ],
+      [
+       1,
+       3
+      ]
+     ],
+     "difficulty": 12.92,
+     "budget": 9,
+     "twists": [
+      "bolt",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-029",
+     "n": 29,
+     "spokes": 8,
+     "rings": [
+      ".#cba.a.",
+      ".a.c.v.a",
+      "aw...ab."
+     ],
+     "par": 6,
+     "solution": [
+      [
+       0,
+       5
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       1,
+       2
+      ]
+     ],
+     "difficulty": 13.01,
+     "budget": 9,
+     "twists": [
+      "bolt",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-030",
+     "n": 30,
+     "spokes": 8,
+     "rings": [
+      "ac.a..v.",
+      "...vca.a",
+      "#..b.aac"
+     ],
+     "par": 6,
+     "solution": [
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       0,
+       7
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "difficulty": 12.16,
+     "budget": 8,
+     "master": true,
+     "twists": [
+      "bolt",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-031",
+     "n": 31,
+     "spokes": 8,
+     "rings": [
+      "ubc....a",
+      "#..caba.",
+      "awb...a.",
+      "aabc...."
+     ],
+     "par": 7,
+     "solution": [
+      [
+       1,
+       2
+      ],
+      [
+       0,
+       7
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       0,
+       7
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       2
+      ]
+     ],
+     "difficulty": 14.66,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-032",
+     "n": 32,
+     "spokes": 8,
+     "rings": [
+      "..uca.b.",
+      "..bauc..",
+      "aab...c.",
+      "a#b.ca.."
+     ],
+     "par": 7,
+     "solution": [
+      [
+       0,
+       4
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       6
+      ]
+     ],
+     "difficulty": 14.73,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-033",
+     "n": 33,
+     "spokes": 8,
+     "rings": [
+      "..cb.ua.",
+      "#cab..a.",
+      "ac.b..a.",
+      "cba.u..."
+     ],
+     "par": 7,
+     "solution": [
+      [
+       0,
+       7
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       6
+      ]
+     ],
+     "difficulty": 14.51,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-034",
+     "n": 34,
+     "spokes": 8,
+     "rings": [
+      "..caa..v",
+      "a..a.cb.",
+      "ca...#ab",
+      "u.b...ac"
+     ],
+     "par": 7,
+     "solution": [
+      [
+       0,
+       5
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       3,
+       7
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       7
+      ]
+     ],
+     "difficulty": 14.66,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-035",
+     "n": 35,
+     "spokes": 8,
+     "rings": [
+      "a..c.a.b",
+      "b..awa..",
+      ".b.a.wa.",
+      ".bac#..a"
+     ],
+     "par": 7,
+     "solution": [
+      [
+       0,
+       5
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       1,
+       7
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       2
+      ]
+     ],
+     "difficulty": 14.59,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-036",
+     "n": 36,
+     "spokes": 8,
+     "rings": [
+      "va..a.c.",
+      "a.cv.a..",
+      "b..aca#.",
+      "c.ab...a"
+     ],
+     "par": 7,
+     "solution": [
+      [
+       1,
+       5
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       3,
+       6
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       1,
+       4
+      ]
+     ],
+     "difficulty": 14.66,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-037",
+     "n": 37,
+     "spokes": 8,
+     "rings": [
+      "a#...vca",
+      "a.cba...",
+      "aba...c.",
+      "bu.a...c"
+     ],
+     "par": 7,
+     "solution": [
+      [
+       1,
+       4
+      ],
+      [
+       3,
+       7
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       3,
+       1
+      ]
+     ],
+     "difficulty": 14.66,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-038",
+     "n": 38,
+     "spokes": 8,
+     "rings": [
+      ".c.a.b.a",
+      "c.baa...",
+      ".a.baw..",
+      "ca#..u.b"
+     ],
+     "par": 7,
+     "solution": [
+      [
+       0,
+       7
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       0,
+       6
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       1,
+       5
+      ]
+     ],
+     "difficulty": 14.66,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-039",
+     "n": 39,
+     "spokes": 8,
+     "rings": [
+      "b.w.a.a.",
+      "aa...bw.",
+      ".aa.#c.b",
+      "caa.b..."
+     ],
+     "par": 7,
+     "solution": [
+      [
+       0,
+       3
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       3,
+       3
+      ]
+     ],
+     "difficulty": 14.73,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-040",
+     "n": 40,
+     "spokes": 8,
+     "rings": [
+      "#a..bac.",
+      "..c.bu.a",
+      "..cbaa..",
+      "...u.bac"
+     ],
+     "par": 7,
+     "solution": [
+      [
+       0,
+       7
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       3,
+       6
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       7
+      ]
+     ],
+     "difficulty": 14.51,
+     "budget": 9,
+     "master": true,
+     "twists": [
+      "bolt",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-041",
+     "n": 41,
+     "spokes": 8,
+     "rings": [
+      ".bdc..a.",
+      ".c.b.ud.",
+      "#..cb.ud",
+      "..b.ad.c"
+     ],
+     "par": 7,
+     "solution": [
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       0,
+       2
+      ]
+     ],
+     "difficulty": 14.66,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-042",
+     "n": 42,
+     "spokes": 8,
+     "rings": [
+      "d..ca.b.",
+      "..b..adc",
+      "...wadb#",
+      "a...w.db"
+     ],
+     "par": 7,
+     "solution": [
+      [
+       1,
+       7
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       5
+      ]
+     ],
+     "difficulty": 14.66,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-043",
+     "n": 43,
+     "spokes": 8,
+     "rings": [
+      ".d..b.wa",
+      "ba.dc...",
+      "#a.d.wb.",
+      ".cda.b.."
+     ],
+     "par": 7,
+     "solution": [
+      [
+       0,
+       2
+      ],
+      [
+       3,
+       6
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       6
+      ]
+     ],
+     "difficulty": 14.44,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-044",
+     "n": 44,
+     "spokes": 8,
+     "rings": [
+      "..bxca..",
+      "bd..ca..",
+      "ac.bx#..",
+      ".ca.d..b"
+     ],
+     "par": 6,
+     "solution": [
+      [
+       0,
+       5
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "difficulty": 13.66,
+     "budget": 9,
+     "twists": [
+      "bolt",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-045",
+     "n": 45,
+     "spokes": 8,
+     "rings": [
+      "bd..w.a.",
+      "c.d..b#a",
+      ".ad..b.c",
+      "wbd..a.."
+     ],
+     "par": 7,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       6
+      ]
+     ],
+     "difficulty": 14.73,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-046",
+     "n": 46,
+     "spokes": 8,
+     "rings": [
+      "cu.d..b.",
+      "cb.da...",
+      "u#.dcb..",
+      "a#..c.bd"
+     ],
+     "par": 6,
+     "solution": [
+      [
+       0,
+       4
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       7
+      ]
+     ],
+     "difficulty": 13.37,
+     "budget": 9,
+     "twists": [
+      "bolt",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-047",
+     "n": 47,
+     "spokes": 8,
+     "rings": [
+      "b.a..c.d",
+      "..#c.abd",
+      "d..cb..u",
+      "d#c..b.u"
+     ],
+     "par": 7,
+     "solution": [
+      [
+       0,
+       6
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       1,
+       7
+      ]
+     ],
+     "difficulty": 14.66,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-048",
+     "n": 48,
+     "spokes": 8,
+     "rings": [
+      "ca...b.d",
+      ".acb.x.#",
+      "xa.b..c.",
+      "d...a#bc"
+     ],
+     "par": 7,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       0,
+       6
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       3,
+       2
+      ]
+     ],
+     "difficulty": 14.59,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-049",
+     "n": 49,
+     "spokes": 8,
+     "rings": [
+      "d.b.a.c.",
+      ".b.d..wa",
+      ".bwd..a#",
+      "c..d.b#a"
+     ],
+     "par": 7,
+     "solution": [
+      [
+       0,
+       3
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       0,
+       7
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       2,
+       2
+      ]
+     ],
+     "difficulty": 14.73,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-050",
+     "n": 50,
+     "spokes": 8,
+     "rings": [
+      ".ca..#db",
+      ".c.ab.x.",
+      ".dbc..#a",
+      "....dubc"
+     ],
+     "par": 8,
+     "solution": [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       3,
+       7
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       2,
+       2
+      ]
+     ],
+     "difficulty": 15.59,
+     "budget": 10,
+     "master": true,
+     "twists": [
+      "bolt",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-051",
+     "n": 51,
+     "spokes": 8,
+     "rings": [
+      ".a.w.d#b",
+      "c.b...ad",
+      ".#..dabw",
+      ".ad..c.b"
+     ],
+     "par": 7,
+     "solution": [
+      [
+       1,
+       5
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       2
+      ]
+     ],
+     "difficulty": 14.66,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-052",
+     "n": 52,
+     "spokes": 8,
+     "rings": [
+      "d#...bac",
+      "wba...d.",
+      "dw...ba.",
+      ".cda#..b"
+     ],
+     "par": 7,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       3,
+       7
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       1,
+       6
+      ]
+     ],
+     "difficulty": 14.59,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-053",
+     "n": 53,
+     "spokes": 8,
+     "rings": [
+      ".a.bc..d",
+      "bc.d..#a",
+      "ba.xc...",
+      "cb#..a.x"
+     ],
+     "par": 7,
+     "solution": [
+      [
+       0,
+       5
+      ],
+      [
+       3,
+       7
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       1,
+       7
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       1,
+       6
+      ]
+     ],
+     "difficulty": 14.66,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-054",
+     "n": 54,
+     "spokes": 8,
+     "rings": [
+      "a..bc.x.",
+      "..b#d.ca",
+      "cbax#...",
+      "d.ca..b."
+     ],
+     "par": 7,
+     "solution": [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       2,
+       1
+      ]
+     ],
+     "difficulty": 14.3,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-055",
+     "n": 55,
+     "spokes": 8,
+     "rings": [
+      ".dc#b.a.",
+      "cxb..a..",
+      "..x.b.ac",
+      "..#abdc."
+     ],
+     "par": 7,
+     "solution": [
+      [
+       1,
+       2
+      ],
+      [
+       1,
+       7
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       0,
+       7
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       2,
+       4
+      ]
+     ],
+     "difficulty": 14.73,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-056",
+     "n": 56,
+     "spokes": 8,
+     "rings": [
+      "b#..cd.a",
+      "c.ub.d..",
+      "c....dub",
+      "c.abd..#"
+     ],
+     "par": 7,
+     "solution": [
+      [
+       0,
+       4
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       5
+      ]
+     ],
+     "difficulty": 14.66,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-057",
+     "n": 57,
+     "spokes": 8,
+     "rings": [
+      "bd.c..a.",
+      "..ub..dc",
+      "d.c.a#.b",
+      ".u.b#dc."
+     ],
+     "par": 6,
+     "solution": [
+      [
+       0,
+       3
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       3,
+       7
+      ],
+      [
+       0,
+       7
+      ],
+      [
+       2,
+       7
+      ]
+     ],
+     "difficulty": 13.66,
+     "budget": 9,
+     "twists": [
+      "bolt",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-058",
+     "n": 58,
+     "spokes": 8,
+     "rings": [
+      "..cdav..",
+      "v.c#..da",
+      "..cda#b.",
+      ".cba...d"
+     ],
+     "par": 7,
+     "solution": [
+      [
+       0,
+       3
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       6
+      ],
+      [
+       0,
+       7
+      ],
+      [
+       1,
+       7
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       1,
+       3
+      ]
+     ],
+     "difficulty": 14.37,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-059",
+     "n": 59,
+     "spokes": 8,
+     "rings": [
+      "#d.uc.b.",
+      "xb..a..c",
+      ".ac#b..d",
+      "d.a.bc.."
+     ],
+     "par": 7,
+     "solution": [
+      [
+       0,
+       7
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       0,
+       6
+      ],
+      [
+       2,
+       6
+      ]
+     ],
+     "difficulty": 14.66,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-060",
+     "n": 60,
+     "spokes": 8,
+     "rings": [
+      "b..da..w",
+      ".wd..b.a",
+      ".cdb#a..",
+      "cb.d.a.#"
+     ],
+     "par": 8,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       3,
+       6
+      ]
+     ],
+     "difficulty": 15.66,
+     "budget": 10,
+     "master": true,
+     "twists": [
+      "bolt",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-061",
+     "n": 61,
+     "spokes": 8,
+     "rings": [
+      "a.b.D.c.",
+      "d....bwa",
+      "bc#d.a..",
+      "x.bc#..a"
+     ],
+     "locks": [
+      3
+     ],
+     "par": 8,
+     "solution": [
+      [
+       0,
+       4
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       0,
+       5
+      ]
+     ],
+     "difficulty": 15.61,
+     "budget": 11,
+     "twists": [
+      "bolt",
+      "lock",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-062",
+     "n": 62,
+     "spokes": 8,
+     "rings": [
+      ".av#d..c",
+      "d.#.wab.",
+      "cb.a..d.",
+      "cd....ba"
+     ],
+     "par": 8,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       1
+      ]
+     ],
+     "difficulty": 15.66,
+     "budget": 11,
+     "twists": [
+      "bolt",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-063",
+     "n": 63,
+     "spokes": 8,
+     "rings": [
+      "d..a.bc.",
+      "ca..b.#d",
+      "..du.c.b",
+      "d#.b..cu"
+     ],
+     "par": 8,
+     "solution": [
+      [
+       0,
+       7
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       3,
+       7
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       0,
+       6
+      ],
+      [
+       1,
+       7
+      ]
+     ],
+     "difficulty": 15.51,
+     "budget": 11,
+     "twists": [
+      "bolt",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-064",
+     "n": 64,
+     "spokes": 8,
+     "rings": [
+      "cdB..u..",
+      "#.acb..d",
+      "#..ucb.d",
+      "..acb..d"
+     ],
+     "locks": [
+      3
+     ],
+     "par": 7,
+     "solution": [
+      [
+       0,
+       6
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       3,
+       6
+      ]
+     ],
+     "difficulty": 14.7,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "lock",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-065",
+     "n": 65,
+     "spokes": 8,
+     "rings": [
+      "vc..d..a",
+      "dca#..b.",
+      ".#.bcda.",
+      "...dcva."
+     ],
+     "par": 8,
+     "solution": [
+      [
+       2,
+       5
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       6
+      ],
+      [
+       0,
+       6
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       2
+      ]
+     ],
+     "difficulty": 15.66,
+     "budget": 11,
+     "twists": [
+      "bolt",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-066",
+     "n": 66,
+     "spokes": 8,
+     "rings": [
+      "ad#.cb..",
+      "c.u..d.b",
+      ".db..a#c",
+      "bu...cd."
+     ],
+     "par": 7,
+     "solution": [
+      [
+       1,
+       4
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       3,
+       6
+      ]
+     ],
+     "difficulty": 14.66,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-067",
+     "n": 67,
+     "spokes": 8,
+     "rings": [
+      ".d.cb.#a",
+      "wdb.a.#.",
+      "c.a...db",
+      "b..A.dw."
+     ],
+     "locks": [
+      2
+     ],
+     "par": 7,
+     "solution": [
+      [
+       0,
+       5
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       3,
+       7
+      ],
+      [
+       0,
+       6
+      ],
+      [
+       3,
+       6
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "difficulty": 14.61,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "lock",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-068",
+     "n": 68,
+     "spokes": 8,
+     "rings": [
+      ".xac.b..",
+      ".c.b.da.",
+      "cxa..b.#",
+      ".#cd..ab"
+     ],
+     "par": 7,
+     "solution": [
+      [
+       0,
+       7
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       6
+      ]
+     ],
+     "difficulty": 14.59,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-069",
+     "n": 69,
+     "spokes": 8,
+     "rings": [
+      "cd.a...v",
+      "c.db.a#.",
+      "d.a.#.bc",
+      "ad...w.b"
+     ],
+     "par": 8,
+     "solution": [
+      [
+       1,
+       6
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       6
+      ],
+      [
+       1,
+       5
+      ]
+     ],
+     "difficulty": 15.59,
+     "budget": 11,
+     "twists": [
+      "bolt",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-070",
+     "n": 70,
+     "spokes": 8,
+     "rings": [
+      "adb..w#.",
+      ".w..db.a",
+      "aD.bc...",
+      "c.ad#b.."
+     ],
+     "locks": [
+      1
+     ],
+     "par": 8,
+     "solution": [
+      [
+       0,
+       3
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       7
+      ]
+     ],
+     "difficulty": 15.61,
+     "budget": 10,
+     "master": true,
+     "twists": [
+      "bolt",
+      "lock",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-071",
+     "n": 71,
+     "spokes": 8,
+     "rings": [
+      "avd.c...",
+      "..d.vca.",
+      "db.ca..#",
+      "d..a#v.c"
+     ],
+     "par": 8,
+     "solution": [
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       0,
+       6
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       7
+      ]
+     ],
+     "difficulty": 15.66,
+     "budget": 11,
+     "twists": [
+      "bolt",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-072",
+     "n": 72,
+     "spokes": 8,
+     "rings": [
+      "d.a.w.b.",
+      "w.ad..b#",
+      "d.a.w.b#",
+      "bd...ac."
+     ],
+     "par": 7,
+     "solution": [
+      [
+       0,
+       3
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       3,
+       7
+      ]
+     ],
+     "difficulty": 14.3,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-073",
+     "n": 73,
+     "spokes": 8,
+     "rings": [
+      "a.dbc.#.",
+      "bc.#u..D",
+      "db.u.c..",
+      "bc.a...x"
+     ],
+     "locks": [
+      2
+     ],
+     "par": 7,
+     "solution": [
+      [
+       0,
+       6
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "difficulty": 14.51,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "lock",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-074",
+     "n": 74,
+     "spokes": 8,
+     "rings": [
+      "b.#.d.ca",
+      "wb..d..a",
+      "uc.b...d",
+      "#.ud..cb"
+     ],
+     "par": 8,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       3,
+       6
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       1,
+       7
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       1
+      ]
+     ],
+     "difficulty": 15.37,
+     "budget": 11,
+     "twists": [
+      "bolt",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-075",
+     "n": 75,
+     "spokes": 8,
+     "rings": [
+      "u..#db.c",
+      "..c.d.ab",
+      ".#baw..d",
+      "ud...b.c"
+     ],
+     "par": 8,
+     "solution": [
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       0,
+       6
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       2,
+       1
+      ]
+     ],
+     "difficulty": 15.66,
+     "budget": 11,
+     "twists": [
+      "bolt",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-076",
+     "n": 76,
+     "spokes": 8,
+     "rings": [
+      "..dv.cA.",
+      "b.ca.d..",
+      "#dwab...",
+      "d.#.bw.a"
+     ],
+     "locks": [
+      1
+     ],
+     "par": 8,
+     "solution": [
+      [
+       0,
+       5
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       0,
+       6
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       6
+      ]
+     ],
+     "difficulty": 15.61,
+     "budget": 11,
+     "twists": [
+      "bolt",
+      "lock",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-077",
+     "n": 77,
+     "spokes": 8,
+     "rings": [
+      "d#.a..cv",
+      "d.a..cb.",
+      ".v.ac..d",
+      "cba.x.#."
+     ],
+     "par": 8,
+     "solution": [
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       6
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       2,
+       4
+      ]
+     ],
+     "difficulty": 15.66,
+     "budget": 11,
+     "twists": [
+      "bolt",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-078",
+     "n": 78,
+     "spokes": 8,
+     "rings": [
+      "bc.#..ud",
+      "#.badc..",
+      "..d.cu.b",
+      "..bucd.."
+     ],
+     "par": 8,
+     "solution": [
+      [
+       0,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       7
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       3,
+       3
+      ]
+     ],
+     "difficulty": 15.51,
+     "budget": 11,
+     "twists": [
+      "bolt",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-079",
+     "n": 79,
+     "spokes": 8,
+     "rings": [
+      "wd...ba.",
+      "ca.db.#.",
+      ".dCb..u.",
+      ".b#wa.d."
+     ],
+     "locks": [
+      0
+     ],
+     "par": 8,
+     "solution": [
+      [
+       2,
+       6
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       1,
+       7
+      ],
+      [
+       3,
+       7
+      ],
+      [
+       0,
+       6
+      ],
+      [
+       1,
+       2
+      ]
+     ],
+     "difficulty": 15.61,
+     "budget": 11,
+     "twists": [
+      "bolt",
+      "lock",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-080",
+     "n": 80,
+     "spokes": 8,
+     "rings": [
+      "#.cub.d.",
+      "b..a#.cd",
+      "bcx..a..",
+      "b....cdu"
+     ],
+     "par": 9,
+     "solution": [
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       7
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       2
+      ]
+     ],
+     "difficulty": 16.16,
+     "budget": 11,
+     "master": true,
+     "twists": [
+      "bolt",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-081",
+     "n": 81,
+     "spokes": 8,
+     "rings": [
+      "..c.ba.d",
+      "acdv....",
+      "vcd.a.#.",
+      "#..b.duc"
+     ],
+     "par": 8,
+     "solution": [
+      [
+       0,
+       7
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       5
+      ]
+     ],
+     "difficulty": 15.66,
+     "budget": 11,
+     "twists": [
+      "bolt",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-082",
+     "n": 82,
+     "spokes": 8,
+     "rings": [
+      "ba..cd..",
+      "bd...aw.",
+      "a...*#bw",
+      "cDav.#.."
+     ],
+     "locks": [
+      1
+     ],
+     "par": 8,
+     "solution": [
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       6
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       4
+      ]
+     ],
+     "difficulty": 15.61,
+     "budget": 11,
+     "twists": [
+      "bolt",
+      "wild",
+      "lock",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-083",
+     "n": 83,
+     "spokes": 8,
+     "rings": [
+      "b.dc.a..",
+      "..c.b#ud",
+      "cu.d.b..",
+      "c#u..b.d"
+     ],
+     "par": 8,
+     "solution": [
+      [
+       0,
+       5
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       0,
+       6
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       6
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       5
+      ]
+     ],
+     "difficulty": 15.66,
+     "budget": 11,
+     "twists": [
+      "bolt",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-084",
+     "n": 84,
+     "spokes": 8,
+     "rings": [
+      "a.#db.w.",
+      "ud.bc...",
+      "..w.ab#d",
+      "....abcd"
+     ],
+     "par": 8,
+     "solution": [
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       0,
+       7
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "difficulty": 15.66,
+     "budget": 11,
+     "twists": [
+      "bolt",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-085",
+     "n": 85,
+     "spokes": 8,
+     "rings": [
+      "d...v#cA",
+      "cd..ba..",
+      "u..cd..b",
+      "udb...#c"
+     ],
+     "locks": [
+      2
+     ],
+     "par": 8,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       0,
+       7
+      ],
+      [
+       3,
+       2
+      ]
+     ],
+     "difficulty": 15.61,
+     "budget": 11,
+     "twists": [
+      "bolt",
+      "lock",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-086",
+     "n": 86,
+     "spokes": 8,
+     "rings": [
+      ".db.*.c.",
+      "b#ud.c..",
+      "du.c...b",
+      "#du..cb."
+     ],
+     "par": 7,
+     "solution": [
+      [
+       1,
+       6
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       3,
+       6
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       1
+      ]
+     ],
+     "difficulty": 14.66,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "wild",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-087",
+     "n": 87,
+     "spokes": 8,
+     "rings": [
+      ".d..ba.c",
+      "d.u..bc.",
+      ".cud.b#.",
+      "d.ub#..c"
+     ],
+     "par": 8,
+     "solution": [
+      [
+       0,
+       7
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       3,
+       6
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       3,
+       7
+      ]
+     ],
+     "difficulty": 15.3,
+     "budget": 11,
+     "twists": [
+      "bolt",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-088",
+     "n": 88,
+     "spokes": 8,
+     "rings": [
+      ".ud#b.c.",
+      ".b#c.u.D",
+      "bd.u...c",
+      "..b.c.da"
+     ],
+     "locks": [
+      2
+     ],
+     "par": 8,
+     "solution": [
+      [
+       0,
+       7
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       6
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       7
+      ]
+     ],
+     "difficulty": 15.51,
+     "budget": 11,
+     "twists": [
+      "bolt",
+      "lock",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-089",
+     "n": 89,
+     "spokes": 8,
+     "rings": [
+      "wb.#d..a",
+      "wb..da..",
+      "c.d...bu",
+      "#..abd.c"
+     ],
+     "par": 8,
+     "solution": [
+      [
+       3,
+       1
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       6
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       6
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       6
+      ]
+     ],
+     "difficulty": 15.73,
+     "budget": 11,
+     "twists": [
+      "bolt",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-090",
+     "n": 90,
+     "spokes": 8,
+     "rings": [
+      "u.bdc.#.",
+      "..a.wb.d",
+      "ca.d..#b",
+      "*a..d..w"
+     ],
+     "par": 9,
+     "solution": [
+      [
+       1,
+       6
+      ],
+      [
+       3,
+       7
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       2,
+       2
+      ]
+     ],
+     "difficulty": 16.59,
+     "budget": 11,
+     "master": true,
+     "twists": [
+      "bolt",
+      "wild",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-091",
+     "n": 91,
+     "spokes": 8,
+     "rings": [
+      "d.w#.ba.",
+      "wa.db...",
+      ".#.bawd.",
+      "c.bd..A."
+     ],
+     "locks": [
+      1
+     ],
+     "par": 7,
+     "solution": [
+      [
+       0,
+       6
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       3,
+       3
+      ]
+     ],
+     "difficulty": 14.61,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "lock",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-092",
+     "n": 92,
+     "spokes": 8,
+     "rings": [
+      ".a#v.dc.",
+      ".ca..dv#",
+      ".ca.b.d.",
+      "c.da...v"
+     ],
+     "par": 8,
+     "solution": [
+      [
+       0,
+       3
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       3,
+       7
+      ]
+     ],
+     "difficulty": 15.66,
+     "budget": 11,
+     "twists": [
+      "bolt",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-093",
+     "n": 93,
+     "spokes": 8,
+     "rings": [
+      "#..du.bc",
+      "#cda...b",
+      "duc.b...",
+      "du.bc..."
+     ],
+     "par": 8,
+     "solution": [
+      [
+       0,
+       2
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       2,
+       7
+      ]
+     ],
+     "difficulty": 14.73,
+     "budget": 11,
+     "twists": [
+      "bolt",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-094",
+     "n": 94,
+     "spokes": 8,
+     "rings": [
+      "ucb#D...",
+      "#a..d.bc",
+      "ac..dv..",
+      ".cu.b.*."
+     ],
+     "locks": [
+      1
+     ],
+     "par": 7,
+     "solution": [
+      [
+       3,
+       6
+      ],
+      [
+       1,
+       7
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       0,
+       6
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "difficulty": 14.7,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "wild",
+      "lock",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-095",
+     "n": 95,
+     "spokes": 8,
+     "rings": [
+      ".d..b.ca",
+      "#a..wdb.",
+      "d..a#c.v",
+      "b..a..wd"
+     ],
+     "par": 8,
+     "solution": [
+      [
+       0,
+       4
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       2,
+       2
+      ]
+     ],
+     "difficulty": 15.66,
+     "budget": 11,
+     "twists": [
+      "bolt",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-096",
+     "n": 96,
+     "spokes": 8,
+     "rings": [
+      "a..d.bc#",
+      "a...b.cx",
+      "#bcdu...",
+      "..bdcu.."
+     ],
+     "par": 7,
+     "solution": [
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       5
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       2
+      ]
+     ],
+     "difficulty": 14.59,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-097",
+     "n": 97,
+     "spokes": 8,
+     "rings": [
+      "wa...#db",
+      "b.ad..w.",
+      ".w#A..bd",
+      "bc...a.d"
+     ],
+     "locks": [
+      1
+     ],
+     "par": 8,
+     "solution": [
+      [
+       0,
+       1
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       3,
+       5
+      ],
+      [
+       0,
+       7
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "difficulty": 15.61,
+     "budget": 11,
+     "twists": [
+      "bolt",
+      "lock",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-098",
+     "n": 98,
+     "spokes": 8,
+     "rings": [
+      "d.vc..a.",
+      ".d.c#.va",
+      "vd..a#c.",
+      ".a*c.b.."
+     ],
+     "par": 7,
+     "solution": [
+      [
+       2,
+       5
+      ],
+      [
+       0,
+       6
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       7
+      ],
+      [
+       1,
+       5
+      ]
+     ],
+     "difficulty": 14.73,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "wild",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-099",
+     "n": 99,
+     "spokes": 8,
+     "rings": [
+      "c.v.d..a",
+      "b.c.x..a",
+      "dc.va..#",
+      "b.#cd..a"
+     ],
+     "par": 8,
+     "solution": [
+      [
+       0,
+       6
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       0,
+       6
+      ],
+      [
+       2,
+       2
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       2,
+       1
+      ]
+     ],
+     "difficulty": 15.59,
+     "budget": 11,
+     "twists": [
+      "bolt",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-100",
+     "n": 100,
+     "spokes": 8,
+     "rings": [
+      "d.u.b..c",
+      "Bc.#d..u",
+      ".#ca.d.b",
+      "v...dc.a"
+     ],
+     "locks": [
+      3
+     ],
+     "par": 9,
+     "solution": [
+      [
+       0,
+       4
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       3,
+       6
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       1,
+       7
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       7
+      ]
+     ],
+     "difficulty": 16.51,
+     "budget": 11,
+     "master": true,
+     "twists": [
+      "bolt",
+      "lock",
+      "sun"
+     ]
+    }
+   ],
+   "finale": [
+    {
+     "id": "cusco-finale-1",
+     "n": 1,
+     "spokes": 8,
+     "rings": [
+      "da.cb...",
+      ".cv.a#.d",
+      ".#c.a.vd",
+      "d..a..bc"
+     ],
+     "par": 8,
+     "solution": [
+      [
+       1,
+       1
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       2,
+       1
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       6
+      ]
+     ],
+     "difficulty": 15.66,
+     "budget": 11,
+     "twists": [
+      "bolt",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-finale-2",
+     "n": 2,
+     "spokes": 8,
+     "rings": [
+      "..bd.uc.",
+      "..dc.a.b",
+      "bc#xa...",
+      "#b..dC.u"
+     ],
+     "locks": [
+      2
+     ],
+     "par": 9,
+     "solution": [
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       0,
+       6
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       2,
+       7
+      ],
+      [
+       3,
+       5
+      ]
+     ],
+     "difficulty": 16.51,
+     "budget": 12,
+     "twists": [
+      "bolt",
+      "lock",
+      "sun"
+     ]
+    },
+    {
+     "id": "cusco-finale-3",
+     "n": 3,
+     "spokes": 8,
+     "rings": [
+      ".ac...xb",
+      "..xcb.#a",
+      "x.*..ac.",
+      "#..cbax."
+     ],
+     "par": 8,
+     "solution": [
+      [
+       0,
+       4
+      ],
+      [
+       1,
+       6
+      ],
+      [
+       0,
+       6
+      ],
+      [
+       3,
+       2
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       2,
+       3
+      ]
+     ],
+     "difficulty": 15.66,
+     "budget": 10,
+     "twists": [
+      "bolt",
+      "wild",
+      "sun"
+     ]
+    }
+   ]
   }
  ]
 }
