@@ -59,6 +59,10 @@ static func set_consent(granted: bool) -> void:
 		_ga.setEnabledEventSubmission(granted)
 
 
+static func terms_url() -> String:
+	return "https://sohi666.github.io/rotor-info/terms.html" if str(SaveData.setting("lang")) == "fr" else "https://sohi666.github.io/rotor-info/en/terms.html"
+
+
 static func privacy_url() -> String:
 	return PRIVACY_URL_FR if str(SaveData.setting("lang")) == "fr" else PRIVACY_URL
 

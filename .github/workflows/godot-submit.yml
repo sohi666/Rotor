@@ -1,0 +1,86 @@
+name: Godot submit
+
+# Rotor 2.0 store review. Set submit.json (platforms, build) and push to godot-submit:
+#   git push -f origin HEAD:godot-submit
+# iOS: store texts, screenshots, age rating and review notes, the build, App Review (automatic
+# release on approval). Android: Play listing and screenshots, then the internal build -> production.
+on:
+  push:
+    branches: [godot-submit]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: godot-submit
+  cancel-in-progress: false
+
+env:
+  NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+  RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+
+jobs:
+  ios:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v6
+      - id: cfg
+        run: |
+          echo "run=$(jq -r '.platforms | test("all|ios")' submit.json)" >>"$GITHUB_OUTPUT"
+          echo "version=$(jq -r .version release.json)" >>"$GITHUB_OUTPUT"
+          echo "build=$(jq -r .ios_build submit.json)" >>"$GITHUB_OUTPUT"
+          echo "auto=$(jq -r .automatic_release submit.json)" >>"$GITHUB_OUTPUT"
+      - uses: ruby/setup-ruby@v1
+        if: steps.cfg.outputs.run == 'true'
+        with:
+          ruby-version: '3.3'
+          bundler-cache: true
+      - name: Submit to App Review
+        if: steps.cfg.outputs.run == 'true'
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          REVIEW_PHONE: ${{ vars.REVIEW_PHONE }}
+          APP_VERSION: ${{ steps.cfg.outputs.version }}
+          BUILD_NUMBER: ${{ steps.cfg.outputs.build }}
+          AUTOMATIC_RELEASE: ${{ steps.cfg.outputs.auto }}
+        run: |
+          set -o pipefail
+          bundle exec fastlane ios submit_review 2>&1 | tee "$RUNNER_TEMP/deliver.log"
+          scripts/notify.sh "Rotor iOS ${{ steps.cfg.outputs.version }} (${{ steps.cfg.outputs.build }}) submitted for App Review" "New texts and screenshots are up. It goes live by itself when Apple approves it." default rocket "https://appstoreconnect.apple.com/apps"
+      - name: Notify failure
+        if: failure()
+        run: |
+          why=$(grep -oE "ROTOR_[A-Z_]+[^\"]*|App Privacy[^\"]{0,120}|[Mm]issing [^\"]{0,120}" "$RUNNER_TEMP/deliver.log" 2>/dev/null | head -2 | tr '\n' ' ')
+          scripts/notify.sh "ACTION NEEDED: Rotor iOS review submission FAILED" "${why:-Tap for the log.}" urgent x "$RUN_URL"
+
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+      - id: cfg
+        run: |
+          echo "run=$(jq -r '.platforms | test("all|android")' submit.json)" >>"$GITHUB_OUTPUT"
+          echo "code=$(jq -r '.android_version_code // ""' submit.json)" >>"$GITHUB_OUTPUT"
+      - uses: ruby/setup-ruby@v1
+        if: steps.cfg.outputs.run == 'true'
+        with:
+          ruby-version: '3.3'
+          bundler-cache: true
+      - name: Listing, then internal -> production
+        if: steps.cfg.outputs.run == 'true'
+        env:
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          VERSION_CODE: ${{ steps.cfg.outputs.code }}
+        run: |
+          set -o pipefail
+          bundle exec fastlane android production 2>&1 | tee "$RUNNER_TEMP/supply.log"
+          scripts/notify.sh "Rotor Android 2.0 sent to Google review (production)" "New listing and screenshots are up. It goes live by itself when Google approves it." default rocket "https://play.google.com/console"
+      - name: Notify failure
+        if: failure()
+        run: |
+          why=$(grep -oE "Google Api Error[^\"]{0,160}|[Dd]ata safety[^\"]{0,120}" "$RUNNER_TEMP/supply.log" 2>/dev/null | head -2 | tr '\n' ' ')
+          scripts/notify.sh "ACTION NEEDED: Rotor Android production release FAILED" "${why:-Tap for the log.}" urgent x "$RUN_URL"

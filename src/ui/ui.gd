@@ -1152,6 +1152,26 @@ func show_settings(slide := true) -> void:
 	lang.alignment = BoxContainer.ALIGNMENT_CENTER
 	rows.append(lang)
 	rows.append(_rule())
+	# privacy policy and terms (App Store 5.1.1: reachable from inside the app), then the credits
+	var links := HBoxContainer.new()
+	links.alignment = BoxContainer.ALIGNMENT_CENTER
+	links.add_theme_constant_override("separation", 30)
+	for l in [["privacy", "privacy"], ["terms", "terms"]]:
+		var lb := Button.new()
+		lb.flat = true
+		lb.focus_mode = Control.FOCUS_NONE
+		lb.text = T.s(l[0])
+		lb.add_theme_font_override("font", body_bold)
+		lb.add_theme_font_size_override("font_size", 26)
+		_colors(lb, TITLE)
+		for k in ["normal", "hover", "pressed", "focus"]:
+			lb.add_theme_stylebox_override(k, StyleBoxEmpty.new())
+		lb.pressed.connect(func(): _press(l[1], null))
+		links.add_child(lb)
+	rows.append(links)
+	var cr := label(T.s("credits"), 18, INK_SOFT, body_font)
+	cr.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	rows.append(cr)
 	# the version line: 7 quick taps open the tester tools (as in Cargo Swing)
 	var ver := Button.new()
 	ver.text = "Rotor %s · Consultation Behtoyi Inc." % ProjectSettings.get_setting("application/config/version")

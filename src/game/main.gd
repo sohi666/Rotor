@@ -866,6 +866,8 @@ func _on_action(name: String, arg: Variant) -> void:
 			ui.close_card()
 		"privacy":
 			OS.shell_open(Analytics.privacy_url())
+		"terms":
+			OS.shell_open(Analytics.terms_url())
 		"toggle":
 			SaveData.d["settings"][arg] = not SaveData.setting(arg)
 			SaveData.save()

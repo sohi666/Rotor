@@ -1,0 +1,7 @@
+{
+  "platforms": "all",
+  "ios_build": "",
+  "android_version_code": "",
+  "automatic_release": true,
+  "note": "Set ios_build (and android_version_code if not the newest internal build), then: git push -f origin HEAD:godot-submit"
+}

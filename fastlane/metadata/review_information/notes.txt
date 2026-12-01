@@ -1,0 +1,27 @@
+ROTOR 2.0 (WORLD VAULTS)
+Version 2.0 is a full rebuild of Rotor: Daily Lock in the Godot engine, with real 3D vaults. It replaces version 1.0 in this same App Store record. Players of 1.0 keep their progress: on first launch, 2.0 reads 1.0's own save file from the app's container and shows a welcome card with what came along.
+
+1. PURPOSE AND AUDIENCE
+A single-player logic puzzle for teens and adults. Each level is a vault dial made of concentric rings: the player turns the rings so coloured marbles line up on every spoke. Six themed "wings" (Montreal, Cairo, Kyoto, Prague, Venice, Cusco) each add one twist; 600 levels are proven solvable by a solver. It works offline.
+
+2. HOW TO USE IT
+No account, login, credentials or sample files are needed. Launch the app, then:
+- Home > Play continues the current wing; drag a ring to turn it. A level is solved when every spoke has been cleared.
+- Home > Daily Lock opens today's puzzle. The arrows on the wing card move between wings (a wing opens after level 50 of the previous one).
+- The top bar: star chest (every 15 stars), daily key (7-day calendar), Lockbox (cosmetic styles bought with coins earned in play or a golden key), Settings.
+- Bonus rounds appear after every 5th level on first clear and can be skipped; none can be lost.
+- To see every wing quickly, tap the version line at the bottom of Settings 7 times: a tester card opens every wing and level and adds coins. It is meant for reviewers and testers and changes nothing else.
+
+3. DATA AND PRIVACY
+The game asks once, after the first visit, whether it may send gameplay statistics to GameAnalytics (gameanalytics.com). Nothing is sent before the player taps Allow; No thanks sends nothing, and Settings > Statistics changes the choice at any time. The statistics are linked to a random ID created for the game, are used only to tune levels and fix bugs, and are never used for advertising or tracking across apps. The app does not read the advertising identifier and never shows the App Tracking Transparency prompt, because it does not track. The App Privacy answers list these data types as optional, for analytics, not used for tracking. The privacy policy is linked from Settings and from the consent card.
+
+4. EXTERNAL SERVICES
+GameAnalytics only, and only after consent (see above). The privacy policy and terms pages open in the browser from Settings. Sharing a Daily Lock result copies text to the clipboard. There are no ads, no in-app purchases, no accounts and no AI.
+
+5. REGIONS
+The same features and content in every region. The interface is in English or French.
+
+6. THIRD-PARTY MATERIAL
+Fonts Limelight and Josefin Sans (SIL Open Font License), Lucide icons (ISC License), Poly Haven textures and lighting (CC0), instrument sounds from the FluidR3 GM sound bank by Frank Wen (MIT License); credited in Settings. Music and wing pictures were made for this game. Everything else is our own.
+
+Contact: support@cibinc.ca

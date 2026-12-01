@@ -2,6 +2,8 @@
 # identity 1.0 used, so this is an update of the existing store apps.
 #   bundle exec fastlane ios build_upload      (macOS: Godot Xcode project -> archive -> TestFlight)
 #   bundle exec fastlane android upload        (Linux: .aab -> Play track)
+#   bundle exec fastlane ios submit_review     (texts, screenshots, build -> App Review; BUILD_NUMBER)
+#   bundle exec fastlane android production    (listing + screenshots, then internal -> production)
 default_platform(:ios)
 
 ROTOR_ID = "com.behtoyi.rotor"
@@ -56,7 +58,69 @@ platform :ios do
   end
 end
 
+METADATA = File.join(ROOT, "fastlane", "metadata")
+SCREENSHOTS = File.join(ROOT, "fastlane", "screenshots")
+
+platform :ios do
+  # Store texts (fastlane/metadata), screenshots (fastlane/screenshots, replacing 1.0's), age
+  # rating and review notes, then the build, then App Review. AUTOMATIC_RELEASE=true (the default
+  # for 2.0, Sohrab's choice) publishes it as soon as Apple approves it.
+  lane :submit_review do
+    api_key = asc_key
+    version = env!("APP_VERSION")
+    build = env!("BUILD_NUMBER")
+    app = Spaceship::ConnectAPI::App.find(ROTOR_ID)
+    UI.user_error!("app #{ROTOR_ID} not found") unless app
+    deadline = Time.now + 60 * 60
+    loop do
+      b = Spaceship::ConnectAPI::Build.all(app_id: app.id, version: version, build_number: build,
+                                           platform: Spaceship::ConnectAPI::Platform::IOS).first
+      state = b&.processing_state
+      break if state == "VALID"
+      UI.user_error!("ROTOR_BUILD_INVALID: #{version} (#{build}) is #{state}") if %w[FAILED INVALID].include?(state)
+      UI.user_error!("ROTOR_BUILD_TIMEOUT: #{version} (#{build}) still #{state || 'not visible'}") if Time.now > deadline
+      UI.message("Waiting for #{version} (#{build}): #{state || 'not visible yet'}")
+      sleep(30)
+    end
+    review = { notes: File.read(File.join(METADATA, "review_information", "notes.txt")).strip }
+    unless ENV["REVIEW_PHONE"].to_s.empty?
+      review.merge!(first_name: "Sohrab", last_name: "Behtoyi", phone_number: ENV["REVIEW_PHONE"], email_address: "support@cibinc.ca")
+    end
+    automatic = ENV["AUTOMATIC_RELEASE"].to_s != "false"
+    deliver(api_key: api_key, app_identifier: ROTOR_ID, platform: "ios", app_version: version,
+            build_number: build, skip_binary_upload: true,
+            metadata_path: METADATA, screenshots_path: SCREENSHOTS, overwrite_screenshots: true, skip_screenshots: false,
+            app_rating_config_path: File.join(ROOT, "fastlane", "app_rating_config.json"),
+            app_review_information: review,
+            submit_for_review: true, automatic_release: automatic, phased_release: false, reset_ratings: false,
+            force: true, run_precheck_before_submit: true, precheck_default_rule_level: :warn,
+            precheck_include_in_app_purchases: false,
+            submission_information: {
+              export_compliance_uses_encryption: false,           # HTTPS only (exempt)
+              content_rights_contains_third_party_content: true,  # OFL fonts, CC0 textures, MIT samples
+              content_rights_has_rights: true,
+              add_id_info_uses_idfa: false                        # never reads the advertising ID
+            })
+  end
+end
+
 platform :android do
+  # The Play listing (texts, screenshots, release notes) and then the internal-testing build
+  # (the one tested) promoted to production at 100%, which sends it to Google review.
+  lane :production do
+    json = env!("GOOGLE_SERVICE_ACCOUNT_JSON")
+    supply(package_name: ROTOR_ID, json_key_data: json, metadata_path: File.join(METADATA, "android"),
+           track: "internal", skip_upload_apk: true, skip_upload_aab: true, skip_upload_changelogs: true,
+           skip_upload_metadata: false, skip_upload_images: false, skip_upload_screenshots: false,
+           sync_image_upload: true)
+    opts = { package_name: ROTOR_ID, json_key_data: json, metadata_path: File.join(METADATA, "android"),
+             track: "internal", track_promote_to: "production", track_promote_release_status: "completed",
+             skip_upload_apk: true, skip_upload_aab: true, skip_upload_metadata: true, skip_upload_images: true,
+             skip_upload_screenshots: true, skip_upload_changelogs: false }
+    opts[:version_code] = ENV["VERSION_CODE"].to_i unless ENV["VERSION_CODE"].to_s.empty?
+    supply(opts)
+  end
+
   lane :upload do
     json = env!("GOOGLE_SERVICE_ACCOUNT_JSON")
     supply(package_name: ROTOR_ID, json_key_data: json, aab: File.join(ROOT, "build", "android", "Rotor.aab"),
