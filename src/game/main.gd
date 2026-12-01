@@ -49,6 +49,11 @@ func _ready() -> void:
 	if opts.has("open-all"):   # renders (store screenshots): every wing open
 		for w in Wings.ORDER:
 			SaveData.d["unlocked"][w] = maxi(int(SaveData.d["unlocked"].get(w, 1)), 101)
+		SaveData.d["announced"] = Wings.ORDER.duplicate()   # no "new wing" or intro cards over the shot
+		SaveData.d["intros"] = Wings.ORDER.duplicate()
+		SaveData.d["intro_seen"] = true
+		SaveData.d["analytics"] = 0
+		SaveData.d["analytics_v"] = Analytics.CONSENT_VERSION
 	if opts.has("treasures") and opts["treasures"] == "all":
 		SaveData.d["treasures"] = Wings.ORDER.duplicate()
 		SaveData.d["finales"] = Wings.ORDER.duplicate()
