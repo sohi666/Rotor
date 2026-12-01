@@ -11,3 +11,4 @@ addons/GameAnalytics/
 
 # raw store captures (scripts/store/shots.sh); the composed ones live in fastlane/
 store-screenshots/
+__pycache__/
