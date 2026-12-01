@@ -4,6 +4,8 @@ extends Node
 ##   --autoplay=SECONDS (plays the stored solution / cracks the safe)  --misses=N (safe)
 ##   --shot=PATH --shot-at=SECONDS --quit-at=SECONDS  --lang=en|fr  --fresh (ignore the save)
 ##   --vault-open (pretend the Montréal vault is open: treasure in the hall)
+##   --open-all (every wing open)  --treasures=all (every vault open, every treasure in the hall)
+##   --skins=id,id (Lockbox styles owned and worn)   (store screenshots: scripts/store/shots.sh)
 
 ## The wing being played (SaveData "wing"); see set_wing.
 var WING := "montreal"
@@ -44,6 +46,12 @@ func _ready() -> void:
 		_welcome = MigrateV1.run_once(opts["v1-db"])
 	elif not opts.has("fresh"):
 		_welcome = MigrateV1.run_once()
+	if opts.has("open-all"):   # renders (store screenshots): every wing open
+		for w in Wings.ORDER:
+			SaveData.d["unlocked"][w] = maxi(int(SaveData.d["unlocked"].get(w, 1)), 101)
+	if opts.has("treasures") and opts["treasures"] == "all":
+		SaveData.d["treasures"] = Wings.ORDER.duplicate()
+		SaveData.d["finales"] = Wings.ORDER.duplicate()
 	if opts.has("wing"):
 		SaveData.d["wing"] = opts["wing"]
 	WING = str(SaveData.d.get("wing", "montreal"))

@@ -36,6 +36,7 @@ func build(wing := "montreal") -> void:
 	camera.rotation.x = deg_to_rad(1.2)
 	add_child(camera)
 	camera.current = true
+	Fit.watch(camera, 34.0)   # tablets: keep the whole vault in frame
 
 
 func _environment(hdri: String) -> void:

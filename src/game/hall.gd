@@ -130,6 +130,7 @@ func build(treasures: Array) -> void:
 	camera.rotation.x = deg_to_rad(-10)
 	add_child(camera)
 	camera.current = true
+	Fit.watch(camera, 50.0)
 
 
 func _process(delta: float) -> void:

@@ -8,3 +8,6 @@ tools/.levels-cache/
 
 # GameAnalytics plugin: fetched by scripts/ci/install_gameanalytics.sh (iOS libraries ~100 MB)
 addons/GameAnalytics/
+
+# raw store captures (scripts/store/shots.sh); the composed ones live in fastlane/
+store-screenshots/
