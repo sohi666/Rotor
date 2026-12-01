@@ -170,7 +170,7 @@ def video(wing, play_avi, hall_avi, hook_at, play_from=0.3, play_len=10.0, hall_
           f"[1:a]atrim=0:{total},volume=0.75,afade=t=in:d=0.4,afade=t=out:st={total - 1.6}:d=1.6[m];"
           "[2:a]volume=1.1[s1];"
           f"[3:a]volume=1.1,adelay=5000|5000[s2];"
-          "[m][s1][s2]amix=inputs=3:normalize=0:duration=first[a]",
+          "[m][s1][s2]amix=inputs=3:normalize=0:duration=first,alimiter=limit=0.89:level=false[a]",
           "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", total,
           "-movflags", "+faststart", OUT / f"{wing}.mp4"])
     return OUT / f"{wing}.mp4"
