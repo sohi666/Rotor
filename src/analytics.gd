@@ -8,14 +8,15 @@ extends RefCounted
 ## card (Quebec Law 25 / GDPR). The choice lives in SaveData ("analytics": -1 not asked, 0 no,
 ## 1 yes; "analytics_v": the policy version it was given under) and can be changed in Settings.
 ## Every call is a no-op without consent, without the plugin (editor, CI, 32-bit Android) or with
-## empty keys, so the game never depends on it.
+## empty keys, so the game never depends on it. GameAnalytics games "Rotor" (iOS) and "Rotor"
+## (Android), studio Cibinc Games, created Nov 30, 2026.
 
 ## GameAnalytics -> game settings -> keys, one GA game per platform. Empty = statistics stay off
 ## (and the consent card is not shown): fill these only once the privacy page and the store
 ## privacy forms say the game can send statistics.
 const KEYS := {
-	"iOS": {"game": "", "secret": ""},
-	"Android": {"game": "", "secret": ""},
+	"iOS": {"game": "e58091cb5ecb9615be4594fad31d6879", "secret": "343ee9d0ae2c7e2868a670465b089e2f1a1b5616"},
+	"Android": {"game": "a698bde1c1cfb9e464568321c97e3ca0", "secret": "d681405ba3552c839cbfbafd85ac0a03e1d3166e"},
 }
 ## Bump when the privacy policy changes, so players answer again.
 const CONSENT_VERSION := 1
