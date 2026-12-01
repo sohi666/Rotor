@@ -1,5 +1,5 @@
 {
-  "platforms": "all",
+  "platforms": "android",
   "ios_build": "2023",
   "android_version_code": "2023",
   "automatic_release": true,

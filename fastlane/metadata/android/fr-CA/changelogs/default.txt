@@ -1,6 +1,6 @@
-Rotor 2.0 : Coffres du monde. Le jeu est entièrement refait en vraie 3D.
-• Six coffres légendaires, de Montréal au Caire, à Kyoto, Prague, Venise et Cusco, chacun avec sa salle, sa musique et son secret
-• 600 niveaux et six Grands Coffres avec des trésors pour votre nouvelle salle des trésors
-• Six rondes bonus, dont les nouveaux Tourbillon, Crochetage, Boîte à secret et Planétaire
-• Les indices fonctionnent maintenant où que vous en soyez
-• Vos niveaux, étoiles, pièces, styles et votre série de la Combinaison du jour 1.0 vous suivent
+Rotor 2.0 : Coffres du monde, entièrement refait en vraie 3D.
+• Six coffres légendaires, de Montréal à Cusco, chacun avec sa salle, sa musique et son secret
+• 600 niveaux et six Grands Coffres avec des trésors pour votre salle des trésors
+• Six rondes bonus, dont Tourbillon, Crochetage, Boîte à secret et Planétaire
+• Indices utilisables où que vous en soyez
+• Votre progression 1.0 vous suit

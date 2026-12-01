@@ -46,6 +46,8 @@ func _ready() -> void:
 		_welcome = MigrateV1.run_once(opts["v1-db"])
 	elif not opts.has("fresh"):
 		_welcome = MigrateV1.run_once()
+	if opts.has("no-music"):   # video recordings: sound effects only (the music is laid in later)
+		SaveData.d["settings"]["music"] = false
 	if opts.has("open-all"):   # renders (store screenshots): every wing open
 		for w in Wings.ORDER:
 			SaveData.d["unlocked"][w] = maxi(int(SaveData.d["unlocked"].get(w, 1)), 101)
