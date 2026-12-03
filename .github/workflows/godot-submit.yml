@@ -65,6 +65,7 @@ jobs:
         run: |
           echo "run=$(jq -r '.platforms | test("all|android")' submit.json)" >>"$GITHUB_OUTPUT"
           echo "code=$(jq -r '.android_version_code // ""' submit.json)" >>"$GITHUB_OUTPUT"
+          echo "listing_only=$(jq -r '.android_listing_only // false' submit.json)" >>"$GITHUB_OUTPUT"
       - uses: ruby/setup-ruby@v1
         if: steps.cfg.outputs.run == 'true'
         with:
@@ -75,10 +76,15 @@ jobs:
         env:
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
           VERSION_CODE: ${{ steps.cfg.outputs.code }}
+          LISTING_ONLY: ${{ steps.cfg.outputs.listing_only }}
         run: |
           set -o pipefail
           bundle exec fastlane android production 2>&1 | tee "$RUNNER_TEMP/supply.log"
-          scripts/notify.sh "Rotor Android 2.0 sent to Google review (production)" "New listing and screenshots are up. It goes live by itself when Google approves it." default rocket "https://play.google.com/console"
+          if [ "$LISTING_ONLY" = "true" ]; then
+            scripts/notify.sh "Rotor Play listing updated" "New store graphics and texts sent to Google review." default rocket "https://play.google.com/console"
+          else
+            scripts/notify.sh "Rotor Android sent to Google review (production)" "New listing and screenshots are up. It goes live by itself when Google approves it." default rocket "https://play.google.com/console"
+          fi
       - name: Notify failure
         if: failure()
         run: |
