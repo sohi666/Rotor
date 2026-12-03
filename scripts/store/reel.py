@@ -20,6 +20,10 @@ BODY = ROOT / "assets/fonts/JosefinSans[wght].ttf"
 W, H, FPS = 1080, 1920, 30
 END = 28.6
 MUSIC_STOP = 25.35          # the music ends here, on the vault-door hit
+# Levels (Sohrab, Dec 3: effects were too loud for the voice, music should be louder). v1 had music
+# 0.55 under a sidechain duck and effects 0.7 with none. Now both glide down around every line.
+MUSIC_VOL, FX_VOL = 0.85, 0.35
+MUSIC_UNDER_VOICE, FX_UNDER_VOICE = 0.3, 0.3
 IVORY, BRASS, BRASS_LIGHT = (246, 236, 214), (201, 151, 58), (236, 200, 124)
 
 # Video: (source clip or "art:<file>" or "end:a|b", clip in, clip out). Cut lengths add up to END.
@@ -132,6 +136,14 @@ def end_png(bg_frame, lang, stage, path):
     im.convert("RGB").save(path)
 
 
+def duck_expr(lines, floor, lead=0.15, tail=0.25):
+    """A volume expression that glides down to `floor` around every voice line and back up after
+    it (ffmpeg volume filter, eval=frame), so music and effects never sit on top of a word."""
+    w = "+".join(f"clip((t-{t0 - lead:.3f})/{lead},0,1)*clip(({t0 + (b - a) + tail:.3f}-t)/{tail},0,1)"
+                 for _, a, b, t0 in lines)
+    return f"1-{1 - floor}*min(1,{w})"
+
+
 def run(args):
     subprocess.run(["ffmpeg", "-v", "error", "-y"] + [str(a) for a in args], check=True)
 
@@ -187,20 +199,24 @@ def build(clips: Path, voice: Path, out: Path, lang: str, starts: dict):
         run([*ins, "-filter_complex", ";".join(chain), "-map", last, *enc, work / "video_caps.mp4"])
     else:
         (work / "video_caps.mp4").write_bytes((work / "video.mp4").read_bytes())
-    # 3. audio: voice, music (ducked, stops on the door hit), the clips' own sound effects
+    # 3. audio: voice on top; music under it; the clips' sound effects on one bus that drops well
+    #    below the voice whenever it speaks (they must never cover a word); the music stops on the
+    #    vault-door hit before the last line. Levels: Sohrab, Dec 3 (effects down, music up).
     ins = ["-i", voice, "-i", ROOT / "assets/music/cairo.ogg", "-i", ROOT / "assets/sfx/safeopen.wav"]
-    flt = [f"[1:a]atrim=0:{MUSIC_STOP},volume=0.55,afade=t=in:d=0.3,afade=t=out:st={MUSIC_STOP - 0.35}:d=0.35,apad=whole_dur={END}[mus]",
-           "[0:a]asplit=2[vo][key]",
-           "[mus][key]sidechaincompress=threshold=0.03:ratio=6:attack=15:release=250[duck]",
-           f"[2:a]volume=1.4,adelay={int((MUSIC_STOP - 0.12) * 1000)}|{int((MUSIC_STOP - 0.12) * 1000)}[hit]"]
-    labels = ["[vo]", "[duck]", "[hit]"]
+    hit_ms = int((MUSIC_STOP - 0.12) * 1000)
+    flt = [f"[1:a]atrim=0:{MUSIC_STOP},volume={MUSIC_VOL},afade=t=in:d=0.3,afade=t=out:st={MUSIC_STOP - 0.35}:d=0.35,apad=whole_dur={END}[mus]",
+           f"[mus]volume='{duck_expr(VOICE_EN, MUSIC_UNDER_VOICE)}':eval=frame[duck]",
+           f"[2:a]volume=1.0,adelay={hit_ms}|{hit_ms},apad=whole_dur={END}[hit]"]
+    fx = []
     for j, (src, a, raw, rt, speed) in enumerate(sfx):
         ins += ["-ss", a, "-t", raw, "-i", clips / f"{src}.avi"]
         ms = int(rt * 1000)
         length = raw / speed
-        flt.append(f"[{3 + j}:a]atempo={speed},volume=0.7,afade=t=in:d=0.03,afade=t=out:st={max(0, length - 0.06)}:d=0.06,adelay={ms}|{ms}[s{j}]")
-        labels.append(f"[s{j}]")
-    flt.append("".join(labels) + f"amix=inputs={len(labels)}:normalize=0:duration=longest,atrim=0:{END},"
+        flt.append(f"[{3 + j}:a]atempo={speed},afade=t=in:d=0.03,afade=t=out:st={max(0, length - 0.06)}:d=0.06,adelay={ms}|{ms}[s{j}]")
+        fx.append(f"[s{j}]")
+    flt.append("".join(fx) + f"amix=inputs={len(fx)}:normalize=0:duration=longest,apad=whole_dur={END},volume={FX_VOL},"
+               f"volume='{duck_expr(VOICE_EN, FX_UNDER_VOICE)}':eval=frame[fxd]")
+    flt.append(f"[0:a][duck][hit][fxd]amix=inputs=4:normalize=0:duration=longest,atrim=0:{END},"
                "loudnorm=I=-14:TP=-1.5:LRA=9,alimiter=limit=0.84:level=false[a]")
     run([*ins, "-filter_complex", ";".join(flt), "-map", "[a]", "-ar", "48000", "-ac", "2", work / "audio.wav"])
     # 4. mux
