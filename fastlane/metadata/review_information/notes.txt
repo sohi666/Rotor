@@ -1,5 +1,7 @@
-ROTOR 2.0 (WORLD VAULTS)
-Version 2.0 is a full rebuild of Rotor: Daily Lock in the Godot engine, with real 3D vaults. It replaces version 1.0 in this same App Store record. Players of 1.0 keep their progress: on first launch, 2.0 reads 1.0's own save file from the app's container and shows a welcome card with what came along.
+ROTOR: WORLD VAULTS 2.0.1
+Version 2.0.1 renames the app from "Rotor: Daily Lock" to "Rotor: World Vaults" (French: "Rotor : Coffres du monde"), after the game's six vaults. The Daily Lock remains a feature inside the game. It also makes the download smaller (store screenshots had been packed into the app by mistake); gameplay is unchanged from 2.0.0.
+
+Version 2.0 was a full rebuild of Rotor in the Godot engine, with real 3D vaults. It replaced version 1.0 in this same App Store record. Players of 1.0 keep their progress: on first launch, 2.0 reads 1.0's own save file from the app's container and shows a welcome card with what came along.
 
 1. PURPOSE AND AUDIENCE
 A single-player logic puzzle for teens and adults. Each level is a vault dial made of concentric rings: the player turns the rings so coloured marbles line up on every spoke. Six themed "wings" (Montreal, Cairo, Kyoto, Prague, Venice, Cusco) each add one twist; 600 levels are proven solvable by a solver. It works offline.

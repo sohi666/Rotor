@@ -1,6 +1,3 @@
-Rotor 2.0 : Coffres du monde, entièrement refait en vraie 3D.
-• Six coffres légendaires, de Montréal à Cusco, chacun avec sa salle, sa musique et son secret
-• 600 niveaux et six Grands Coffres avec des trésors pour votre salle des trésors
-• Six rondes bonus, dont Tourbillon, Crochetage, Boîte à secret et Planétaire
-• Indices utilisables où que vous en soyez
-• Votre progression 1.0 vous suit
+Rotor change de nom : Rotor : Coffres du monde, comme ses six coffres légendaires, de Montréal à Cusco. La Combinaison du jour est toujours là, avec un nouveau cadenas chaque jour.
+• Téléchargement plus léger
+• Petites corrections
