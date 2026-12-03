@@ -155,6 +155,23 @@ func _unhandled_input(event: InputEvent) -> void:
 				go(index + (1 if dx < 0 else -1))
 
 
+## Renders (ad reel): one smooth pan from the first exhibit to the last; the card under the
+## exhibits always names the one nearest the camera.
+func tour(seconds: float) -> void:
+	camera.position.x = 0.0
+	var tw := create_tween()
+	tw.tween_method(_tour_step, 0.0, (WINGS.size() - 1) * SPACING, seconds).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
+
+func _tour_step(x: float) -> void:
+	camera.position.x = x
+	var i := clampi(int(round(x / SPACING)), 0, WINGS.size() - 1)
+	if i != index:
+		index = i
+		_spin = _exhibits.get(index)
+		focus_changed.emit(i)
+
+
 func go(i: int) -> void:
 	index = clampi(i, 0, WINGS.size() - 1)
 	_spin = _exhibits.get(index)   # the exhibit in front of you turns slowly

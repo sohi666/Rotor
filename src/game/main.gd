@@ -5,6 +5,7 @@ extends Node
 ##   --shot=PATH --shot-at=SECONDS --quit-at=SECONDS  --lang=en|fr  --fresh (ignore the save)
 ##   --vault-open (pretend the Montréal vault is open: treasure in the hall)
 ##   --open-all (every wing open)  --treasures=all (every vault open, every treasure in the hall)
+##   --finale-k=N (Grand Vault starts at lock N+1)  --hall-tour=SECONDS (pan past every exhibit)
 ##   --skins=id,id (Lockbox styles owned and worn)   (store screenshots: scripts/store/shots.sh)
 
 ## The wing being played (SaveData "wing"); see set_wing.
@@ -654,7 +655,7 @@ func _on_safe_opened(tier: String, rewards: Array) -> void:
 
 func start_finale() -> void:
 	mode = "finale"
-	finale_k = 0
+	finale_k = clampi(int(opts.get("finale-k", 0)), 0, 2)   # renders: start at a later lock
 	_use_vault()
 	safe.set_process_unhandled_input(false)
 	play.set_process_unhandled_input(true)
@@ -728,6 +729,8 @@ func show_hall() -> void:
 	_on_hall_focus(0)
 	if opts.has("hall-focus"):
 		hall.go(int(opts["hall-focus"]))
+	if opts.has("hall-tour"):   # renders: one slow pan past every exhibit
+		hall.tour(float(opts["hall-tour"]))
 
 
 func _on_hall_focus(i: int) -> void:
