@@ -1,5 +1,7 @@
-ROTOR: WORLD VAULTS 2.0.1
-Version 2.0.1 renames the app from "Rotor: Daily Lock" to "Rotor: World Vaults" (French: "Rotor : Coffres du monde"), after the game's six vaults. The Daily Lock remains a feature inside the game. It also makes the download smaller (store screenshots had been packed into the app by mistake); gameplay is unchanged from 2.0.0.
+ROTOR: WORLD VAULTS 2.1.0
+Version 2.1.0 adds a light story: Lucie, a young locksmith in 1927 Montréal, and Tic, her grandfather's clockwork cat, follow his notebook through the six vaults. It is told with short illustrated chapter cards (when a wing opens and at its Grand Vault), a portrait of Lucie and Tic on the level screen with one-line reactions, and "Grandpa's Notebook" on the home screen (a page every 10 levels). Players keep all progress; players from earlier versions see a one-time "Previously…" card. Gameplay, data use and everything else are unchanged from 2.0.1.
+
+To see the story quickly: Home > Play shows Chapter 1 on a fresh install; Hint on a level shows Tic listening; the book button in the home top bar opens the notebook. The tester card below opens every wing (each wing's chapter card shows on its first visit).
 
 Version 2.0 was a full rebuild of Rotor in the Godot engine, with real 3D vaults. It replaced version 1.0 in this same App Store record. Players of 1.0 keep their progress: on first launch, 2.0 reads 1.0's own save file from the app's container and shows a welcome card with what came along.
 
@@ -24,6 +26,6 @@ GameAnalytics only, and only after consent (see above). The privacy policy and t
 The same features and content in every region. The interface is in English or French.
 
 6. THIRD-PARTY MATERIAL
-Fonts Limelight and Josefin Sans (SIL Open Font License), Lucide icons (ISC License), Poly Haven textures and lighting (CC0), instrument sounds from the FluidR3 GM sound bank by Frank Wen (MIT License); credited in Settings. Music and wing pictures were made for this game. Everything else is our own.
+Fonts Limelight and Josefin Sans (SIL Open Font License), Lucide icons (ISC License), Poly Haven textures and lighting (CC0), instrument sounds from the FluidR3 GM sound bank by Frank Wen (MIT License); credited in Settings. Music, wing pictures and story illustrations were made for this game. Everything else is our own.
 
 Contact: support@cibinc.ca
