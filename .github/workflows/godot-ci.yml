@@ -33,6 +33,8 @@ jobs:
         run: $GODOT_BIN --headless --script tests/test_migrate.gd
       - name: Screens never touch UI from a closed screen (iOS crash, build 2017)
         run: $GODOT_BIN --headless --script tests/test_ui_flow.gd
+      - name: The story, played by touch (chapters, Lucie and Tic, Tic's hint, notebook) and its layout on six phones
+        run: $GODOT_BIN --headless --script tests/test_story.gd
       - name: Star chests, daily key, Lockbox (and their 1.0 carry-over)
         run: $GODOT_BIN --headless --script tests/test_rewards.gd
       - name: Sand settles the same in the game and the level factory

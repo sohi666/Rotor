@@ -25,6 +25,8 @@ static func defaults() -> Dictionary:
 		"analytics": -1,                  # statistics: -1 not asked, 0 declined, 1 allowed (Analytics)
 		"analytics_v": 0,                 # Analytics.CONSENT_VERSION the answer was given under
 		"intro_seen": false,
+		"story_seen": false,              # the story (2.1): new players meet it in Chapter 1, others get "Previously…"
+		"pages_seen": 0,                  # notebook pages the player has looked at (the home badge counts the rest)
 		"daily": {},                      # "YYYY-MM-DD" -> {won, turns, par, clears}
 		"streak": {"current": 0, "best": 0, "lastDate": null},
 	}.merged(Rewards.defaults())

@@ -1,6 +1,6 @@
 extends Node
 ## Rotor 2.0 flow. Test hooks (after --):
-##   --scene=home|play|map|safe|spin|rush|pick|finale|hall|settings|intro  --replay (bonus at 30%)  --level=N  --unlock=N (not saved)
+##   --scene=home|play|map|safe|spin|rush|pick|finale|hall|settings|intro|notebook|chapter|previously|win|say  --replay (bonus at 30%)  --level=N  --unlock=N (not saved)
 ##   --autoplay=SECONDS (plays the stored solution / cracks the safe)  --misses=N (safe)
 ##   --shot=PATH --shot-at=SECONDS --quit-at=SECONDS  --lang=en|fr  --fresh (ignore the save)
 ##   --vault-open (pretend the Montréal vault is open: treasure in the hall)
@@ -145,6 +145,22 @@ func _ready() -> void:
 			ui.show_wing_intro()
 		"daily":
 			start_daily()
+		"notebook":
+			show_home()
+			_on_action("notebook", null)
+		"chapter":   # a chapter card: --scene=chapter --part=open|vault
+			ui.show_chapter(WING, str(opts.get("part", "open")), "home", T.s("story_continue"))
+		"previously":
+			SaveData.d["intro_seen"] = true
+			SaveData.d["story_seen"] = false
+			show_home()
+		"win":   # the win card with Lucie's line and a page: --scene=win --level=10
+			start_level(level)
+			ui.win_card(3, 5, 5, 30, false, Story.react("page", 0), level / 10)
+		"say":
+			start_level(level)
+			ui.say("joy", Story.react("perfect", 0)[1], 30.0)
+			ui.tic_react("listen")
 		"tester":
 			show_home()
 			ui.show_tester()
@@ -241,6 +257,9 @@ func show_home() -> void:
 		ui.welcome_card(_welcome)
 		_welcome = {}
 		return
+	if SaveData.d.get("intro_seen", false) and not SaveData.d.get("story_seen", false):
+		ui.previously_card()   # players from before the story: what they missed, once
+		return
 	if Analytics.needs_consent() and SaveData.d.get("intro_seen", false) and not _consent_asked:
 		_consent_asked = true   # once a launch; the answer is kept (Settings can change it)
 		ui.consent_card()
@@ -279,9 +298,16 @@ func start_level(n: int) -> void:
 	ui.show_hud(T.s("level_n", level), T.s("wing_" + WING), int(def["par"]), int(def["budget"]), int(SaveData.d["undos"]), int(SaveData.d["hints"]))
 	_on_changed()
 	_tutorial(def)
+	_starts += 1
+	if _starts == 1 or _starts % 5 == 0:
+		var r := Story.react("start", _line_seed + _starts)
+		ui.say(r[0], r[1])
 	Analytics.level_start("level", WING, "L%03d" % level)
 	if opts.has("autoplay") and mode == "play":
 		play.autoplay(float(opts["autoplay"]))
+
+
+var _starts := 0   # levels started this session (Lucie greets the first, then every fifth)
 
 
 func _tutorial(def: Dictionary) -> void:
@@ -348,20 +374,45 @@ func _on_won(turns: int) -> void:
 	for i in 3:
 		Fx.shard_firework(vault, Vector3(randf_range(-0.9, 0.9), randf_range(0.2, 1.4), 0.6), Dial.PIN_COLORS[randi() % 6], 0.35)
 	ui.update_coins()
+	# the story: a notebook page every ten levels, and now and then a word from Lucie
+	var page := level / 10 if res["first"] and level % 10 == 0 and Story.NOTES.has(WING) else 0
+	var react := _reaction(int(res["stars"]), turns, int(def["par"]), page > 0)
+	if int(res["stars"]) == 3:
+		ui.tic_react("happy")
 	await get_tree().create_timer(0.9).timeout
-	ui.win_card(int(res["stars"]), turns, int(def["par"]), int(res["coins"]), def.get("master", false))
+	ui.win_card(int(res["stars"]), turns, int(def["par"]), int(res["coins"]), def.get("master", false), react, page)
 	_pending_first = res["first"]
 
 
 var _pending_first := false
 var _consent_asked := false
+var _quiet := 0          # wins since Lucie last said something (she speaks every few levels, not every one)
+var _line_seed := randi()
+
+
+## Lucie's line on the win card: [face, line], or [] to stay quiet this time.
+func _reaction(stars: int, turns: int, par: int, page: bool) -> Array:
+	_line_seed += 1
+	var kind := ""
+	if page:
+		kind = "page"
+	elif stars == 3 and turns <= par and _quiet >= 1:
+		kind = "perfect"
+	elif _quiet >= 3:
+		kind = "three" if stars == 3 else "win"
+	if kind == "":
+		_quiet += 1
+		return []
+	_quiet = 0
+	return Story.react(kind, _line_seed)
 
 
 func _on_failed() -> void:
 	if mode == "play":
 		Analytics.level_failed("level", WING, "L%03d" % level)
 	Sfx.play("deny")
-	ui.out_card()
+	_line_seed += 1
+	ui.out_card(Story.react("fail", _line_seed) if _line_seed % 2 == 0 else [])
 
 
 func _next_after_level() -> void:
@@ -708,8 +759,12 @@ func _finale_lock_open() -> void:
 		SaveData.d["treasures"].append(WING)
 	SaveData.d["coins"] = int(SaveData.d["coins"]) + 250
 	SaveData.save()
-	await get_tree().create_timer(1.2).timeout
-	ui.treasure_card()
+	await get_tree().create_timer(1.6).timeout
+	if Story.CHAPTERS.has(WING):
+		await ui.fade_out(0.5)
+		ui.show_chapter(WING, "vault", "vault_story_done", T.s("story_continue"))
+	else:
+		ui.treasure_card()
 
 
 # ------------------------------------------------------------------------------------ hall
@@ -779,6 +834,33 @@ func _on_action(name: String, arg: Variant) -> void:
 			show_home()
 			if not _intro_seen(WING):
 				ui.show_wing_intro()
+		"vault_story_done":
+			ui.clear()
+			ui.treasure_card()
+		"lucie":
+			_line_seed += 1
+			var r := Story.react("start", _line_seed)
+			ui.say(r[0], r[1])
+		"tic":
+			ui.tic_react("happy")
+			Sfx.play("notch2", -4.0, 1.4)
+			Sfx.buzz("tick")
+		"notebook":
+			ui.close_card()
+			mode = "notebook"
+			SaveData.d["pages_seen"] = Story.pages_earned_all()
+			SaveData.save()
+			ui.show_notebook()
+		"notebook_close":
+			show_home()
+		"note_prev", "note_next":
+			Sfx.play("tap")
+			ui.notebook_turn(-1 if name == "note_prev" else 1)
+		"story_ok":
+			ui.close_card()
+			SaveData.d["story_seen"] = true
+			SaveData.save()
+			show_home()
 		"wing_stay":
 			ui.close_card()
 			if _stay_level > 0:
@@ -795,6 +877,7 @@ func _on_action(name: String, arg: Variant) -> void:
 				seen.append(WING)
 			SaveData.d["intros"] = seen
 			SaveData.d["intro_seen"] = true
+			SaveData.d["story_seen"] = true
 			SaveData.save()
 			Sfx.play("key")
 			await ui.fade_out(0.45)
@@ -912,6 +995,7 @@ func _on_action(name: String, arg: Variant) -> void:
 					toast(T.s("need_coins"))
 					return
 				paid = "coins"
+			ui.tic_react("listen")
 			var text: String = await play.hint()
 			if text == "":
 				return
@@ -920,7 +1004,7 @@ func _on_action(name: String, arg: Variant) -> void:
 			else:
 				SaveData.d["hints"] = int(SaveData.d["hints"]) - 1
 			SaveData.save()
-			toast(text)
+			toast(T.s("tic_listens") + " " + text)
 			ui.set_boosters(int(SaveData.d["undos"]), int(SaveData.d["hints"]))
 			ui.update_coins()
 		"next":

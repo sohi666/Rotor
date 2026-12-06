@@ -79,6 +79,16 @@ card (--card=KIND: a bonus offer). --replay plays a bonus at the replay share. H
 - Music: `assets/music/montreal.ogg` is an ElevenLabs jazz loop (Cargo Swing's audio.yml on the
   dodo-planet repo, ids rotor_mtl_* in its tools/audio/plan.json; candidates on its audio-candidates
   branch). tools/music/montreal.py (FluidR3) is the retired first track.
+- The story (2.1, `src/story.gd`, project doc rotor/STORY.md): Lucie Lacroix and Tic, Émile's notebook.
+  Chapter cards (`Ui.show_chapter`: painted scene in assets/story/<wing>_open|vault.jpg, lossy WebP
+  import) replace the wing intro and follow the Grand Vault reveal (then the treasure card). Lucie and
+  Tic sit in the level screen's bottom bar (`medal()` takes a res:// portrait); `Ui.say` = Lucie's
+  bubble, `Ui.tic_react` = Tic (listen on Hint, happy on 3 stars or a tap; taps cost nothing). Win/out
+  cards carry Lucie's line every few levels (`Main._reaction`). Notebook: a page per 10 levels
+  (`Story.page_earned` = level 10·k solved), home medal with a new-page badge (SaveData pages_seen),
+  `Ui.NoteDial` sketches the level's dial. Players from before 2.1 get "Previously…" once
+  (SaveData story_seen). Hooks: --scene=notebook|chapter (--part=open|vault)|previously|win|say.
+  tests/test_story.gd plays all of it with injected touches, a monkey, and layouts on six phones.
 - `src/ui/ui.gd` every 2D screen. `deco.gd` the Art Deco kit drawn as SVG (DPITexture, sharp at any
   density): brass medallions, ivory cards in brass frames, green enamel buttons, switches, chips.
   `icons.gd` Lucide icons (ISC) embedded as SVG strings. FontVariation axes need the int tag

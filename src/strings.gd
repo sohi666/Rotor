@@ -3,6 +3,13 @@ extends RefCounted
 ## English first, French second. T.s("key") or T.s("key", [args]).
 
 const EN := {
+	"notebook": "Grandpa’s Notebook",
+	"page_n": "Page %d of %d",
+	"page_locked": "Solve level %d of %s to find this page.",
+	"new_page": "Notebook page %d found",
+	"tic_listens": "Tic listens…",
+	"story_continue": "Continue",
+	"story_read": "Open the notebook",
 	"title": "ROTOR",
 	"subtitle": "World Vaults",
 	"play": "Play",
@@ -189,6 +196,13 @@ const EN := {
 }
 
 const FR := {
+	"notebook": "Le carnet de grand-papa",
+	"page_n": "Page %d sur %d",
+	"page_locked": "Réussis le niveau %d de %s pour trouver cette page.",
+	"new_page": "Page %d du carnet trouvée",
+	"tic_listens": "Tic écoute…",
+	"story_continue": "Continuer",
+	"story_read": "Ouvrir le carnet",
 	"title": "ROTOR",
 	"subtitle": "Coffres du monde",
 	"play": "Jouer",

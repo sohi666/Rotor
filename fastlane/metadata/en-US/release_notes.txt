@@ -1,3 +1,5 @@
-Rotor has a new name: Rotor: World Vaults, after its six legendary vaults from Montréal to Cusco. The Daily Lock is still here, with a new lock every day.
-• A smaller download
-• Small fixes
+New: the story. Montréal, 1927: the great locksmith Émile Lacroix has vanished. Follow his granddaughter Lucie and Tic, his clockwork cat, through six legendary vaults.
+• Lucie reacts to your best cracks, and Tic listens for the tumblers when you ask for a hint
+• Grandpa’s Notebook: a new page every ten levels, sketched from a dial you opened
+• A painted chapter for every vault
+Your progress carries over.
