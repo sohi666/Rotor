@@ -305,6 +305,8 @@ func start_level(n: int) -> void:
 	Analytics.level_start("level", WING, "L%03d" % level)
 	if opts.has("autoplay") and mode == "play":
 		play.autoplay(float(opts["autoplay"]))
+	if opts.has("hint-at") and mode == "play":   # reels: press Hint after S seconds (Tic listens)
+		get_tree().create_timer(float(opts["hint-at"])).timeout.connect(func(): _on_action("hint", null), CONNECT_ONE_SHOT)
 
 
 var _starts := 0   # levels started this session (Lucie greets the first, then every fifth)

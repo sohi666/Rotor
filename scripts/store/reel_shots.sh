@@ -9,6 +9,7 @@ OUT=$1; shift
 mkdir -p "$OUT"
 declare -A SHOT=(
   [hook]="--wing=montreal --scene=play --level=14 --unlock=15 --autoplay=1.0 --quit-at=6.5"
+  [hint]="--wing=montreal --scene=play --level=12 --unlock=13 --hint-at=0.8 --quit-at=5"
   [finale]="--wing=montreal --scene=finale --finale-k=2 --autoplay=0.8 --quit-at=13"
   [cairo]="--wing=cairo --scene=play --level=14 --unlock=15 --autoplay=1.0 --quit-at=6"
   [kyoto]="--wing=kyoto --scene=play --level=14 --unlock=15 --autoplay=1.0 --quit-at=6"
