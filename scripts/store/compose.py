@@ -21,7 +21,7 @@ IVORY, BRASS, BRASS_LIGHT = (246, 236, 214), (201, 151, 58), (232, 196, 120)
 
 # Store order: the first three are what most people see in search results.
 SHOTS = [
-    ("01-vault", "Turn the rings.\nOpen the vault.", "Tournez les anneaux.\nOuvrez le coffre."),
+    ("01-vault", "Can you open\nthe vault?", "Saurez-vous\nouvrir le coffre ?"),  # the Shorts' hook (Grow, Dec 7)
     ("02-wings", "Six legendary vaults\naround the world", "Six coffres légendaires\nautour du monde"),
     ("03-twists", "Every vault has\nits own twist", "Chaque coffre a\nson propre secret"),
     ("04-safe", "Crack safes\nby feel", "Ouvrez des coffres-forts\nau toucher"),
