@@ -10,12 +10,13 @@ declare -A RES=([iphone69]=1080x2340 [ipad13]=1560x2080 [android]=1080x1920)
 # name | game arguments | seconds before the capture
 SHOTS=(
   "01-vault|--wing=montreal --scene=play --level=40 --unlock=41|3"
-  "02-wings|--open-all --wing=kyoto --unlock=31|3"
-  "03-twists|--open-all --wing=cusco --scene=play --level=25 --unlock=26|3"
-  "04-safe|--open-all --wing=venice --scene=safe|3"
-  "05-bonus|--open-all --wing=prague --scene=orrery|2.5"
+  "02-story|--wing=montreal --scene=chapter --part=open|7"
+  "03-wings|--open-all --wing=kyoto --unlock=31|3"
+  "04-twists|--open-all --wing=cusco --scene=play --level=25 --unlock=26|3"
+  "05-safe|--open-all --wing=venice --scene=safe|3"
   "06-hall|--treasures=all --scene=hall --hall-focus=1|3.5"
-  "07-daily|--open-all --wing=cairo --scene=daily|3"
+  "07-notebook|--wing=montreal --scene=notebook --unlock=41|3"
+  "08-daily|--open-all --wing=cairo --scene=daily|3"
 )
 for dev in "${@:-iphone69 ipad13 android}"; do
   for dev1 in $dev; do

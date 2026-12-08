@@ -1,5 +1,8 @@
 Rotor is a tactile vault-cracking puzzle. Turn the brass rings of a real 3D vault dial, notch by notch, until marbles of one colour line up on a spoke. Click! The spoke opens and the marbles burst. Clear the whole dial to open the vault.
 
+NEW: THE STORY
+Montréal, 1927. The great locksmith Émile Lacroix has vanished. Follow his granddaughter Lucie and Tic, his clockwork cat, from vault to vault. Tic listens for the tumblers when you ask for a hint, and every ten levels you find a page of Grandpa’s notebook.
+
 SIX LEGENDARY VAULTS
 Travel from a 1920s bank in snowy Montréal to a pharaoh's tomb in Cairo, a merchant's puzzle-box storehouse in Kyoto, the astronomical clock of Prague, a hall of mirrors in Venice and the Inca temple of the sun in Cusco. Each vault has its own room, music, story and twist:
 • Cairo: marbles roll like sand after every clear, and new lines cascade

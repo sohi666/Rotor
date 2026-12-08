@@ -1,5 +1,8 @@
 Rotor est un casse-tête tactile où l’on ouvre des coffres-forts. Tournez les anneaux de laiton d’un vrai cadran en 3D, cran par cran, jusqu’à aligner des billes d’une même couleur sur un rayon. Clic ! Le rayon s’ouvre et les billes éclatent. Videz tout le cadran pour ouvrir le coffre.
 
+NOUVEAU : L’HISTOIRE
+Montréal, 1927. Le grand serrurier Émile Lacroix a disparu. Suivez sa petite-fille Lucie et Tic, son chat mécanique, de coffre en coffre. Tic écoute les barillets quand vous demandez un indice, et tous les dix niveaux, vous trouvez une page du carnet de grand-papa.
+
 SIX COFFRES LÉGENDAIRES
 Voyagez d’une banque des années 1920 dans le Vieux-Montréal enneigé au tombeau d’un pharaon au Caire, à l’entrepôt-casse-tête d’un marchand de Kyoto, à l’horloge astronomique de Prague, à une galerie des glaces à Venise et au temple du soleil inca à Cusco. Chaque coffre a sa salle, sa musique, son histoire et son secret :
 • Le Caire : les billes roulent comme du sable après chaque rayon ouvert, et de nouvelles lignes s’enchaînent

@@ -20,14 +20,15 @@ TOP, BOTTOM = (46, 26, 16), (12, 8, 6)          # dark walnut to near black
 IVORY, BRASS, BRASS_LIGHT = (246, 236, 214), (201, 151, 58), (232, 196, 120)
 
 # Store order: the first three are what most people see in search results.
-SHOTS = [
+SHOTS = [  # 8 at most: Play's limit (2.1.1, Dec 7: the story shows in 02 and 07)
     ("01-vault", "Can you open\nthe vault?", "Saurez-vous\nouvrir le coffre ?"),  # the Shorts' hook (Grow, Dec 7)
-    ("02-wings", "Six legendary vaults\naround the world", "Six coffres légendaires\nautour du monde"),
-    ("03-twists", "Every vault has\nits own twist", "Chaque coffre a\nson propre secret"),
-    ("04-safe", "Crack safes\nby feel", "Ouvrez des coffres-forts\nau toucher"),
-    ("05-bonus", "Six bonus rounds\nyou can't lose", "Six rondes bonus\nsans jamais perdre"),
+    ("02-story", "Follow Lucie\nand Tic", "Suivez Lucie\net Tic"),
+    ("03-wings", "Six legendary vaults\naround the world", "Six coffres légendaires\nautour du monde"),
+    ("04-twists", "Every vault has\nits own twist", "Chaque coffre a\nson propre secret"),
+    ("05-safe", "Crack safes\nby feel", "Ouvrez des coffres-forts\nau toucher"),
     ("06-hall", "Fill your\nTreasure Hall", "Remplissez votre\nsalle des trésors"),
-    ("07-daily", "A new lock\nevery day", "Une nouvelle serrure\nchaque jour"),
+    ("07-notebook", "Find every page of\nGrandpa's notebook", "Trouvez chaque page\ndu carnet de grand-papa"),
+    ("08-daily", "A new lock\nevery day", "Une nouvelle serrure\nchaque jour"),
 ]
 
 # canvas size, screen width, caption font size, caption top margin, bottom margin
