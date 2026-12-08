@@ -49,7 +49,7 @@ jobs:
         run: |
           set -o pipefail
           bundle exec fastlane ios submit_review 2>&1 | tee "$RUNNER_TEMP/deliver.log"
-          scripts/notify.sh "Rotor iOS ${{ steps.cfg.outputs.version }} (${{ steps.cfg.outputs.build }}) submitted for App Review" "New texts and screenshots are up. It goes live by itself when Apple approves it." default rocket "https://appstoreconnect.apple.com/apps"
+          scripts/notify.sh "Rotor iOS ${{ steps.cfg.outputs.version }} (${{ steps.cfg.outputs.build }}) submitted for App Review" "New texts and screenshots are up. ${{ steps.cfg.outputs.auto == 'false' && 'Manual release: after Apple approves it, press Release this version in App Store Connect.' || 'It goes live by itself when Apple approves it.' }}" default rocket "https://appstoreconnect.apple.com/apps"
       - name: Notify failure
         if: failure()
         run: |
