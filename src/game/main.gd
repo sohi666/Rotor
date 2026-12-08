@@ -55,6 +55,7 @@ func _ready() -> void:
 		SaveData.d["announced"] = Wings.ORDER.duplicate()   # no "new wing" or intro cards over the shot
 		SaveData.d["intros"] = Wings.ORDER.duplicate()
 		SaveData.d["intro_seen"] = true
+		SaveData.d["story_seen"] = true   # renders: no "Previously…" card over the home screen
 		SaveData.d["analytics"] = 0
 		SaveData.d["analytics_v"] = Analytics.CONSENT_VERSION
 	if opts.has("treasures") and opts["treasures"] == "all":

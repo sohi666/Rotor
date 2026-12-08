@@ -1,8 +1,8 @@
 {
   "platforms": "all",
-  "ios_build": "2025",
+  "ios_build": "2026",
   "android_version_code": "2025",
-  "automatic_release": true,
+  "automatic_release": false,
   "note": "Set ios_build (and android_version_code if not the newest internal build), then: git push -f origin HEAD:godot-submit",
-  "android_listing_only": false
+  "android_listing_only": true
 }

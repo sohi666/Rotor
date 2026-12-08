@@ -1,4 +1,6 @@
-ROTOR: WORLD VAULTS 2.1.0
+ROTOR: WORLD VAULTS 2.1.1
+Version 2.1.1 contains the same game as 2.1.0 (approved Dec 7); only the version number, the store screenshots and the store text changed, so the screenshots show the story that 2.1.0 added.
+
 Version 2.1.0 adds a light story: Lucie, a young locksmith in 1927 Montréal, and Tic, her grandfather's clockwork cat, follow his notebook through the six vaults. It is told with short illustrated chapter cards (when a wing opens and at its Grand Vault), a portrait of Lucie and Tic on the level screen with one-line reactions, and "Grandpa's Notebook" on the home screen (a page every 10 levels). Players keep all progress; players from earlier versions see a one-time "Previously…" card. Gameplay, data use and everything else are unchanged from 2.0.1.
 
 To see the story quickly: Home > Play shows Chapter 1 on a fresh install; Hint on a level shows Tic listening; the book button in the home top bar opens the notebook. The tester card below opens every wing (each wing's chapter card shows on its first visit).
