@@ -106,6 +106,9 @@ jobs:
         env:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
         run: node scripts/ci/eas_credentials.mjs android
+      - name: Native libraries cover every Android architecture
+        run: scripts/ci/check_android_abis.sh
+
       - name: Export the .aab
         run: |
           # Godot passes one password for the store and the key; EAS keys have their own.
