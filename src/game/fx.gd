@@ -51,7 +51,7 @@ static func soft_texture() -> Texture2D:
 	return t
 
 
-## Built-in billboard material (vertex colour x texture). A custom particle shader showed plain
+## Built-in material (vertex colour x texture; the quads face the camera from Burst). A custom particle shader showed plain
 ## squares for its first frames on the Compatibility renderer (Android, test renders).
 static func _material(kind: String, glow := false) -> Material:
 	var key := kind + ("+" if glow else "")
@@ -63,8 +63,6 @@ static func _material(kind: String, glow := false) -> Material:
 	m.albedo_texture = star_texture() if kind == "star" else soft_texture()
 	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	m.blend_mode = BaseMaterial3D.BLEND_MODE_ADD if glow else BaseMaterial3D.BLEND_MODE_MIX
-	m.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
-	m.billboard_keep_scale = true
 	m.cull_mode = BaseMaterial3D.CULL_DISABLED
 	m.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
 	m.shadow_to_opacity = false
@@ -72,9 +70,12 @@ static func _material(kind: String, glow := false) -> Material:
 	return m
 
 
-## A tiny particle system on a MultiMesh: billboards in world space, sized and faded
-## over their life. (Engine particles drew stray black quads on some renderers.)
-class Burst extends MultiMeshInstance3D:
+## A tiny particle system: camera-facing quads (or copies of a small mesh) in world space,
+## sized and faded over their life. The CPU rebuilds one ArrayMesh with plain vertex colours
+## every frame. No MultiMesh (Dec 24, 2026): on Android's Compatibility renderer a MultiMesh's
+## per-instance data came out as solid green and black blobs on a Pixel 11 (the renderer packs
+## instance colours into half floats); engine particles had drawn stray black quads there before.
+class Burst extends MeshInstance3D:
 	var emitting := false
 	var rate := 0.0              # particles per second while emitting
 	var emitter: Node3D          # follow this node (with `offset`) when set
@@ -99,31 +100,45 @@ class Burst extends MultiMeshInstance3D:
 	var _alive: PackedByteArray
 	var _acc := 0.0
 	var _next := 0
+	var _mat: Material
+	var _am := ArrayMesh.new()
+	# Mesh particles: the source mesh, unindexed. Empty for billboard quads.
+	var _src_v: PackedVector3Array
+	var _src_n: PackedVector3Array
+	var _src_uv: PackedVector2Array
+	# Per-vertex UVs and the index list for `count` particles, sliced to the live count.
+	var _uv_all: PackedVector2Array
+	var _idx_all: PackedInt32Array
 
-	func setup(count: int, mat: Material, mesh: Mesh = null) -> void:
+	func setup(count: int, mat: Material, src: Mesh = null) -> void:
 		top_level = true
 		cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		var mm := MultiMesh.new()
-		mm.transform_format = MultiMesh.TRANSFORM_3D
-		mm.use_colors = true
-		if mesh:
-			mm.mesh = mesh
-			material_override = mat
+		_mat = mat
+		mesh = _am
+		if src:
+			var arr := src.surface_get_arrays(0)
+			var v: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
+			var nrm: PackedVector3Array = arr[Mesh.ARRAY_NORMAL] if arr[Mesh.ARRAY_NORMAL] != null else PackedVector3Array()
+			var uv: PackedVector2Array = arr[Mesh.ARRAY_TEX_UV] if arr[Mesh.ARRAY_TEX_UV] != null else PackedVector2Array()
+			var idx: PackedInt32Array = arr[Mesh.ARRAY_INDEX] if arr[Mesh.ARRAY_INDEX] != null else PackedInt32Array()
+			var order := idx if not idx.is_empty() else PackedInt32Array(range(v.size()))
+			for j in order:
+				_src_v.append(v[j])
+				_src_n.append(nrm[j] if j < nrm.size() else Vector3.UP)
+				_src_uv.append(uv[j] if j < uv.size() else Vector2.ZERO)
+			for i in count:
+				_uv_all.append_array(_src_uv)
 		else:
-			var q := QuadMesh.new()
-			q.size = Vector2.ONE
-			q.material = mat
-			mm.mesh = q
-		mm.instance_count = count
-		multimesh = mm
+			var quad := PackedVector2Array([Vector2(0, 0), Vector2(1, 0), Vector2(1, 1), Vector2(0, 1)])
+			for i in count:
+				_uv_all.append_array(quad)
+				var b := i * 4
+				_idx_all.append_array(PackedInt32Array([b, b + 1, b + 2, b, b + 2, b + 3]))
 		_pos.resize(count)
 		_axis.resize(count)
 		_vel.resize(count)
 		_age.resize(count)
 		_alive.resize(count)
-		for i in count:
-			mm.set_instance_color(i, Color(0, 0, 0, 0))
-			mm.set_instance_transform(i, Transform3D(Basis().scaled(Vector3.ONE * 0.001), Vector3.ZERO))
 		custom_aabb = AABB(Vector3(-200, -200, -200), Vector3(400, 400, 400))
 
 	func origin() -> Vector3:
@@ -162,30 +177,87 @@ class Burst extends MultiMeshInstance3D:
 			while _acc >= 1.0:
 				_acc -= 1.0
 				_spawn()
-		var any := false
-		var mm := multimesh
+		var live := 0
 		for i in _alive.size():
 			if _alive[i] == 0:
 				continue
 			_age[i] += delta
-			var k := _age[i] / life
-			if k >= 1.0:
+			if _age[i] >= life:
 				_alive[i] = 0
-				mm.set_instance_color(i, Color(0, 0, 0, 0))
 				continue
-			any = true
+			live += 1
 			_vel[i] += gravity * delta
 			_vel[i] *= maxf(0.0, 1.0 - damping * delta)
 			_pos[i] += _vel[i] * delta
-			var sz := lerpf(size.x, size.y, k)
-			var basis := Basis().scaled(Vector3.ONE * sz)
-			if spin > 0.0:
-				basis = Basis(_axis[i], _age[i] * spin + float(i)) * basis
-			mm.set_instance_transform(i, Transform3D(basis, _pos[i]))
-			var a := color.a * minf(1.0, k / fade_in) * (1.0 - k)
-			mm.set_instance_color(i, Color(color, a))
-		if auto_free and not any and not emitting:
+		_rebuild(live)
+		if auto_free and live == 0 and not emitting:
 			queue_free()
+
+	## One surface holding every live particle, in this node's space (top-level, translation only).
+	func _rebuild(live: int) -> void:
+		_am.clear_surfaces()
+		if live == 0:
+			return
+		var base := global_position
+		var verts := PackedVector3Array()
+		var cols := PackedColorArray()
+		var arr := []
+		arr.resize(Mesh.ARRAY_MAX)
+		if _src_v.is_empty():
+			var right := Vector3.RIGHT
+			var up := Vector3.UP
+			var cam := get_viewport().get_camera_3d()
+			if cam:
+				var cb := cam.global_transform.basis
+				right = cb.x.normalized()
+				up = cb.y.normalized()
+			verts.resize(live * 4)
+			cols.resize(live * 4)
+			var j := 0
+			for i in _alive.size():
+				if _alive[i] == 0:
+					continue
+				var k := _age[i] / life
+				var h := lerpf(size.x, size.y, k) * 0.5
+				var c := Color(color, color.a * minf(1.0, k / fade_in) * (1.0 - k))
+				var p := _pos[i] - base
+				var hx := right * h
+				var hy := up * h
+				verts[j] = p - hx + hy
+				verts[j + 1] = p + hx + hy
+				verts[j + 2] = p + hx - hy
+				verts[j + 3] = p - hx - hy
+				cols[j] = c
+				cols[j + 1] = c
+				cols[j + 2] = c
+				cols[j + 3] = c
+				j += 4
+			arr[Mesh.ARRAY_TEX_UV] = _uv_all.slice(0, live * 4)
+			arr[Mesh.ARRAY_INDEX] = _idx_all.slice(0, live * 6)
+		else:
+			# The copies are transformed natively (Transform3D * PackedVector3Array), not per vertex.
+			var n := _src_v.size()
+			var norms := PackedVector3Array()
+			var block := PackedColorArray()
+			block.resize(n)
+			for i in _alive.size():
+				if _alive[i] == 0:
+					continue
+				var k := _age[i] / life
+				var rot := Basis()
+				if spin > 0.0:
+					rot = Basis(_axis[i], _age[i] * spin + float(i))
+				var xf := Transform3D(rot.scaled(Vector3.ONE * lerpf(size.x, size.y, k)), _pos[i] - base)
+				verts.append_array(xf * _src_v)
+				norms.append_array(Transform3D(rot, Vector3.ZERO) * _src_n)
+				block.fill(Color(color, color.a * minf(1.0, k / fade_in) * (1.0 - k)))
+				cols.append_array(block)
+			arr[Mesh.ARRAY_NORMAL] = norms
+			arr[Mesh.ARRAY_TEX_UV] = _uv_all.slice(0, live * n)
+		arr[Mesh.ARRAY_VERTEX] = verts
+		arr[Mesh.ARRAY_COLOR] = cols
+		_am.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+		_am.surface_set_material(0, _mat)
 
 
 static func _burst(parent: Node, pos: Vector3, kind: String, count: int, life: float, glow := false) -> Burst:

@@ -76,6 +76,12 @@ card (--card=KIND: a bonus offer). --replay plays a bonus at the replay share. H
   heading); arrows around the dial were tried and dropped as distracting (Nov 29). `treasures.gd` the Mount Royal Egg. `hall.gd` Treasure Hall.
 - `fx.gd` particles (Cargo Swing's Burst). Effects in the vault use real meshes (gem shards, gold
   coins): textured billboards drew plain squares there on the Compatibility renderer.
+  2.1.2 (Dec 24): Burst is a MeshInstance3D whose ArrayMesh the CPU rebuilds every frame (camera-facing
+  quads, or copies of the coin/shard mesh via `Transform3D * PackedVector3Array`), with plain vertex
+  colours. No MultiMesh: its per-instance data drew solid green and black blobs on a Pixel 11 (Cargo
+  Swing, same code; the Compatibility renderer packs instance colours into half floats). It also fixes
+  a doubled offset: the old instances were placed at node position + world position, so every burst
+  spawned at `pos` drew at about 2 x pos (coins now burst from the lock, not in front of it).
 - Music: `assets/music/montreal.ogg` is an ElevenLabs jazz loop (Cargo Swing's audio.yml on the
   dodo-planet repo, ids rotor_mtl_* in its tools/audio/plan.json; candidates on its audio-candidates
   branch). tools/music/montreal.py (FluidR3) is the retired first track.
